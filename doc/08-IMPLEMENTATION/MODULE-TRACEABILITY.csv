@@ -1,0 +1,26 @@
+﻿Modul,Nama,IMP utama,CP domain terkait
+M01,Company Management,IMP-002,011
+M02,Branch Management,IMP-002,012–013
+M03,User & Employee Management,IMP-002,014–015
+M04,Authentication & RBAC,IMP-002,016–020
+M05,Product Management,IMP-003,"021–024,028"
+M06,Pricing Management,IMP-003,025–027
+M07,Supplier Management,IMP-004,029
+M08,Goods Receiving,IMP-004,031
+M09,Central Distribution,IMP-004,032–034
+M10,Inventory Management,IMP-004,"030,035–036,040"
+M11,Stock Opname & Adjustment,IMP-004,037–039
+M12,Sales Manifest,IMP-005,046–047
+M13,Customer Management,IMP-005,041–045
+M14,Sales Route & Visit Management,IMP-005,048–054
+M15,Sales Transaction Management,IMP-006,055–062
+M16,Mitra Order Management,IMP-006,063–069
+M17,Transaction Verification & Daily Closing,IMP-007,070–078
+M18,Fee Management,IMP-008,079–088
+M19,BIOP Management,IMP-008,089–092
+M20,Financial Operations,IMP-008,093–100
+M21,Return & Exchange,IMP-009,101–104
+M22,Dashboard & Reporting,IMP-009,105–112
+M23,Notification Management,IMP-009,113–116
+M24,Offline Synchronization,IMP-010,117–131
+M25,"System Configuration, Audit & Backup",IMP-012,"001–010,146–162"

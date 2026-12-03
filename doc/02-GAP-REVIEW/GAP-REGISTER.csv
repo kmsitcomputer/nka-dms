@@ -1,0 +1,65 @@
+﻿ID,Keputusan final,Modul terkait
+GAP-001,Canvassing dan Taking Order; order bukan penjualan aktual.,"M15, M16"
+GAP-002,Pengadaan hybrid: Pusat dan cabang langsung ke supplier; Pusat mendistribusikan ke cabang.,"M07, M08, M09"
+GAP-003,Pembayaran tunai atau transfer melalui Sales/langsung cabang; wajib lunas; tanpa kredit/tempo/cicilan. Waktu dan mixed payment detail belum ditetapkan.,"M15, M20"
+GAP-004,"Stok cabang berkurang pada penjualan aktual, bukan verifikasi/closing/order/pengiriman kedua.","M10, M15"
+GAP-005,Tidak ada stok Sales/gudang virtual; barang bawaan dicatat manual.,"M10, M12"
+GAP-006,Sales menyerahkan barang langsung; tidak ada role kurir.,M15
+GAP-007,Sales menerima dan mencatat retur; penukaran melalui Pusat.,M21
+GAP-008,Retur penukaran saja; tanpa refund/pembatalan; omzet dan fee tetap; pengganti bukan penjualan baru.,"M21, M18"
+GAP-009,Pembulatan fee ke Rupiah terdekat half-up sekali pada total harian.,M18
+GAP-010,Fee resmi setelah finalisasi harian.,"M17, M18"
+GAP-011,"Fee Sales dan Cabang independen, mekanisme sama; tarif nominal dikendalikan Pusat.",M18
+GAP-012,Pusat menanggung kedua fee secara independen; periode pencairan fleksibel.,"M18, M20"
+GAP-013,Tanpa HPP/harga pembelian/valuasi persediaan.,"M05, M08, M10, M20"
+GAP-014,"Tanpa promosi, diskon, bonus, voucher, negosiasi.","M06, M15, M16"
+GAP-015,Tanpa kredit/piutang pelanggan.,"M15, M20"
+GAP-016,Tanpa penagihan piutang pelanggan; setoran Sales tetap wajib.,M20
+GAP-017,Sales dapat mengubah informasi seluruh pelanggan cabang sendiri.,M13
+GAP-018,Tidak ada transfer barang atau dana antarcabang.,"M09, M10, M20"
+GAP-019,"Admin dapat mengoreksi transaksi final tanpa persetujuan Pusat; alasan, audit dan dampak historis wajib.","M17, M18, M20"
+GAP-020,"Sales hanya mengedit transaksi sendiri sebelum final, termasuk sudah diverifikasi; edit membatalkan verifikasi.","M15, M17"
+GAP-021,"Offline First Sales; ERP online; SQLite, cache harga/rute, foto/GPS, pelanggan, transaksi, retur, BIOP, kunjungan, sync anti-duplikasi.","M24, M13, M14, M15, M19, M21"
+GAP-022,Pajak ditangani di luar aplikasi oleh Pusat.,M20
+GAP-023,"Stok awal manual dan impor Excel Pusat/cabang, Karton/PCS, verifikasi; bukan omzet/fee.",M10
+GAP-024,"Financial Operations Management: kas/bank, saldo awal, setoran, rekonsiliasi, fee, pengeluaran, arus kas; bukan akuntansi formal.",M20
+GAP-025,"Karyawan dasar: master, role, cabang, status, histori penempatan, kinerja/fee; tanpa HR/payroll kompleks.",M03
+GAP-026,Mitra memesan melalui aplikasi; Sales merealisasikan penjualan saat kunjungan. Fee mengikuti GAP042 (menggantikan keputusan 026A).,"M16, M15, M18"
+GAP-027,Validasi GPS berupa peringatan; alasan wajib jika di luar radius; bukan pemblokiran.,M14
+GAP-028,Infrastruktur mengikuti GAP062; keputusan akhir lihat stack.,M25
+GAP-029,"BIOP harian, kategori dinamis Pusat, bukti foto opsional, verifikasi, offline; potong setoran Sales bukan omzet/fee. Kekurangan mengikuti GAP041.","M19, M20, M24"
+GAP-030,Admin dan Finance satu role; Admin verifikasi dan konfirmasi pencairan fee.,"M04, M18, M20"
+GAP-031,Owner dapat merangkap Admin; pantau cabang sendiri; tidak mengubah harga/tarif.,"M02, M04"
+GAP-032,Owner/Admin dapat merangkap Gudang; Gudang khusus opsional; multi-role.,"M03, M04, M10"
+GAP-033,"Manifest bukan stok: catat bawaan, tambahan, terjual, sisa, pengembalian, selisih dan verifikasi; tidak mutasi stok saat membawa/mengembalikan.","M12, M10"
+GAP-034,"Stock opname Pusat/cabang termasuk barang dibawa Sales, per SKU Karton/PCS, selisih/alasan dan penyesuaian terverifikasi.","M11, M10"
+GAP-035,"Barang rusak/hilang/kedaluwarsa sederhana: SKU, qty, kondisi/catatan, penukaran ke Pusat, penyesuaian Admin; tanpa batch/FEFO/expiry alert/foto wajib.","M11, M21"
+GAP-036,"Distribusi Pusat→cabang atas permintaan atau inisiatif Pusat; surat jalan; stok Pusat turun saat dispatch, cabang naik saat penerimaan aktual; selisih; bukan omzet/fee.","M09, M10"
+GAP-037,"Penerimaan supplier hanya kuantitas, master supplier, nomor/tanggal surat jalan; Pusat/cabang langsung, stok bertambah, histori; tanpa harga beli, utang atau PO wajib.","M07, M08, M10"
+GAP-038,Kewajiban cabang ke Pusat = omzet minus BIOP terverifikasi dan fee Sales dibayar; fee cabang terpisah; pembayaran cash/transfer dan konfirmasi Pusat.,"M20, M18, M19"
+GAP-039,"Setoran cabang fleksibel harian/mingguan/bulanan/kapan saja, parsial, saldo kewajiban terakumulasi, Pusat verifikasi.",M20
+GAP-040,Setoran Sales ke cabang wajib selesai setiap hari; tidak menyisakan kewajiban Sales ke hari berikutnya; Admin verifikasi.,"M20, M17"
+GAP-041,Jika dana BIOP kurang: reimburse hari yang sama atau catat kewajiban cabang ke Sales; tidak menghalangi closing; tidak dihitung ganda.,"M19, M20"
+GAP-042,"Seluruh penjualan aktual, termasuk realisasi order Mitra, menghasilkan fee Sales dan Cabang (menggantikan GAP026A).","M15, M16, M18"
+GAP-043,Registrasi pelanggan oleh Sales/Admin atau Owner dengan role Admin; akun Mitra terkait master; tidak ada registrasi publik.,"M13, M16, M04"
+GAP-044,Order Mitra ditugaskan Admin atau diklaim Sales cabang yang sama; cegah penanganan ganda; rute; stok turun hanya pada realisasi.,"M16, M14, M15"
+GAP-045,Tidak ada nota/invoice digital/print/thermal/WA receipt; bon fisik ditulis Sales; ID transaksi internal dan histori.,"M15, M16"
+GAP-046,Nomor bon fisik tidak wajib; foto opsional kamera/galeri/offline/sync; tanpa OCR.,"M15, M24"
+GAP-047,Foto bon/bukti transfer opsional; uang tunai tanpa foto; verifikasi dan finalisasi tetap wajib.,"M15, M17"
+GAP-048,Keputusan pembatasan wilayah awal tidak berlaku lagi; Owner meniadakan pembatasan geografis aplikasi.,"M02, M13, M14"
+GAP-049,Eksklusivitas wilayah awal tidak berlaku lagi; isolasi data berdasarkan cabang tetap wajib.,"M02, M04, M13"
+GAP-050,"Pusat memindahkan pelanggan individual/massal; identitas/akun tetap, histori asal tetap, transaksi baru cabang tujuan, audit, tanpa transfer stok.","M13, M16"
+GAP-051,Master produk Pusat saja; nama/info/merek/kategori/PCS per karton/harga Karton dan PCS/foto/barcode opsional/status; stok cabang independen.,"M05, M06, M10"
+GAP-052,"Harga pusat dapat berlaku segera atau terjadwal; histori, notifikasi, sync offline; validasi harga pada waktu transaksi; histori tidak berubah.","M06, M15, M23, M24"
+GAP-053,"Tarif fee versi efektif awal hari, terjadwal dan historis; tanpa perubahan retroaktif.",M18
+GAP-054,"Dashboard dan laporan sesuai role/scope; periode harian/mingguan/bulanan/tahunan/custom; Excel; Karton utuh dan sisa PCS per SKU, Rupiah; tanpa HPP/pajak/akuntansi formal.",M22
+GAP-055,Konflik stok offline dipertahankan dan ditandai untuk Admin; jangan hapus transaksi lapangan; closing setelah sync/verifikasi; detail data terlambat masih terbuka.,"M24, M17, M10"
+GAP-056,"Seluruh enam role memiliki Web, Android dan iOS.","M04, M22"
+GAP-057,Satu aplikasi mobile universal dan satu aplikasi Web universal; tidak ada aplikasi gudang/finance/kurir terpisah.,M04
+GAP-058,"Universal login username/HP/email + password; auto role/cabang, multi-role, reset password, biometrik opsional setelah login pertama; tanpa public signup/SSO.",M04
+GAP-059,"Notifikasi internal dan push FCM/APNs; read/unread, pengumuman sesuai scope; tanpa SMS/WA berbayar.",M23
+GAP-060,"RBAC, isolasi cabang, HTTPS, password aman, audit, pencabutan sesi, backup DB/media otomatis harian, restore; jangan hapus transaksi final, nonaktifkan master bereferensi.","M04, M25"
+GAP-061,"Pusat kelola cabang/Owner; Owner/Pusat kelola Admin; Admin/Owner/Pusat kelola Sales/Gudang sesuai scope; Pusat transfer karyawan; histori, reset password dan multi-role sesuai hak.","M02, M03, M04"
+GAP-062,"Go, React TS Vite, React Native Expo, PostgreSQL/PostGIS, SQLite, Redis, Asynq, MapLibre/OSM, KMSITRouting, REST/OpenAPI, FCM/APNs, Nginx, Docker Compose, GitHub, single VPS, local storage, backup internal saja.","M25, M24, M14, M23"
+GAP-063,"Profil cabang lengkap (kode, nama, owner, kontak, alamat, koordinat, foto, rekening, tanggal/status); Owner/Admin edit cabang sendiri tanpa approval; Pusat kontrol kode/status; audit; rekening dibatasi hak; tanpa pembatasan wilayah.","M02, M04, M13, M14"
+GAP-064,"Identitas NKA resmi dikontrol Pusat; cabang boleh identitas tambahan, logo lokal/banner, kontak, jam, deskripsi, foto kantor/gudang, rekening; Mitra melihat cabang sendiri; tidak mengubah aturan bisnis.","M01, M02, M16"

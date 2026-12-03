@@ -1,0 +1,227 @@
+{
+  "project": "NKA DMS",
+  "version": "1.0",
+  "date": "2026-12-03",
+  "status": "PARTIAL_REVIEW_NOT_IMPLEMENTATION_AUTHORIZATION",
+  "counts": {
+    "GAP": 64,
+    "modules": 25,
+    "IMP": 12,
+    "CP": 162,
+    "VG": 40,
+    "technical_findings_open": 12,
+    "original_assets": 8
+  },
+  "files": [
+    {
+      "path": "01-BUSINESS/NKA-BR-001.md",
+      "bytes": 4513,
+      "sha256": "562e78b9d524f71b430882b3bc1806a127eda734fba97f34074ef6b7112326ba"
+    },
+    {
+      "path": "01-BUSINESS/NKA-FBA-001.md",
+      "bytes": 2184,
+      "sha256": "6a2589736f5f2ecf1e36fb1af78615f2c674c44254e4008223ac44a7d9a82d94"
+    },
+    {
+      "path": "01-BUSINESS/NKA-LOCKED-DECISION-REGISTER.md",
+      "bytes": 19182,
+      "sha256": "dd9ffbe73cbc7f8ebcf6f0c8b4056291ee7f249b4f8d0d888934a0a309dc4d0c"
+    },
+    {
+      "path": "02-GAP-REVIEW/GAP-REGISTER.csv",
+      "bytes": 8441,
+      "sha256": "3b38f3e541ba64cacf2e02d23c8638ace8d2a7bc0e2b13adbfa96616e9486366"
+    },
+    {
+      "path": "02-GAP-REVIEW/NKA-GAP-001-064.md",
+      "bytes": 9070,
+      "sha256": "d1664bfb2373658bde10ab8cecf9a47c4b1e42a0b7754535af43be49983dd681"
+    },
+    {
+      "path": "03-ARCHITECTURE/NKA-FSA-001.md",
+      "bytes": 1913,
+      "sha256": "d3307e9f8bdd65e3d85968360da767c1f9df7f60a427edce788dd1dac380a56c"
+    },
+    {
+      "path": "04-DATABASE/NKA-DBA-001.md",
+      "bytes": 2755,
+      "sha256": "9ffdddf1e2feab42efff23058cf8b7527a12bf0706c0507223c4a333648e9b42"
+    },
+    {
+      "path": "05-API/API-REGISTRY.csv",
+      "bytes": 3737,
+      "sha256": "cc034703ccd5d02dc47a8346f97ac06ff53f54694fe54472e749e2825ef805bf"
+    },
+    {
+      "path": "05-API/NKA-API-001.md",
+      "bytes": 4944,
+      "sha256": "cc029f3f6a9238ac328c708c615706245a530e2011545bebcda94c4c3f73fd6b"
+    },
+    {
+      "path": "06-UIUX/FS-UI-001-010.md",
+      "bytes": 3335,
+      "sha256": "27c809843890a0b8f84c08d31940346f96250d48bfc455f392ee9edc80a45129"
+    },
+    {
+      "path": "06-UIUX/NKA-UIUX-001-DESIGN-LOCK.md",
+      "bytes": 2796,
+      "sha256": "d3bd96c59d7f80728689d5a593bb4233f3aa1ac1ee84bf47fd3f599d6b471507"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/ASSET-REGISTRY.csv",
+      "bytes": 2080,
+      "sha256": "44f2ac3e5d058e07e1456d98b0e8f4b506d4b7987494b39aaafed5f615336d84"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/README.md",
+      "bytes": 2492,
+      "sha256": "f365184802995a3d6e3fd7c6202d98dcdf54335c80950a0ec29e7f7e2301bc0d"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/logo/NKA-Logo-Resmi.png",
+      "bytes": 1400064,
+      "sha256": "5c45c16c9c64d6aa8de86a61a1fa6091eda35475db6f5a158fd2ae2c0cda9698"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/mockups-locked/admin-finance/NKA-Admin-Finance.png",
+      "bytes": 2076415,
+      "sha256": "d3279c827aaef50c7c605aeff604e84f44331a5bbfb1b31aed6b8891f7d32ae5"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/mockups-locked/gudang/NKA-Gudang.png",
+      "bytes": 2133073,
+      "sha256": "03d1a4f8e8b26526c6fa2c7bb7a07a0d589e9d2713d038df72d35ec0b53c34b9"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/mockups-locked/mitra/NKA-Mitra.png",
+      "bytes": 2050425,
+      "sha256": "48c2cda0b3d748cffece897754676ca437e8ef72b35d7d28fbdecb2addb56ea0"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/mockups-locked/pemilik-cabang/NKA-Pemilik-Cabang.png",
+      "bytes": 2056151,
+      "sha256": "57a3c608e22a331c1f8e313540330a0a78541f74c2e6e9ec3a98299fada8c313"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/mockups-locked/pusat/NKA-Pusat.png",
+      "bytes": 2062520,
+      "sha256": "4831c8f32852ee30e3682e1a3fd374b60da2ec7afd0b69567bab36e4aac35dd9"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/mockups-locked/sales/NKA-Sales.png",
+      "bytes": 2100666,
+      "sha256": "3d5b4d99f2b6c4fa7ceccc7560558849fe8199362703fb0c4ea94daf3b2e127b"
+    },
+    {
+      "path": "07-VISUAL-ASSETS/reference/Papan-Mockup-Pilihan.webp",
+      "bytes": 397518,
+      "sha256": "f1a58a4809507b279c48da625059546ef63a1bc3978b86b846d7f17410f9f7b5"
+    },
+    {
+      "path": "08-IMPLEMENTATION/162-CHECKPOINTS.csv",
+      "bytes": 8519,
+      "sha256": "d1d22488e0697ccedc3a9a1c17301ce42b477894c8d21634f18ed4f046a6fe74"
+    },
+    {
+      "path": "08-IMPLEMENTATION/MODULE-TRACEABILITY.csv",
+      "bytes": 1194,
+      "sha256": "c662928b68fe01b977e688b13d020f12a3abba35d4ac5ca5e15526514a9d4a05"
+    },
+    {
+      "path": "08-IMPLEMENTATION/NKA-IMP-001.md",
+      "bytes": 15106,
+      "sha256": "cdf9a3d9510d6293ca1e09800efe97dd20749ec26a3fd98ec188cbcb15c4cf01"
+    },
+    {
+      "path": "08-IMPLEMENTATION/REQUIREMENT-TRACEABILITY.csv",
+      "bytes": 21126,
+      "sha256": "4475a700fbd8afe2cd55b6947e21f5443bdd16daa14781057fdd086234c64309"
+    },
+    {
+      "path": "09-TESTING-ACCEPTANCE/40-VERIFICATION-GATES.csv",
+      "bytes": 2850,
+      "sha256": "c3b026994c1c35eb2c4b94b1637604d751f1b2fa45640d201177b1f122160ac5"
+    },
+    {
+      "path": "09-TESTING-ACCEPTANCE/NKA-UAT-001.md",
+      "bytes": 5163,
+      "sha256": "7dd8192f844bf373862544d9d0fbd762035e5e3bf85f0ab92fb33032bbf95a1c"
+    },
+    {
+      "path": "10-SECURITY/SECURITY-SPECIFICATION.md",
+      "bytes": 1196,
+      "sha256": "12bed85e569b7e7382c66f3d700b16980d2cb44d3cf5c629cfe322a2ec99358f"
+    },
+    {
+      "path": "11-DEPLOYMENT/INFRASTRUCTURE.md",
+      "bytes": 749,
+      "sha256": "8e9c78e867928203119c2be9f8679929c78010b2e7b55ff7bbf0301e5df9eaf1"
+    },
+    {
+      "path": "12-GOVERNANCE/DEVELOPMENT-GOVERNANCE.md",
+      "bytes": 675,
+      "sha256": "079b1b611102b2a242e4891134dc8060cb12f3adc9d67f696c277fd8561f5a67"
+    },
+    {
+      "path": "12-GOVERNANCE/NKA-ADL-001.md",
+      "bytes": 677,
+      "sha256": "d4ec55aef1575a2828b5facd58a83424803c2b3448bf4aa6f727cf41f030d65d"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/NKA-DOC-AUDIT-001.md",
+      "bytes": 19466,
+      "sha256": "ec3c47bf7c282c04448cc74e0ebf4961084f966fa5ccf575a4673b6495701df7"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/NKA-DOC-REAUDIT-001.md",
+      "bytes": 5652,
+      "sha256": "48bbef1d512a22eef021510f114a10dceb1b9a79f98144ac2ba021ffa6e79d67"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/NKA-DOC-REAUDIT-002.md",
+      "bytes": 5640,
+      "sha256": "b8ebec5b341290c9fcc9ff34b895ff2724fcfbbe6a2f0122ab466257dddce866"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/NKA-DOC-REMED-001.md",
+      "bytes": 6295,
+      "sha256": "8b0256af0601304b24696cad1d33cb76eb1ae655b442c2f7e9e9b441c0d166d1"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/NKA-DOC-REMED-002.md",
+      "bytes": 2026,
+      "sha256": "97d7a38cec2e44812256a5d372f7109a76417b438254ef1fc7a578c741044032"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/NKA-DOC-SOURCE-001.md",
+      "bytes": 8723,
+      "sha256": "86237c54f2a8720ab47a8e8ceecdf51e068f3dbd057f72a382b2c2634058d5b3"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/NKA-FAV-001.md",
+      "bytes": 808,
+      "sha256": "452bf7e17fc1d793789867a1bb71edc872bca9f12f5073b9441789a5f4017eac"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/NKA-FDR-001.md",
+      "bytes": 605,
+      "sha256": "bbd88baf397c211ab05a3b42be566017db62dcb1a0d9327ba53b878b7cfa7244"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/PACKAGE-AUDIT.md",
+      "bytes": 2787,
+      "sha256": "5e680db40a6e8c2f01412d9505722335747f4311be8516cfeb11b28a860538f6"
+    },
+    {
+      "path": "13-AUDIT-VERIFICATION/TECHNICAL-FINDING-REGISTER.md",
+      "bytes": 3322,
+      "sha256": "66553e6908eb727cb22472bede7c4276e6779ebf44499607261a5d0411d92d65"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2647,
+      "sha256": "7bc43bccefd8482ddf6857c7559635aabf7147cbb3d48cdf82d97547181a7d80"
+    }
+  ]
+}

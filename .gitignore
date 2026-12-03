@@ -1,0 +1,38 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_ed25519*
+*credential*
+*password*
+*secret*
+
+# Operating system and editor state
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Generated/runtime artifacts
+node_modules/
+.cache/
+coverage/
+*.log
+*.out
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.backup
+*.zip
+*.tar
+*.tgz
+*.tar.gz
