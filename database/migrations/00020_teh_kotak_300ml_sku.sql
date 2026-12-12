@@ -20,6 +20,11 @@ DECLARE
 BEGIN
     SELECT count(*) INTO old_count FROM products WHERE sku LIKE 'UJ-TK-200-%';
     SELECT count(*) INTO target_count FROM products WHERE sku LIKE 'UJ-TK-300-%';
+    -- A clean production database has no catalog yet. The approved catalog import
+    -- runs after migrations and already uses the final 300 ml SKU identifiers.
+    IF old_count = 0 AND target_count IN (0, 6) THEN
+        RETURN;
+    END IF;
     IF old_count <> 6 THEN
         RAISE EXCEPTION 'Teh Kotak SKU correction aborted: expected 6 UJ-TK-200-* products, found %', old_count;
     END IF;
@@ -60,6 +65,9 @@ DECLARE
 BEGIN
     SELECT count(*) INTO new_count FROM products WHERE sku LIKE 'UJ-TK-300-%';
     SELECT count(*) INTO legacy_count FROM products WHERE sku LIKE 'UJ-TK-200-%';
+    IF new_count = 0 AND legacy_count = 0 THEN
+        RETURN;
+    END IF;
     IF legacy_count <> 0 THEN
         RAISE EXCEPTION 'rollback aborted: both UJ-TK-200-* and UJ-TK-300-* rows exist, refusing to create duplicates';
     END IF;
