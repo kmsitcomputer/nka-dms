@@ -109,12 +109,12 @@ def main():
                 raise RuntimeError(f"existing production SKU conflicts with Owner-approved master data: {row['sku']}")
 
     _, brands = call("GET", "/api/v1/products/brands", token)
-    brand_id = next((item["id"] for item in brands.get("data", []) if item["name"].casefold() == "ultra jaya"), None)
+    brand_id = next((item["id"] for item in (brands.get("data") or []) if item["name"].casefold() == "ultra jaya"), None)
     if not brand_id:
         _, created = post_json("/api/v1/products/brands", token, {"name": "Ultra Jaya"})
         brand_id = created["data"]["id"]
     _, categories = call("GET", "/api/v1/products/categories", token)
-    category_ids = {item["name"]: item["id"] for item in categories.get("data", [])}
+    category_ids = {item["name"]: item["id"] for item in (categories.get("data") or [])}
     for name in set(CATEGORY_NAMES.values()):
         if name not in category_ids:
             _, created = post_json("/api/v1/products/categories", token, {"name": name})
