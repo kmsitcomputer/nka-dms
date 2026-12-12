@@ -1,0 +1,84 @@
+{
+  "execution_id": "NKA-PRODUCTION-DEPLOYMENT-001",
+  "domain": "https://niagakitaabadi.com",
+  "source_release": {
+    "repository": "https://github.com/kmsitcomputer/nka-dms",
+    "branch": "main",
+    "commit": "a73d21808ea0eebf74666122cebaff7e626059c2",
+    "production_checkout": "/www/wwwroot/nka-dms/release"
+  },
+  "production": {
+    "compose_project": "nka-dms-prod",
+    "migration_version": 24,
+    "public_web_http": 200,
+    "public_tls_verify_result": 0,
+    "local_api_health_http": 200,
+    "local_api_readiness_http": 200,
+    "database_counts": {
+      "companies": 1,
+      "branches": 1,
+      "users": 1,
+      "products": 26,
+      "active_products": 26,
+      "product_photos": 26,
+      "inventory_balances": 0,
+      "sales_transactions": 0
+    },
+    "public_auth_login_http": 403,
+    "public_auth_login_note": "Returned 403 at public edge during deployment import; exact edge rule not confirmed. Local origin request succeeded."
+  },
+  "android": {
+    "application_name": "Niaga Kita",
+    "application_id": "com.niaga.kitaabadi.dms",
+    "version_name": "0.1.0",
+    "version_code": 1,
+    "abi": "arm64-v8a",
+    "apk": {
+      "path": "/Volumes/Data/Developer/Builds/NKA-DMS-Production/artifacts/app-release-unsigned.apk",
+      "bytes": 56989489,
+      "sha256": "77da646e1ed6ae7ecb26282c542e7e1fab40d81a8798f4e522ccb1302bc31e50",
+      "signed": false
+    },
+    "aab": {
+      "path": "/Volumes/Data/Developer/Builds/NKA-DMS-Production/artifacts/app-release.aab",
+      "bytes": 38118697,
+      "sha256": "a20d752ae1245319d5907b1ec73bcbaaf382a2d08f4fef3739275be48869966e",
+      "signed": false
+    }
+  },
+  "ios": {
+    "application_name": "Niaga Kita",
+    "bundle_id": "com.niaga.kitaabadi.dms",
+    "version": "0.1.0",
+    "build": "1",
+    "iphoneos_release_build": "succeeded_unsigned",
+    "archive": false,
+    "ipa": false,
+    "signing_identity_available": false,
+    "artifacts": [
+      {
+        "path": "/Volumes/Data/Developer/Builds/NKA-DMS-Production/artifacts/Niaga-Kita-iphoneos-unsigned.zip",
+        "sha256": "78ad5096bf79d8c1da8653549cc6f3de1826e10b39df75c0e0766cdb2dcf36cb"
+      },
+      {
+        "path": "/Volumes/Data/Developer/Builds/NKA-DMS-Production/artifacts/Niaga-Kita-iphonesimulator.zip",
+        "sha256": "80cfd75f24e93e5d93f4f2e2887733654a0844507645455ff1f4e512433c67a6"
+      }
+    ]
+  },
+  "backup": {
+    "timestamp": "20261212T101134Z",
+    "database_dump_sha256": "6bd5c16b87bc97ed8287e99954b0c92d0f35bfc171e34160d9e595a70cb56d8a",
+    "media_archive_sha256": "6e3569e7eea57af646b8401eb0f069061ae73b8e8ff78d7cadc66da40d52c2db",
+    "restore_verified": true,
+    "media_restore_verified": true,
+    "systemd_timer_active": true
+  },
+  "acceptance": {
+    "technical_checkpoints": "162/162 DONE",
+    "imps": "12/12 technically complete",
+    "verification_gates": "27 PASS, 12 PARTIAL",
+    "vg_040": "OPEN",
+    "functional_acceptance_claimed": false
+  }
+}

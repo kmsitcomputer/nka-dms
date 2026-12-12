@@ -296,6 +296,10 @@
     "sha256": "0954c72e25e27681a491b3d450a0044292e2084eb86f09049f1427555516bcbc"
   },
   {
+    "path": "13-AUDIT-VERIFICATION/NKA-PRODUCTION-DEPLOYMENT-001-REPORT.md",
+    "sha256": "c1907d763c0540e04c7a67a355dd215ecf1cd065499fd7824f15b28a89bd81f5"
+  },
+  {
     "path": "13-AUDIT-VERIFICATION/NKA-TECHNICAL-COMPLETION-001-REPORT.md",
     "sha256": "1155b0d62326bbe94e174e74e03a8ab9bfad4f9fede1b7bbb575eb35593ee8d4"
   },
@@ -3398,6 +3402,10 @@
   {
     "path": "13-AUDIT-VERIFICATION/evidence/imp012/openapi-central-dashboard-filter-schema-20261212.json",
     "sha256": "9b5c774ef04859da1202fdcde175c142c4917e672d911fac3bd6eb88a1bd9e89"
+  },
+  {
+    "path": "13-AUDIT-VERIFICATION/evidence/production-deployment-001/release-manifest.json",
+    "sha256": "38b87cfdcd9e753f23d9c869533f898e52f2d42686d86c58771a2adc2ee42e89"
   },
   {
     "path": "13-AUDIT-VERIFICATION/evidence/qwen-final/android-central-product-actions-wrap-20261206.json",
