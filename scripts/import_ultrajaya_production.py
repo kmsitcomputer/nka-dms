@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MASTER = ROOT / "doc/08-IMPLEMENTATION/master-data/NKA-PRODUCT-MASTER-001"
 STAGING = MASTER / "ULTRAJAYA-MASTER-STAGING.json"
 PHOTO_MANIFEST = MASTER / "NKA-PRODUCT-PHOTO-MANIFEST.csv"
-API_BASE = "https://niagakitaabadi.com"
+API_BASE = os.environ.get("NKA_PROD_API_BASE", "https://niagakitaabadi.com").rstrip("/")
 CATEGORY_NAMES = {
     "Susu Ultra UHT": "Susu UHT",
     "Ultra Mimi UHT": "Susu UHT Anak",
@@ -76,6 +76,8 @@ def main():
     if len(sys.argv) != 2 or sys.argv[1] not in {"--dry-run", "--execute"}:
         raise SystemExit("usage: import_ultrajaya_production.py --dry-run|--execute")
     execute = sys.argv[1] == "--execute"
+    if API_BASE not in {"https://niagakitaabadi.com", "https://www.niagakitaabadi.com", "http://127.0.0.1:18087"}:
+        raise SystemExit("production API base must be the Owner domain or its local production vhost")
     if execute and os.environ.get("NKA_PROD_IMPORT_CONFIRM") != "I_CONFIRM_NKA_PRODUCTION_MASTER_DATA":
         raise SystemExit("production write requires the explicit NKA_PROD_IMPORT_CONFIRM guard")
     rows = load_manifest()
