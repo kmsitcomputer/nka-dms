@@ -16,7 +16,7 @@ export default ({ config }: ConfigContext): ExpoConfig => withDevApiCleartext({
   // Official Android/iOS display and store-facing app name; keep technical identity unchanged.
   name: "Niaga Kita",
   slug: "nka-dms",
-  version: "0.1.1",
+  version: "0.1.2",
   orientation: "portrait",
   scheme: "nka-dms",
   userInterfaceStyle: "automatic",
@@ -44,7 +44,7 @@ export default ({ config }: ConfigContext): ExpoConfig => withDevApiCleartext({
   ],
   ios: {
     bundleIdentifier: "com.niaga.kitaabadi.dms",
-    buildNumber: "2",
+    buildNumber: "3",
     supportsTablet: true,
     icon: "./assets/app-icon.png",
     infoPlist: {
@@ -68,7 +68,7 @@ export default ({ config }: ConfigContext): ExpoConfig => withDevApiCleartext({
   },
   android: {
     package: "com.niaga.kitaabadi.dms",
-    versionCode: 2,
+    versionCode: 3,
     icon: "./assets/app-icon.png",
     adaptiveIcon: { backgroundColor: "#064e3b", foregroundImage: "./assets/app-icon-foreground.png" },
   },
