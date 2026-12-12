@@ -4384,6 +4384,10 @@
     "sha256": "45503a380d72729f4eed5c9ecb9bf99ae1d08d0a8184f6590773a745db3a2142"
   },
   {
+    "path": "13-AUDIT-VERIFICATION/evidence/technical-completion-001/fee-policy-branch-sales-rollout-20261212.json",
+    "sha256": "13747e529b4f2c1eb5c35df6ec5e75cc3eda45647e57854b39224cd306d1ef62"
+  },
+  {
     "path": "13-AUDIT-VERIFICATION/evidence/technical-completion-001/final-verification-20261212.json",
     "sha256": "ea2bfbd364da865fac2361c2cdc92f4c76aa6819e51eb0bec59dcdd6af1185a7"
   },

@@ -1094,6 +1094,7 @@ d9aa4595717d115758b8a81a7f6437ddb5dcfcbd38395cfce3042edb52d88197  13-AUDIT-VERIF
 503293c4ce0ed633aa2b6a069ed51a4e7ea113c683825f30e148f66a32988ecc  13-AUDIT-VERIFICATION/evidence/technical-completion-001/current-source-scope-fixes-20261212.json
 2fa19dc298201a5e69630cfd6b1a8eac19602583c19ed5cb1502e4dc6e77e49e  13-AUDIT-VERIFICATION/evidence/technical-completion-001/dependency-advisory-source-review-20261212.json
 45503a380d72729f4eed5c9ecb9bf99ae1d08d0a8184f6590773a745db3a2142  13-AUDIT-VERIFICATION/evidence/technical-completion-001/documentation-audit-20261211.md
+13747e529b4f2c1eb5c35df6ec5e75cc3eda45647e57854b39224cd306d1ef62  13-AUDIT-VERIFICATION/evidence/technical-completion-001/fee-policy-branch-sales-rollout-20261212.json
 ea2bfbd364da865fac2361c2cdc92f4c76aa6819e51eb0bec59dcdd6af1185a7  13-AUDIT-VERIFICATION/evidence/technical-completion-001/final-verification-20261212.json
 5023d3b80fcc037307bee150591ac5445e2ba2fcb1861200605b8ec645261db4  13-AUDIT-VERIFICATION/evidence/technical-completion-001/ios-niaga-kita-display-name-20261212.json
 f372f8a37e1120474b32dcc28e19ec9f69ecc54b3db12486c4f969c968840764  13-AUDIT-VERIFICATION/evidence/technical-completion-001/ios-securestore-signing-audit-20261212.md

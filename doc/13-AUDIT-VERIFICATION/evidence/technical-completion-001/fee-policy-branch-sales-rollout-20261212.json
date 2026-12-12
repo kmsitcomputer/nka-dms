@@ -1,0 +1,55 @@
+{
+  "date_utc": "2026-12-12",
+  "change": "Central fee policy configuration by branch and individual Sales employee",
+  "source_commits": {
+    "fee_feature": "7802e726a1d0baaceaab15cf3442d3d40ba8f42d",
+    "mobile_release_metadata": "dca04becf792e499f057da752a1b00df0e119042"
+  },
+  "production": {
+    "domain": "https://niagakitaabadi.com",
+    "compose_project": "nka-dms-prod",
+    "database_migration": 25,
+    "api_health_http": 200,
+    "api_readiness_http": 200,
+    "web_http": 200,
+    "public_https_http": 200,
+    "tls_verify_result": 0,
+    "backup_timestamp_utc": "20261212T130100Z",
+    "database_backup_sha256": "f62e66a11a50278373d88063e632d397922dd3c9152a96e8edd6fbcbd64c58f6",
+    "media_backup_sha256": "6e3569e7eea57af646b8401eb0f069061ae73b8e8ff78d7cadc66da40d52c2db"
+  },
+  "implementation": {
+    "central_can_configure_branch_fee": true,
+    "central_can_configure_branch_sales_fee": true,
+    "central_can_override_fee_for_individual_active_sales": true,
+    "individual_sales_policy_is_bound_to_current_employee_branch": true,
+    "sales_policy_priority": "individual employee override, then branch policy, then general policy",
+    "branch_owner_can_manage_individual_sales_policy": false,
+    "existing_fee_calculation_and_historical_effective_dates_preserved": true,
+    "ui": ["Web", "Android", "iOS"]
+  },
+  "builds": {
+    "api_go_build": "passed",
+    "web_vite_build": "passed",
+    "mobile_typescript": "passed",
+    "android": {
+      "version": "0.1.2",
+      "version_code": 3,
+      "abi": "arm64-v8a",
+      "artifact_apk": "/Volumes/Data/Developer/Builds/NKA-DMS-Production/artifacts/Niaga-Kita-android-v0.1.2.apk",
+      "apk_sha256": "60ed7468ed588941d1864f097b24e665b3b9f9eec76c828854a19909198d87e8",
+      "artifact_aab": "/Volumes/Data/Developer/Builds/NKA-DMS-Production/artifacts/Niaga-Kita-android-v0.1.2.aab",
+      "aab_sha256": "ba7766776e2057f683946a0bb42d1a09a37562db7bcf8b778c5617b6f1898ab9",
+      "apk_signature_v2": true
+    },
+    "ios": {
+      "version": "0.1.2",
+      "build": "3",
+      "device_build": "passed_unsigned",
+      "artifact": "/Volumes/Data/Developer/Builds/NKA-DMS-Production/artifacts/Niaga-Kita-iphoneos-v0.1.2-unsigned.zip",
+      "artifact_sha256": "4890f0eac1a4e5d7c92145d24315a9f3e33d38a7176a0e26ab85c9d70b2a0235",
+      "app_store_signing": "not available in this environment"
+    }
+  },
+  "acceptance": "Build and infrastructure verification only; no functional acceptance is claimed."
+}
