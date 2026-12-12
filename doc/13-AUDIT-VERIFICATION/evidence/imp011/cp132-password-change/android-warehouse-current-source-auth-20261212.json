@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-12",
+  "environment": "DEV API localhost:19080 through Android emulator 10.0.2.2; isolated project AVD NKA-CP022-Isolated-20261206",
+  "appBuild": "current workspace source; local Release emulator build x86_64; APK SHA-256 e4d194a7814e6649f8b4b444343688d79f35c5bbab133b0d43b34a850e38613e",
+  "account": "warehouse@niagakitaabadi.com",
+  "credentialValueRecorded": false,
+  "loginOutcome": "authenticated; app displayed required password-change gate",
+  "screenText": "Buat password baru; Password sementara harus diganti sebelum Anda membuka dashboard Niaga Kita.",
+  "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp132-password-change/android-warehouse-current-source-force-change-20261212.png",
+  "screenshotSha256": "1e5a7550d3b50c465990aba58f701f1af1ac75227b941183232169cba92f809f",
+  "businessDataMutated": false,
+  "productionTouched": false,
+  "scope": "Confirms current-source Android app accepted the DEV Warehouse credentials and reached the required password-change gate. Password was not changed; no dashboard or full Warehouse functional acceptance is claimed."
+}

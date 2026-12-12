@@ -11,9 +11,6 @@ deploy/ssl.cert
 *.kdbx
 id_rsa*
 id_ed25519*
-*credential*
-*password*
-*secret*
 
 # Operating system and editor state
 .DS_Store
