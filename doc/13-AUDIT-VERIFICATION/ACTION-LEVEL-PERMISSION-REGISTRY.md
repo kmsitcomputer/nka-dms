@@ -24,6 +24,8 @@ This registry records the permissions seeded in `database/migrations/00002_permi
 | Branch/profile writes | `branch.write` | Central or selected branch scope in the handler. |
 | Employee and role reads | `user.read` | Branch/role scope in handler where implemented. |
 | Employee and role writes | `user.write` | Branch/role scope in handler where implemented. |
+| `GET/PATCH /auth/profile` and `POST /auth/password/change` | Authenticated session | Self-only profile fields (full name, email, phone); password change verifies the current password; username, role and branch placement remain administrator-managed. |
+| `POST /employees/{id}/transfer` | `user.write` and `roleCode=CENTRAL` | Pusat-only transfer; active destination branch required; branch role scopes and employee history update in one transaction. The employee page exposes this action for Sales Toko. |
 | Product reads/search/catalog | `product.read` | Active/effective product rules in handler. |
 | Product writes and photo actions | `product.write` | Central seed grant only. |
 | Price reads | `product.read` | Effective price selection in handler. |

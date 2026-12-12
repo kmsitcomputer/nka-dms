@@ -2,11 +2,15 @@ package server
 
 import (
 	"encoding/json"
+	"errors"
+	"net/mail"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/kmsitcomputer/nka-dms/apps/api/internal/auth"
 	"github.com/kmsitcomputer/nka-dms/apps/api/internal/httpx"
@@ -23,11 +27,99 @@ func (s *Server) authRoutes() http.Handler {
 		pr.Use(s.authenticate)
 		pr.Post("/logout", s.logout)
 		pr.Get("/me", s.authMe)
+		pr.Get("/profile", s.getOwnProfile)
+		pr.Patch("/profile", s.updateOwnProfile)
 		pr.Get("/contexts", s.authContexts)
 		pr.Post("/context", s.authSetContext)
 		pr.Get("/sessions", s.listSessions)
 	})
 	return r
+}
+
+type ownProfile struct {
+	FullName string  `json:"fullName"`
+	Email    *string `json:"email"`
+	Phone    *string `json:"phone"`
+}
+
+func (s *Server) getOwnProfile(w http.ResponseWriter, r *http.Request) {
+	uc := s.user(r)
+	var profile ownProfile
+	if err := s.pool.QueryRow(r.Context(), `SELECT full_name,email,phone FROM users WHERE id=$1 AND is_active`, uc.UserID).Scan(&profile.FullName, &profile.Email, &profile.Phone); err != nil {
+		httpx.Fail(w, http.StatusNotFound, "NOT_FOUND", "profil akun tidak ditemukan", nil)
+		return
+	}
+	httpx.JSON(w, http.StatusOK, profile, nil)
+}
+
+func (s *Server) updateOwnProfile(w http.ResponseWriter, r *http.Request) {
+	uc := s.user(r)
+	var body struct {
+		FullName *string `json:"fullName"`
+		Email    *string `json:"email"`
+		Phone    *string `json:"phone"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		httpx.Fail(w, http.StatusBadRequest, "BAD_REQUEST", "invalid json", nil)
+		return
+	}
+	if body.FullName == nil && body.Email == nil && body.Phone == nil {
+		httpx.Fail(w, http.StatusBadRequest, "BAD_REQUEST", "tidak ada perubahan profil", nil)
+		return
+	}
+	var fullName any
+	if body.FullName != nil {
+		name := strings.TrimSpace(*body.FullName)
+		if len([]rune(name)) < 2 || len([]rune(name)) > 120 {
+			httpx.Fail(w, http.StatusBadRequest, "INVALID_NAME", "nama harus berisi 2 sampai 120 karakter", nil)
+			return
+		}
+		fullName = name
+	}
+	var email any
+	if body.Email != nil {
+		value := strings.TrimSpace(*body.Email)
+		if value != "" {
+			parsed, err := mail.ParseAddress(value)
+			if err != nil || parsed.Address != value || len(value) > 254 {
+				httpx.Fail(w, http.StatusBadRequest, "INVALID_EMAIL", "format email tidak valid", nil)
+				return
+			}
+		}
+		email = nullableString(value)
+	}
+	var phone any
+	if body.Phone != nil {
+		value := strings.TrimSpace(*body.Phone)
+		if len([]rune(value)) > 32 {
+			httpx.Fail(w, http.StatusBadRequest, "INVALID_PHONE", "nomor telepon maksimal 32 karakter", nil)
+			return
+		}
+		phone = nullableString(value)
+	}
+	_, err := s.pool.Exec(r.Context(), `
+		UPDATE users SET
+			full_name=COALESCE($2,full_name),
+			email=CASE WHEN $3 THEN $4 ELSE email END,
+			phone=CASE WHEN $5 THEN $6 ELSE phone END,
+			updated_at=now()
+		WHERE id=$1 AND is_active
+	`, uc.UserID, fullName, body.Email != nil, email, body.Phone != nil, phone)
+	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+			httpx.Fail(w, http.StatusConflict, "PROFILE_CONTACT_TAKEN", "email atau nomor telepon sudah digunakan akun lain", nil)
+			return
+		}
+		httpx.Fail(w, http.StatusInternalServerError, "SERVER_ERROR", "profil gagal disimpan", nil)
+		return
+	}
+	fields := map[string]any{}
+	if body.FullName != nil { fields["fullName"] = true }
+	if body.Email != nil { fields["email"] = true }
+	if body.Phone != nil { fields["phone"] = true }
+	s.audit(r.Context(), uc, "auth.profile.update", "user", uc.UserID, map[string]any{"fields": sortedKeys(fields)})
+	s.getOwnProfile(w, r)
 }
 
 type loginReq struct {

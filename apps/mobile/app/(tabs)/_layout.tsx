@@ -31,6 +31,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="returns" options={{ href: retail ? null : undefined, title: "Retur", tabBarLabel: "Retur", tabBarAccessibilityLabel: "Retur dan penukaran", tabBarIcon: ({ color }) => <Ionicons name="swap-horizontal-outline" size={22} color={color} /> }} />
       <Tabs.Screen name="more" options={{ href: partner ? null : undefined, title: "Menu", tabBarLabel: "Menu", tabBarAccessibilityLabel: "Menu semua fitur", tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? "grid" : "grid-outline"} size={22} color={color} /> }} />
       <Tabs.Screen name="sync" options={{ title: "Akun & Sinkronisasi", tabBarLabel: partner ? "Profil" : "Akun", tabBarAccessibilityLabel: "Akun dan sinkronisasi", tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? "person-circle" : "person-circle-outline"} size={22} color={color} /> }} />
+      <Tabs.Screen name="account" options={{ href: null, title: "Profil & keamanan" }} />
       <Tabs.Screen name="customers" options={{ href: null, title: "Pelanggan" }} />
       <Tabs.Screen name="sales" options={{ href: null, title: "Penjualan", headerShown: false }} />
       <Tabs.Screen name="field" options={{ href: null, title: "Peta & kunjungan" }} />

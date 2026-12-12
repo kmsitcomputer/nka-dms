@@ -1,61 +1,77 @@
 {
-  "routeCount": 194,
+  "routeCount": 196,
   "routes": [
     {
       "method": "POST",
       "path": "/api/v1/auth/login",
       "routeFunction": "authRoutes",
       "handler": "login",
-      "handlerSource": "apps/api/internal/server/auth_handlers.go:38",
-      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:17"
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:130",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:21"
     },
     {
       "method": "POST",
       "path": "/api/v1/auth/password/change",
       "routeFunction": "authRoutes",
       "handler": "changeOwnPassword",
-      "handlerSource": "apps/api/internal/server/auth_handlers.go:73",
-      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:20"
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:165",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:24"
     },
     {
       "method": "POST",
       "path": "/api/v1/auth/logout",
       "routeFunction": "authRoutes",
       "handler": "logout",
-      "handlerSource": "apps/api/internal/server/auth_handlers.go:106",
-      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:24"
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:198",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:28"
     },
     {
       "method": "GET",
       "path": "/api/v1/auth/me",
       "routeFunction": "authRoutes",
       "handler": "authMe",
-      "handlerSource": "apps/api/internal/server/auth_handlers.go:125",
-      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:25"
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:217",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:29"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/profile",
+      "routeFunction": "authRoutes",
+      "handler": "getOwnProfile",
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:45",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:30"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/auth/profile",
+      "routeFunction": "authRoutes",
+      "handler": "updateOwnProfile",
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:55",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:31"
     },
     {
       "method": "GET",
       "path": "/api/v1/auth/contexts",
       "routeFunction": "authRoutes",
       "handler": "authContexts",
-      "handlerSource": "apps/api/internal/server/auth_handlers.go:134",
-      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:26"
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:226",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:32"
     },
     {
       "method": "POST",
       "path": "/api/v1/auth/context",
       "routeFunction": "authRoutes",
       "handler": "authSetContext",
-      "handlerSource": "apps/api/internal/server/auth_handlers.go:170",
-      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:27"
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:262",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:33"
     },
     {
       "method": "GET",
       "path": "/api/v1/auth/sessions",
       "routeFunction": "authRoutes",
       "handler": "listSessions",
-      "handlerSource": "apps/api/internal/server/auth_handlers.go:206",
-      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:28"
+      "handlerSource": "apps/api/internal/server/auth_handlers.go:298",
+      "routeSource": "apps/api/internal/server/server.go:50 -\u003e apps/api/internal/server/auth_handlers.go:34"
     },
     {
       "method": "GET",
@@ -1350,7 +1366,7 @@
       "path": "/api/v1/sync/changes",
       "routeFunction": "syncRoutes",
       "handler": "syncChanges",
-      "handlerSource": "apps/api/internal/server/handlers_extended.go:714",
+      "handlerSource": "apps/api/internal/server/handlers_extended.go:742",
       "routeSource": "apps/api/internal/server/server.go:90 -\u003e apps/api/internal/server/handlers_platform.go:964"
     },
     {
@@ -1366,7 +1382,7 @@
       "path": "/api/v1/sync/retry",
       "routeFunction": "syncRoutes",
       "handler": "syncRetry",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1464",
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1484",
       "routeSource": "apps/api/internal/server/server.go:90 -\u003e apps/api/internal/server/handlers_platform.go:966"
     },
     {
@@ -1374,7 +1390,7 @@
       "path": "/api/v1/sync/conflicts",
       "routeFunction": "syncRoutes",
       "handler": "syncConflicts",
-      "handlerSource": "apps/api/internal/server/handlers_extended.go:776",
+      "handlerSource": "apps/api/internal/server/handlers_extended.go:804",
       "routeSource": "apps/api/internal/server/server.go:90 -\u003e apps/api/internal/server/handlers_platform.go:967"
     },
     {
@@ -1382,7 +1398,7 @@
       "path": "/api/v1/sync/conflicts/{id}/resolve",
       "routeFunction": "syncRoutes",
       "handler": "syncResolveConflict",
-      "handlerSource": "apps/api/internal/server/handlers_extended.go:816",
+      "handlerSource": "apps/api/internal/server/handlers_extended.go:844",
       "routeSource": "apps/api/internal/server/server.go:90 -\u003e apps/api/internal/server/handlers_platform.go:968"
     },
     {
@@ -1390,7 +1406,7 @@
       "path": "/api/v1/sync/outbox/{outboxId}/resolve",
       "routeFunction": "syncRoutes",
       "handler": "syncResolveConflict",
-      "handlerSource": "apps/api/internal/server/handlers_extended.go:816",
+      "handlerSource": "apps/api/internal/server/handlers_extended.go:844",
       "routeSource": "apps/api/internal/server/server.go:90 -\u003e apps/api/internal/server/handlers_platform.go:969"
     },
     {
@@ -1398,7 +1414,7 @@
       "path": "/api/v1/sync/status",
       "routeFunction": "syncRoutes",
       "handler": "syncStatus",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1478",
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1498",
       "routeSource": "apps/api/internal/server/server.go:90 -\u003e apps/api/internal/server/handlers_platform.go:970"
     },
     {
@@ -1406,152 +1422,152 @@
       "path": "/api/v1/notifications",
       "routeFunction": "notificationRoutes",
       "handler": "listNotifications",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1515",
-      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1498"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1535",
+      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1518"
     },
     {
       "method": "GET",
       "path": "/api/v1/notifications/push-status",
       "routeFunction": "notificationRoutes",
       "handler": "pushStatus",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1507",
-      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1499"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1527",
+      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1519"
     },
     {
       "method": "POST",
       "path": "/api/v1/notifications/read-all",
       "routeFunction": "notificationRoutes",
       "handler": "readAllNotifications",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1614",
-      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1500"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1634",
+      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1520"
     },
     {
       "method": "POST",
       "path": "/api/v1/notifications/{id}/read",
       "routeFunction": "notificationRoutes",
       "handler": "readNotification",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1559",
-      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1501"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1579",
+      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1521"
     },
     {
       "method": "POST",
       "path": "/api/v1/notifications/devices",
       "routeFunction": "notificationRoutes",
       "handler": "registerPushToken",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1578",
-      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1502"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1598",
+      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1522"
     },
     {
       "method": "DELETE",
       "path": "/api/v1/notifications/devices",
       "routeFunction": "notificationRoutes",
       "handler": "deletePushToken",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1596",
-      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1503"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1616",
+      "routeSource": "apps/api/internal/server/server.go:91 -\u003e apps/api/internal/server/handlers_platform.go:1523"
     },
     {
       "method": "GET",
       "path": "/api/v1/announcements",
       "routeFunction": "announcementRoutes",
       "handler": "listAnnouncements",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1630",
-      "routeSource": "apps/api/internal/server/server.go:92 -\u003e apps/api/internal/server/handlers_platform.go:1625"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1650",
+      "routeSource": "apps/api/internal/server/server.go:92 -\u003e apps/api/internal/server/handlers_platform.go:1645"
     },
     {
       "method": "POST",
       "path": "/api/v1/announcements",
       "routeFunction": "announcementRoutes",
       "handler": "publishAnnouncement",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1649",
-      "routeSource": "apps/api/internal/server/server.go:92 -\u003e apps/api/internal/server/handlers_platform.go:1626"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1669",
+      "routeSource": "apps/api/internal/server/server.go:92 -\u003e apps/api/internal/server/handlers_platform.go:1646"
     },
     {
       "method": "POST",
       "path": "/api/v1/files/upload",
       "routeFunction": "fileRoutes",
       "handler": "uploadFile",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1785",
-      "routeSource": "apps/api/internal/server/server.go:93 -\u003e apps/api/internal/server/handlers_platform.go:1780"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1805",
+      "routeSource": "apps/api/internal/server/server.go:93 -\u003e apps/api/internal/server/handlers_platform.go:1800"
     },
     {
       "method": "GET",
       "path": "/api/v1/files/{id}/download",
       "routeFunction": "fileRoutes",
       "handler": "downloadFile",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1815",
-      "routeSource": "apps/api/internal/server/server.go:93 -\u003e apps/api/internal/server/handlers_platform.go:1781"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1835",
+      "routeSource": "apps/api/internal/server/server.go:93 -\u003e apps/api/internal/server/handlers_platform.go:1801"
     },
     {
       "method": "GET",
       "path": "/api/v1/system/settings",
       "routeFunction": "systemRoutes",
       "handler": "getSettings",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1903",
-      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1851"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1923",
+      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1871"
     },
     {
       "method": "PUT",
       "path": "/api/v1/system/settings/gps-validation-radius",
       "routeFunction": "systemRoutes",
       "handler": "setGPSValidationRadius",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1881",
-      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1852"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1901",
+      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1872"
     },
     {
       "method": "GET",
       "path": "/api/v1/system/status",
       "routeFunction": "systemRoutes",
       "handler": "systemStatus",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1916",
-      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1853"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1936",
+      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1873"
     },
     {
       "method": "GET",
       "path": "/api/v1/system/metrics",
       "routeFunction": "systemRoutes",
       "handler": "systemMetrics",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1862",
-      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1854"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1882",
+      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1874"
     },
     {
       "method": "GET",
       "path": "/api/v1/system/metrics/prometheus",
       "routeFunction": "systemRoutes",
       "handler": "systemPrometheusMetrics",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1875",
-      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1855"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1895",
+      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1875"
     },
     {
       "method": "GET",
       "path": "/api/v1/system/backups",
       "routeFunction": "systemRoutes",
       "handler": "backupList",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1967",
-      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1856"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1987",
+      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1876"
     },
     {
       "method": "POST",
       "path": "/api/v1/system/backups",
       "routeFunction": "systemRoutes",
       "handler": "createBackup",
-      "handlerSource": "apps/api/internal/server/handlers_extended.go:1065",
-      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1857"
+      "handlerSource": "apps/api/internal/server/handlers_extended.go:1093",
+      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1877"
     },
     {
       "method": "POST",
       "path": "/api/v1/system/backups/{id}/verify",
       "routeFunction": "systemRoutes",
       "handler": "verifyBackup",
-      "handlerSource": "apps/api/internal/server/handlers_extended.go:1082",
-      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1858"
+      "handlerSource": "apps/api/internal/server/handlers_extended.go:1110",
+      "routeSource": "apps/api/internal/server/server.go:94 -\u003e apps/api/internal/server/handlers_platform.go:1878"
     },
     {
       "method": "GET",
       "path": "/api/v1/audit-logs",
       "routeFunction": "auditRoutes",
       "handler": "listAuditLogs",
-      "handlerSource": "apps/api/internal/server/handlers_platform.go:1928",
-      "routeSource": "apps/api/internal/server/server.go:95 -\u003e apps/api/internal/server/handlers_platform.go:1924"
+      "handlerSource": "apps/api/internal/server/handlers_platform.go:1948",
+      "routeSource": "apps/api/internal/server/server.go:95 -\u003e apps/api/internal/server/handlers_platform.go:1944"
     }
   ]
 }

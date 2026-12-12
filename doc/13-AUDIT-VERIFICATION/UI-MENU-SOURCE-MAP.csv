@@ -190,3 +190,17 @@ Android+iOS,PARTNER,Retur & penukaran,/(tabs)/returns,apps/mobile/app/(tabs)/ret
 Android+iOS,PARTNER,Draft retur offline,/(tabs)/offline,apps/mobile/app/(tabs)/offline.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
 Android+iOS,PARTNER,Notifikasi,/(tabs)/notifications,apps/mobile/app/(tabs)/notifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
 Android+iOS,PARTNER,Profil & keluar,/(tabs)/sync,apps/mobile/app/(tabs)/sync.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Profil & keamanan,/account,AccountPage,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Profil & keamanan,/account,AccountPage,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Profil & keamanan,/account,AccountPage,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Profil & keamanan,/account,AccountPage,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Profil & keamanan,/account,AccountPage,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES_RETAIL,Profil & keamanan,/account,AccountPage,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,PARTNER,Profil & keamanan,/account,AccountPage,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Profil & keamanan,/account,apps/mobile/app/(tabs)/account.tsx,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Profil & keamanan,/account,apps/mobile/app/(tabs)/account.tsx,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Profil & keamanan,/account,apps/mobile/app/(tabs)/account.tsx,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Profil & keamanan,/account,apps/mobile/app/(tabs)/account.tsx,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Profil & keamanan,/account,apps/mobile/app/(tabs)/account.tsx,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Profil & keamanan,/account,apps/mobile/app/(tabs)/account.tsx,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,PARTNER,Profil & keamanan,/account,apps/mobile/app/(tabs)/account.tsx,Personal profile and password actions; session-authenticated API,See ACTION-LEVEL-PERMISSION-REGISTRY.md

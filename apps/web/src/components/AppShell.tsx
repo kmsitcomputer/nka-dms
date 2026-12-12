@@ -1,6 +1,6 @@
 import type { AuthContext } from "@nka/shared-types";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, ChevronRight, Menu, Moon, Search, Sun, LogOut, Bell, PanelLeftClose, PanelLeftOpen, ArrowRight } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, Moon, Search, Sun, LogOut, Bell, PanelLeftClose, PanelLeftOpen, ArrowRight, UserRound } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -137,6 +137,9 @@ export function AppShell({ user, children }: { user: AuthContext; children: Reac
                   ))}
                 </select>
               ) : null}
+              <Link to="/account" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-500/10 dark:text-emerald-100" aria-label="Profil dan keamanan akun" title="Profil dan keamanan akun">
+                <UserRound className="h-5 w-5"/><span className="hidden sm:inline">Akun</span>
+              </Link>
               <button type="button" onClick={toggleTheme} className="p-2 rounded-lg hover:bg-emerald-500/10" aria-label="Tema">
                 <Sun className="dark:hidden w-5 h-5" />
                 <Moon className="hidden dark:block w-5 h-5" />

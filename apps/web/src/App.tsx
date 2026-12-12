@@ -35,6 +35,7 @@ import { SupplierReceivingPage } from "./pages/SupplierReceivingPage";
 import { AuditBackupPage } from "./pages/AuditBackupPage";
 import { FinancePage } from "./pages/FinancePage";
 import { ChangePasswordPage } from "./pages/ChangePasswordPage";
+import { AccountPage } from "./pages/AccountPage";
 
 export default function App() {
   const theme = useThemeStore((s) => s.theme);
@@ -75,6 +76,7 @@ export default function App() {
       <AppShell user={meQuery.data}>
         <Routes>
           <Route path="/" element={<DashboardPage roleCode={meQuery.data.roleCode} />} />
+          <Route path="/account" element={<AccountPage username={meQuery.data.username} roleName={meQuery.data.roleCode.replace(/_/g, " ")} />} />
           <Route path="/branches" element={<BranchesPage roleCode={meQuery.data.roleCode} />} />
           <Route path="/employees" element={<EmployeeManagementPage roleCode={meQuery.data.roleCode} branchId={meQuery.data.branchId} />} />
           <Route path="/products" element={<ProductsPage roleCode={meQuery.data.roleCode} />} />

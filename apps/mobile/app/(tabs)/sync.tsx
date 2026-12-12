@@ -62,6 +62,7 @@ export default function SyncTab() {
         <Text style={[resolveMobileStyle(styles.conflictHeading), dark && { color: "#f0fdf4" }]}>Profil akun</Text>
         <Text style={[resolveMobileStyle(styles.detailTitle), dark && { color: "#f0fdf4" }]}>{user.fullName}</Text>
         <Text style={[resolveMobileStyle(styles.note), dark && { color: "#b6c8bd" }]}>{user.username} · {user.roleCode.replace(/_/g, " ")}{user.branchCode ? ` · ${user.branchCode}` : ""}</Text>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/account")} style={[resolveMobileStyle(styles.themeToggle), { alignSelf: "flex-start", marginTop: 8 }]}><Text style={resolveMobileStyle(styles.themeToggleText)}>Kelola profil & password</Text></Pressable>
       </View> : null}
       <Text style={[resolveMobileStyle(styles.title), { color: dark ? "#8ce2b5" : "#047857" }]}>Status Sinkronisasi</Text>
       <View style={[resolveMobileStyle(styles.themeCard), { backgroundColor: dark ? "#13271e" : "#fff", borderColor: dark ? "#286448" : "#c9ddd1" }]}>
