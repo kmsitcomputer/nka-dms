@@ -1223,6 +1223,7 @@ ab37aca703c47b34af115c541e865ae830e5ec41a2b7a10e394363890a53c464  13-AUDIT-VERIF
 2ce8fe614815c4cf341fc31b4547f746445c21c86f9f7b50fcf2d5e9980fc7e2  13-AUDIT-VERIFICATION/evidence/technical-completion-001/openapi-static-contract-validation-20261212.json
 a55202197156c0130b0517eaae14de65aab977d78684137f3badd75fdfb091f4  13-AUDIT-VERIFICATION/evidence/technical-completion-001/openapi-success-response-schema-gaps-20261211.json
 b25d12e0085e1e24e52b1583f18dbb38636c85580da08a77b35666c3ede220dd  13-AUDIT-VERIFICATION/evidence/technical-completion-001/openapi-success-schema-remediation-20261212.json
+987f3e706cce99307fd7bb16fea3198e2e24fc9aa4ca00b792077355f8412b02  13-AUDIT-VERIFICATION/evidence/technical-completion-001/pst-fee-cbg-branch-scope-20261212.json
 748fc2da975e052cba0248c338203df4ea41bedbee76dfd0e71aa7495e4c18ee  13-AUDIT-VERIFICATION/evidence/technical-completion-001/sales-preverification-edit-and-history-20261211.json
 83b5c5560de5f00ae9cd1789a00cfa0986a4d21068094af15a048194e66878f4  13-AUDIT-VERIFICATION/evidence/technical-completion-001/sales-preverification-edit-and-history-20261211.md
 333f979b9fc124388b20bdd6799a6ee07c901388122125451dc9f9b9cccb5dd1  13-AUDIT-VERIFICATION/evidence/technical-completion-001/sales-web-edit-form-loaded-dev-20261211.png

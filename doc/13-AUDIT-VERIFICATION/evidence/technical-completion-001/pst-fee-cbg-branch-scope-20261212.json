@@ -1,0 +1,25 @@
+{
+  "date_utc": "2026-12-12",
+  "environment": "production",
+  "policy": {
+    "id": "99662ab7-69af-435d-b232-ea0b8a7104eb",
+    "name": "PST-FEE-CBG",
+    "scope": "SALES",
+    "branch_id": "8a35fc96-58ab-4cf4-a0f9-6144254f126c",
+    "branch_code": "PST",
+    "active": true,
+    "employee_id": null,
+    "effective_versions_preserved": 1,
+    "active_global_policy_after_change": false
+  },
+  "change": "Bound the existing policy to PST; preserved its existing fee version and tiers.",
+  "backup": {
+    "timestamp_utc": "20261212T132135Z",
+    "database_sha256": "71426b5cb6471fc1277a83e9c4fff76e60a866a21616d803b51728bc0fb79ac0",
+    "media_sha256": "6e3569e7eea57af646b8401eb0f069061ae73b8e8ff78d7cadc66da40d52c2db"
+  },
+  "post_change_checks": {
+    "health_http": 200,
+    "readiness_http": 200
+  }
+}
