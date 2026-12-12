@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "environment": "DEV API on localhost:19080; isolated iPhone 17 Pro simulator FA929BE3-3453-492E-8634-B5C2FF6A7288; app built from current local Expo/iOS source into temporary DerivedData and manually ad-hoc signed with app entitlements for simulator SecureStore",
+  "scope": "Central iOS native product create form and canonical DEV persistence",
+  "fixture": {
+    "sku": "QACP025IOS20261206",
+    "productId": "0491e068-2f1f-4d92-9604-8a484ee8f179",
+    "name": "QAC025iOSPriceSchedule",
+    "brand": "Ultra Jaya",
+    "category": "Susu UHT",
+    "pcsPerCarton": 24,
+    "priceCarton": 12000,
+    "pricePCS": 500,
+    "state": "inactive QA-only; no stock or transaction references"
+  },
+  "result": [
+    "Authenticated as the Central test account on the isolated iOS simulator.",
+    "Central product manager loaded the 26 official products and images.",
+    "Native product-create form submitted the exact inactive QA product; DEV API returned HTTP 201 and list refresh returned HTTP 200.",
+    "DEV DB independently confirmed SKU, product name, inactive status, 24 PCS/carton, Rp12,000/carton, Rp500/PCS and its initial price version.",
+    "Screenshot shows the created QA row and neighboring Ultra Jaya catalog products: ios-central-product-create-runtime-20261206.png."
+  ],
+  "cleanup": {
+    "method": "Exact QA product and its related price rows were removed after product-FK preflight; a later scheduled-version API check created one additional exact version and was also cleaned transactionally.",
+    "verification": "zero product, product-price and QA-version rows remain for QACP025IOS20261206"
+  },
+  "limitations": [
+    "This evidence is for Central iOS product creation only; it does not verify iOS product edit submission, price scheduling UI, or all six roles.",
+    "iOS photo upload is Owner-confirmed in owner-confirmed-product-media-upload-20261206.json and was not repeated.",
+    "iOS brand/category management is Owner-confirmed in owner-confirmed-taxonomy-crossplatform-20261206.json and was not repeated."
+  ]
+}

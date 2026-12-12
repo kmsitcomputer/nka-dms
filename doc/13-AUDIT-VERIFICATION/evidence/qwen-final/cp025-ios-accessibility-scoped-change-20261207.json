@@ -1,0 +1,13 @@
+{
+  "checkpoint": "CP-025",
+  "recordedAt": "2026-12-07 Asia/Jakarta",
+  "change": "The native product form now exposes stable accessibility labels/test IDs for SKU, product name, PCS/carton, carton price, scheduled-effective time and save. While the form is open, the long product catalog is hidden from the accessibility tree; it remains visually rendered. The edit container is marked as a modal accessibility region.",
+  "files": ["apps/mobile/app/product-management.tsx"],
+  "verification": {
+    "command": "node_modules/.bin/tsc --noEmit -p apps/mobile/tsconfig.json",
+    "result": "PASS; exit 0",
+    "simulatorBuild": "Not completed. Xcode Release simulator build was interrupted before disk exhaustion; generated Release-iphonesimulator intermediate/product folders were removed. No new binary was installed and no runtime result is inferred.",
+    "disk": "Available disk fell below 1 GiB during a universal simulator build. Build was interrupted, generated release artifacts were removed, and available space recovered to approximately 1.1 GiB."
+  },
+  "acceptance": "Accessibility-tree responsiveness and scheduled-price submission remain unverified. CP-025 remains PARTIAL."
+}

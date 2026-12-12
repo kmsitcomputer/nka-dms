@@ -1,0 +1,168 @@
+{
+  "timestamp": "2026-12-06",
+  "role": "CENTRAL",
+  "surface": "Web Safari-equivalent Chromium runtime",
+  "productRows": 26,
+  "loadedPhotos": 26,
+  "missing": [],
+  "apiErrors": [],
+  "items": [
+    {
+      "sku": "row-1",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Sari Asem Jawa 250 ml"
+    },
+    {
+      "sku": "row-2",
+      "loaded": true,
+      "width": 260,
+      "alt": "Sari Kacang Hijau 250 ml"
+    },
+    {
+      "sku": "row-3",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 125 ml — Coklat"
+    },
+    {
+      "sku": "row-4",
+      "loaded": true,
+      "width": 146,
+      "alt": "Susu Ultra UHT 125 ml — Full Cream"
+    },
+    {
+      "sku": "row-5",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 125 ml — Stroberi"
+    },
+    {
+      "sku": "row-6",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 1 Liter — Coklat"
+    },
+    {
+      "sku": "row-7",
+      "loaded": true,
+      "width": 250,
+      "alt": "Susu Ultra UHT 1 Liter — Full Cream"
+    },
+    {
+      "sku": "row-8",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 200 ml — Blueberry"
+    },
+    {
+      "sku": "row-9",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 200 ml — Butterscotch"
+    },
+    {
+      "sku": "row-10",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 200 ml — Caramel"
+    },
+    {
+      "sku": "row-11",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 200 ml — Coklat"
+    },
+    {
+      "sku": "row-12",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 200 ml — Full Cream"
+    },
+    {
+      "sku": "row-13",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 200 ml — Stroberi"
+    },
+    {
+      "sku": "row-14",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 200 ml — Taro"
+    },
+    {
+      "sku": "row-15",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 250 ml — Coklat"
+    },
+    {
+      "sku": "row-16",
+      "loaded": true,
+      "width": 155,
+      "alt": "Susu Ultra UHT 250 ml — Full Cream"
+    },
+    {
+      "sku": "row-17",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Susu Ultra UHT 250 ml — Stroberi"
+    },
+    {
+      "sku": "row-18",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Teh Kotak UHT 300 ml — Apel"
+    },
+    {
+      "sku": "row-19",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Teh Kotak UHT 300 ml — Blackcurrant"
+    },
+    {
+      "sku": "row-20",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Teh Kotak UHT 300 ml — Jasmine"
+    },
+    {
+      "sku": "row-21",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Teh Kotak UHT 300 ml — Leci"
+    },
+    {
+      "sku": "row-22",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Teh Kotak UHT 300 ml — Lemon"
+    },
+    {
+      "sku": "row-23",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Teh Kotak UHT 300 ml — Mangga"
+    },
+    {
+      "sku": "row-24",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Ultra Mimi UHT 125 ml — Coklat"
+    },
+    {
+      "sku": "row-25",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Ultra Mimi UHT 125 ml — Full Cream"
+    },
+    {
+      "sku": "row-26",
+      "loaded": true,
+      "width": 1254,
+      "alt": "Ultra Mimi UHT 125 ml — Stroberi"
+    }
+  ],
+  "pass": true
+}

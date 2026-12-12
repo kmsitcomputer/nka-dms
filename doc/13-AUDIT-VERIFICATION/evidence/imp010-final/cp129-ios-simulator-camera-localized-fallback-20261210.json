@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-129",
+  "purpose": "Localize the native iOS Simulator no-camera error and tell the user to use Galeri or test on a physical iPhone.",
+  "source": {
+    "file": "apps/mobile/src/native/fieldTools.ts",
+    "sha256": "e48281a411a849fe9c76ef546896daef59cbdd29b829f2f2c38a0d0208ba2028",
+    "behavior": "Maps the exact native “Camera not available on simulator” error to an Indonesian message that identifies the simulator limitation and Galeri fallback."
+  },
+  "verification": {
+    "typescript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "iosReleaseBuild": "PASS: xcodebuild Release-iphonesimulator exit code 0",
+    "bundleContainsLocalizedMessage": "PASS",
+    "appInstalled": "com.niaga.kitaabadi.dms on iPhone 17 Pro Simulator"
+  },
+  "buildHashes": {
+    "executableSha256": "4f63224a6a5164fcbe913e25cc1a3034ada1725fc0ab58fb4deeb8f3fc8c848a",
+    "mainJsBundleSha256": "09149ba93dad2f177314686acb57675430cbac6a2830157e1a53e4053f88dca8"
+  },
+  "runtimeLimit": "No physical iPhone is attached; simulator does not provide a camera. The current-source simulator-native error is documented separately in cp129-ios-simulator-camera-unavailable-current-source-20261210.json and its screenshot.",
+  "status": "Localized recovery message verified by TypeScript, Release build, and bundled-string inspection. Physical camera acceptance remains PARTIAL."
+}

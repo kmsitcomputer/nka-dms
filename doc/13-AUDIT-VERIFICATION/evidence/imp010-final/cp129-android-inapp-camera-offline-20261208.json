@@ -1,0 +1,41 @@
+{
+  "checkpoint": "CP-129",
+  "capturedAt": "2026-12-08T22:15:47+07:00",
+  "platform": "Android 17 API 37 AVD, Metro source-current session",
+  "application": {
+    "package": "com.niaga.kitaabadi.dms",
+    "installedBaseApkSha256": "44954d9b6140ac497190789c1ea0b3743219e35b1622574a1129f5b6308c0c2e",
+    "cameraModule": "expo-camera 16.0.0 CameraView / CameraX",
+    "cameraPermission": "granted"
+  },
+  "workflow": {
+    "screen": "Sales > Menu > Peta & kunjungan > Ambil Foto",
+    "captureUi": "In-app CameraView rendered; CameraX state OPEN; AVD test image visibly displayed in preview.",
+    "outboxBeforeTest": 0,
+    "outboxAfterCapture": {
+      "rows": 1,
+      "entityType": "photo",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "photo-1796742947769",
+      "localUri": "file:///data/user/0/com.niaga.kitaabadi.dms/files/field-photos/photo-1796742947643-oglsww.jpg"
+    }
+  },
+  "offlinePersistence": {
+    "network": "none (Wi-Fi and mobile data disabled before app restart)",
+    "appProcess": "force-stopped and relaunched",
+    "outboxRowAfterRestart": 1,
+    "fileAfterRestart": {
+      "location": "app documentDirectory/field-photos/",
+      "bytes": 19523,
+      "sha256": "5dc9a07e8c6d41c2d16d5e3194d8be431cd63aa303280ddb86fe6f3fa4e9cf70",
+      "hostPulledBytesHashMatchesDevice": true
+    }
+  },
+  "evidenceFiles": [
+    "cp129-android-inapp-camera-preview-20261208.png",
+    "cp129-android-inapp-camera-photo-20261208.jpg"
+  ],
+  "cleanup": {"qaOutboxRowsAfterCleanup": 0, "qaPhotoFilesAfterCleanup": 0, "networkRestored": true, "primaryDevOrProductionWrites": 0},
+  "result": "Android in-app camera capture, permanent local file copy, photo outbox enqueue, and restart persistence verified. Photo was not uploaded; reconnect synchronization, uploader ownership, server byte/hash integrity, background retry, and iOS physical camera remain unverified. CP-129 stays PARTIAL. The captured image is the emulator's synthetic camera test image, not a business/customer photograph."
+}

@@ -1,0 +1,21 @@
+{
+  "checkpoint": "CP-148",
+  "tested_at": "2026-12-05",
+  "environment": "Disposable PostgreSQL database created within local DEV Postgres; database name contains _test_; all 17 migrations applied; database dropped after run.",
+  "command": "NKA_TEST_DATABASE_URL=<isolated test DSN> go test ./internal/db -run TestSchemaConstraintsAndIdempotencyRace -count=1 -v",
+  "result": "PASS",
+  "covered": [
+    "positive pcs_per_carton check",
+    "unique product SKU",
+    "unique product-price version pair",
+    "nonnegative price check",
+    "nonnegative inventory check",
+    "positive sale item/payment quantities",
+    "foreign key branch reference",
+    "unique branch/date closing",
+    "positive return quantity",
+    "append-only transaction correction update/delete",
+    "concurrent duplicate sale idempotency; exactly one transaction row"
+  ],
+  "limitations": "This focused integration set does not exercise every DDL constraint or concurrent API endpoint. CP-148/FAV-T10 remains PARTIAL pending broader API contract and constraint/concurrency coverage."
+}

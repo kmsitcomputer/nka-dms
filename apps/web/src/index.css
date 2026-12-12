@@ -1,0 +1,52 @@
+@import "../../../packages/design-tokens/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--nka-font-sans);
+  background: var(--nka-page-mesh), linear-gradient(160deg, #ecfdf5 0%, #ffffff 40%, #fffbeb 100%);
+}
+
+[data-theme="dark"] body {
+  background: radial-gradient(ellipse 80% 50% at 0% 0%, rgba(16, 185, 129, 0.12), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(184, 134, 11, 0.1), transparent 45%),
+    linear-gradient(165deg, #020617 0%, #0f172a 50%, #022c22 100%);
+}
+
+@layer components {
+  .nka-glass {
+    @apply backdrop-blur-xl border rounded-2xl shadow-glass;
+    background: var(--nka-surface);
+    border-color: var(--nka-glass-border);
+  }
+  .nka-gradient-card {
+    @apply nka-glass bg-gradient-to-br from-emerald-500/10 via-white/40 to-amber-400/10 dark:from-emerald-500/20 dark:via-slate-900/60 dark:to-amber-500/10;
+  }
+  .nka-nav-active {
+    background: var(--nka-nav-active);
+    @apply text-white shadow-glass;
+  }
+  .nka-gold-rule {
+    @apply h-0.5 w-full rounded-full;
+    background: linear-gradient(90deg, transparent, #d4af37, #f97316, #d4af37, transparent);
+  }
+  .nka-sidebar-dark {
+    background: linear-gradient(180deg, #022c22 0%, #064e3b 45%, #022c22 100%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  .nka-login-backdrop {
+    background: var(--nka-page-mesh), linear-gradient(165deg, #ecfdf5 0%, #ffffff 45%, #fef3c7 100%);
+  }
+  [data-theme="dark"] .nka-login-backdrop {
+    background: radial-gradient(ellipse 70% 50% at 20% 0%, rgba(16, 185, 129, 0.15), transparent 55%),
+      linear-gradient(165deg, #020617 0%, #0f172a 55%, #022c22 100%);
+  }
+  .nka-login-glass {
+    @apply backdrop-blur-2xl rounded-3xl;
+    background: var(--nka-surface);
+    box-shadow: var(--nka-shadow-glass);
+  }
+}

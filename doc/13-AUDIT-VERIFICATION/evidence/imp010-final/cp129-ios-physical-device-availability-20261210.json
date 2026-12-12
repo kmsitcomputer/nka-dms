@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-129",
+  "purpose": "Read-only check of whether physical iPhone camera verification can run in this Mac environment.",
+  "checks": {
+    "xcrunDevicectlListDevices": "No devices found",
+    "codeSigningIdentities": 0
+  },
+  "result": "No physical iPhone is currently attached and no signing identity is available to install the unsigned device build. No camera, visit, or photo-sync test was performed.",
+  "status": "PARTIAL",
+  "acceptedOwnerFlows": "Android/iOS visit sync and photo sync remain accepted; not retested."
+}

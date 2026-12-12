@@ -1,0 +1,57 @@
+{
+  "checkpoint": "CP-129",
+  "capturedAt": "2026-12-09T01:45:06+07:00",
+  "platform": "Android API 37 AVD, standalone Release QA package",
+  "scope": "Camera-origin photo captured while network was disabled, then uploaded and applied by isolated cloned DEV after connectivity was restored for the reconnect phase.",
+  "build": {
+    "package": "com.niaga.kitaabadi.dms.cp129",
+    "apkSha256": "7417aa4060a27f163d36a83e8b133f9113413123a336073a09a8cb4ec79ee04a",
+    "apiBaseFromEmbeddedExpoConfig": "http://10.0.2.2:19081",
+    "sourceChange": "API_BASE now reads the existing Expo extra.apiUrl when the build-time public variable is not inlined."
+  },
+  "offlineCapture": {
+    "deviceDefaultNetwork": "none during camera capture",
+    "screen": "Sales > Peta & kunjungan > Ambil Foto",
+    "result": "CameraView opened and returned to the field form after shutter capture; one photo entry remained pending locally before reconnect."
+  },
+  "server": {
+    "environment": "Disposable cloned DEV database nka_imp010_continue_20261208 and clone API on port 19081; primary DEV and production not used for this write.",
+    "api": [
+      { "method": "POST", "path": "/api/v1/files/upload", "status": 201 },
+      { "method": "POST", "path": "/api/v1/sync/push", "status": 202 }
+    ],
+    "fileId": "aa7f6c41-49b6-45b8-a6a9-129900320a14",
+    "mimeType": "image/jpeg",
+    "sizeBytes": 19481,
+    "uploadedBy": "ba7a2520-abcd-454c-b38f-788b932ed388",
+    "sha256Database": "4e50f2e7a01332be8ccb77f35c9332389965ef0611acd739e28f606daed1ded5",
+    "sha256StoredBlob": "4e50f2e7a01332be8ccb77f35c9332389965ef0611acd739e28f606daed1ded5",
+    "syncOutboxId": "c9023ce9-3a80-45a3-b836-8b1ea4315618",
+    "idempotencyKey": "photo-1796755350487",
+    "serverStatus": "applied",
+    "attempts": 0,
+    "auditId": "30090b7c-8242-4659-a337-cfa739d5923b",
+    "auditAction": "photo.offline_applied",
+    "auditEntityId": "aa7f6c41-49b6-45b8-a6a9-129900320a14"
+  },
+  "limitations": [
+    "The Android account screen was not captured after the push response, so its displayed local synced/applied state is not asserted by this run.",
+    "OS background retry behavior remains unverified.",
+    "Physical-iPhone camera capture remains unverified; iOS Simulator camera hardware is unavailable."
+  ],
+  "cleanup": {
+    "preflightForeignReferences": 0,
+    "deletedExactSyncOutboxRows": 1,
+    "deletedExactAuditRows": 1,
+    "deletedExactFileRows": 1,
+    "deletedExactMediaBlob": true,
+    "postCleanupExactRows": 0,
+    "primaryDevWrites": 0,
+    "productionWrites": 0
+  },
+  "evidenceFiles": [
+    "cp129-android-camera-offline-preview-reconnect-20261209.png",
+    "cp129-android-inapp-camera-offline-20261208.json"
+  ],
+  "result": "Camera-origin offline capture, reconnect upload, server application, uploader identity metadata, matching stored-blob/database SHA-256, audit association, and exact QA cleanup are verified. CP-129 remains PARTIAL for Android UI confirmation after server response, OS background retry, and physical-iPhone camera capture."
+}

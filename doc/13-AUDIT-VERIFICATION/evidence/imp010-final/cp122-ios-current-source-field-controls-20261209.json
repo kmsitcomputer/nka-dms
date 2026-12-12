@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-12-09T05:31:49+07:00",
+  "checkpoint": "CP-122",
+  "build": {
+    "source": "apps/mobile/app/(tabs)/field.tsx",
+    "command": "scripts/mobile/build-ios-simulator.sh with Release-iphonesimulator destination EFC290EC-1B47-4F46-8F71-2106F7A048AE and EXPO_PUBLIC_API_URL=http://localhost:19080",
+    "xcodebuild": "BUILD SUCCEEDED",
+    "typescript": "tsc --noEmit -p tsconfig.json PASS",
+    "gitDiffCheck": "PASS",
+    "appBinarySha256": "32b38278fadf9cc2d98630de86fd77dffaf5fa65eb3c1de6fe8986050a4b3309",
+    "mainJsBundleSha256": "2a591d04cf5ea1af18f384c1367762ed3b5f06f335198ce329e31098db4a45bf"
+  },
+  "runtime": {
+    "device": "iOS 26.5 iPhone 17 Pro simulator, isolated UDID EFC290EC-1B47-4F46-8F71-2106F7A048AE",
+    "userContext": "Sales Uji / SALES TST1 authenticated",
+    "customerMap": "Rendered one geolocated customer, Toko KMS",
+    "accessibility": "Pilih pelanggan Toko KMS radio, Alasan bila posisi di luar radius text field, and field-record-visit button are individually exposed; submit was disabled before customer selection and enabled after selection",
+    "gpsUi": "Simulator permission status displayed Lokasi denied in the last observed screen; simulator mock location was configured to -6.950000,107.680000 while Toko KMS cached coordinates are near -6.946748,107.673760",
+    "localCache": {
+      "gps_validation_radius_meters": "100",
+      "serverTime": "2026-12-08T22:20:34.824702279Z"
+    },
+    "outboxRowsAtReadOnlySnapshot": 0,
+    "serverWrites": "No visit sync was invoked; no visit row was observed as a result of this probe."
+  },
+  "result": "PARTIAL. This run verifies current-source iOS build, map and accessible controls only. The iOS no-reason outside-radius rejection and reason-bearing enqueue were not verified: location permission remained denied in the final UI and the native submit interaction outcome was inconclusive. Do not promote CP-122.",
+  "screenshot": {
+    "path": "cp122-ios-current-source-field-controls-20261209.png",
+    "sha256": "01d14ca707d58f1c8d2d922be313ec36a757d9cd0d2314d04e0f5add49ac455b"
+  },
+  "limits": [
+    "This isolated simulator evidence does not replace physical iPhone GPS/hardware acceptance.",
+    "Previously verified iOS visit/photo sync evidence remains valid and was not repeated."
+  ]
+}

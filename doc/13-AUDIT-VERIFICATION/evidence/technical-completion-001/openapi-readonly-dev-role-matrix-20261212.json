@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-12",
+  "environment": "DEV only; authenticated GET requests; no business writes",
+  "productionTouched": false,
+  "credentialsStored": false,
+  "roles": [
+    {
+      "expectedRole": "central",
+      "account": "admin@niagakitaabadi.com",
+      "reportedRole": "CENTRAL",
+      "eligibleSuccessPayloadsChecked": 66,
+      "schemaMatches": 66,
+      "schemaMismatches": 0,
+      "notChecked": 5,
+      "reason": null,
+      "failures": []
+    },
+    {
+      "expectedRole": "branch_owner",
+      "account": "cabang1@niagakitaabadi.com",
+      "reportedRole": "BRANCH_OWNER",
+      "eligibleSuccessPayloadsChecked": 59,
+      "schemaMatches": 59,
+      "schemaMismatches": 0,
+      "notChecked": 12,
+      "reason": null,
+      "failures": []
+    },
+    {
+      "expectedRole": "branch_admin",
+      "account": "adm1@niagakitaabadi.com",
+      "reportedRole": "BRANCH_ADMIN",
+      "eligibleSuccessPayloadsChecked": 61,
+      "schemaMatches": 61,
+      "schemaMismatches": 0,
+      "notChecked": 10,
+      "reason": null,
+      "failures": []
+    },
+    {
+      "expectedRole": "warehouse",
+      "account": "warehouse@niagakitaabadi.com",
+      "reportedRole": "unknown",
+      "eligibleSuccessPayloadsChecked": 2,
+      "schemaMatches": 2,
+      "schemaMismatches": 0,
+      "notChecked": 69,
+      "reason": "Mandatory password-change gate returned 403 for /auth/me and business endpoints after DEV password reset; role-scoped payload checks need the password-change step completed first.",
+      "failures": []
+    },
+    {
+      "expectedRole": "sales",
+      "account": "sales@niagakitaabadi.com",
+      "reportedRole": "SALES",
+      "eligibleSuccessPayloadsChecked": 38,
+      "schemaMatches": 38,
+      "schemaMismatches": 0,
+      "notChecked": 33,
+      "reason": null,
+      "failures": []
+    },
+    {
+      "expectedRole": "sales_retail",
+      "account": "retail@niagakitaabadi.com",
+      "reportedRole": "SALES_RETAIL",
+      "eligibleSuccessPayloadsChecked": 24,
+      "schemaMatches": 24,
+      "schemaMismatches": 0,
+      "notChecked": 47,
+      "reason": null,
+      "failures": []
+    },
+    {
+      "expectedRole": "partner",
+      "account": "toko@niagakitaabadi.com",
+      "reportedRole": "PARTNER",
+      "eligibleSuccessPayloadsChecked": 26,
+      "schemaMatches": 26,
+      "schemaMismatches": 0,
+      "notChecked": 45,
+      "reason": null,
+      "failures": []
+    }
+  ],
+  "totalMatches": 276,
+  "totalSchemaMismatches": 0,
+  "limits": [
+    "GET operations only; no mutation response payload is exercised.",
+    "Role-specific 403 and endpoints requiring path identifiers not selected from a read list are not counted as payload validations.",
+    "Central, Branch Owner, Branch Admin, Sales, Sales Retail and Partner reports have 0 schema mismatches. Warehouse login is gated by mustChangePassword."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "platform": "Android emulator emulator-5554",
+  "role": "SALES / TST1",
+  "theme": "dark",
+  "scope": "Current authenticated role; Dashboard, product catalog, returns cart, feature menu, account and sync theme control inspected. No API writes.",
+  "screenshots_sha256": {
+    "account-sync-theme.png": "86cf8417bff85bbe98224cb4e3ea8c5c56d4fc5264fb1bdb836d018e2fac3a9c",
+    "catalog.png": "f2ab88e57fff7ef9342979956922af8bd4819aa68212da555d1b2a0debac6104",
+    "dashboard.png": "7dc9010feeca1b9960f95c359e69824e83291f71ca181cca109a8fba57ed4896",
+    "menu.png": "3379355b70ad84b9aa3b48a141e7d153e7489983ad5d985aada62488d7331187",
+    "returns.png": "0e9e4a715e01df6a8a98154281b934d6f1c9a283e8e55d535c1c080e83029c9b"
+  },
+  "result": "All inspected Sales screens use dark surfaces with readable text, product photos and green/gold action colors. Other routes and other roles remain to be verified; CP-136 stays PARTIAL."
+}

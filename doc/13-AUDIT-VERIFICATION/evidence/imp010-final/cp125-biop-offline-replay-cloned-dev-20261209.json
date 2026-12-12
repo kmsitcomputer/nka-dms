@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-09T14:24:00+07:00",
+  "checkpoint": "CP-125",
+  "environment": "Disposable cloned DEV database nka_imp010_continue_20261208 via current-binary clone API on 127.0.0.1:19081; iOS x86_64 Release Simulator NKA-CP125-Offline-Isolated-20261209B (UDID 4E270E5E-4A7F-4D4B-B71C-A7BC3367FD31), bundle com.niaga.kitaabadi.dms; primary DEV and production untouched",
+  "apiBinarySHA256": "029c7ca5912558a29598eb0873ab32e4fa53dfb725437fa38a0beaf3152c8d04",
+  "entityType": "biop",
+  "nativeIosUiLifecycle": {
+    "sourceCurrentReleaseBuild": true,
+    "loginRole": "SALES",
+    "categoryLoadedFromCloneBootstrap": true,
+    "cloneApiStoppedBeforeSave": true,
+    "localUiStatusBeforeReconnect": "biop \u00b7 pending",
+    "pendingQueueCountBeforeReconnect": 1,
+    "attemptsBeforeReconnect": 0,
+    "screenshotBeforeReconnect": "cp125-ios-biop-offline-pending-20261209.png",
+    "cloneApiRestored": true,
+    "foregroundSyncSent": 1,
+    "foregroundSyncFailed": 0,
+    "localUiStatusAfterReconnect": "biop \u00b7 synced; server: applied",
+    "attemptsAfterReconnect": 1,
+    "screenshotAfterReconnect": "cp125-ios-biop-synced-applied-20261209.png"
+  },
+  "scenario": {
+    "bootstrapExposedDisposableQaCategory": true,
+    "firstPushHttpStatus": 202,
+    "firstPushStatus": "applied",
+    "canonicalExpenseStatus": "pending",
+    "nativeUiCanonicalExpenseId": "5cbd0646-93ec-4990-bfcc-9c482ae1c42b",
+    "nativeUiOutboxId": "3541d202-90a7-49cc-96a6-f9df15f6f25e",
+    "nativeUiIdempotencyKey": "biop-1796800934389-two7qmastkn",
+    "nativeUiDeviceId": "631cce75-2e2d-4333-87df-9651766f05b9",
+    "nativeUiOutboxStatus": "applied",
+    "nativeUiAuditAction": "biop.offline_applied",
+    "nativeUiAuditEntityIdMatchesExpense": true,
+    "sameKeyReplayHttpStatus": 202,
+    "sameKeyReplayStatus": "already_queued",
+    "changesFeedMatchingRows": 1,
+    "changesFeedStatus": "applied"
+  },
+  "cleanup": {
+    "exactQaExpenseDeleted": true,
+    "exactOutboxRowDeleted": true,
+    "matchingAuditRowDeleted": true,
+    "dedicatedSyncDeviceDeleted": true,
+    "disposableQaCategoryDeleted": true,
+    "postCleanupCounts": {
+      "syncOutbox": 0,
+      "biopExpenses": 0,
+      "auditRows": 0,
+      "syncDevices": 0,
+      "expenseCategories": 0
+    }
+  },
+  "result": "PASS for source-current native iOS BIOP SQLite offline queue, foreground reconnect, canonical pending application, audit and UI reconciliation, plus same-key API retry deduplication on cloned DEV. Android native BIOP, other supported entity lifecycles/dependency ordering and OS-triggered background execution remain open."
+}

@@ -1,0 +1,13 @@
+FROM golang:1.24-alpine AS build
+ENV GOTOOLCHAIN=auto
+WORKDIR /src
+COPY apps/worker/go.mod apps/worker/go.sum ./apps/worker/
+COPY apps/worker/ ./apps/worker/
+WORKDIR /src/apps/worker
+RUN go mod download
+RUN CGO_ENABLED=0 go build -o /out/nka-worker ./cmd/worker
+
+FROM alpine:3.20
+RUN apk add --no-cache ca-certificates tzdata
+COPY --from=build /out/nka-worker /app/nka-worker
+CMD ["/app/nka-worker"]

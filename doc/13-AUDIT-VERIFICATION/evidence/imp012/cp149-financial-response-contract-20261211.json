@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-149",
+  "scope": "Handler-derived OpenAPI contract for financial accounts, opening balances, summaries, cash flow, export, and movements",
+  "source_handlers": "apps/api/internal/server/handlers_finance.go: listFinancialAccounts, createFinancialAccount, setOpeningBalance, financeSummary, financeCashFlow, exportFinanceCashFlow, listFinancialMovements",
+  "validated_operations": [
+    "GET /financial/accounts",
+    "POST /financial/accounts",
+    "POST /financial/accounts/{id}/opening-balance",
+    "GET /financial/summary",
+    "GET /financial/cash-flow",
+    "GET /financial/cash-flow/export",
+    "GET /financial/movements"
+  ],
+  "validation": {
+    "yaml_parser": "PASS",
+    "focused_schema_assertions": "8/8 PASS",
+    "source_openapi_route_coverage": "195/195; 0 missing",
+    "redocly_cli": "valid, 0 errors, 3 warnings",
+    "warnings": [
+      "OpenAPI info license metadata absent",
+      "Pre-existing ambiguous path overlap: /products/{id}/photos and /products/brands/{id}",
+      "Pre-existing ambiguous path overlap: /products/{id}/photos and /products/categories/{id}"
+    ],
+    "api_runtime_changed": false,
+    "business_data_changed": false
+  },
+  "details": "Cash flow contract documents signed net movement values, nonnegative in/out totals, optional date range, and the actual Excel MIME type for export.",
+  "remaining": "Many non-financial API operations still have generic or incomplete success-response schemas; CP-149 remains PARTIAL."
+}

@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-09T20:23:20.726377+07:00",
+  "checkpoint": "CP-127",
+  "environment": "Disposable database nka_cp125_workmanager_qa_20261209 served by current isolated API on 127.0.0.1:19088; a local one-shot proxy on 127.0.0.1:19089 dropped the first successful sync response. Primary DEV and production were not used.",
+  "apiBinarySha256": "cea1aa955a11ce5dbe60c3e46ceb75f8decef01c296b8b2b67e75c6a320a5472",
+  "entityType": "photo",
+  "user": "sales@niagakitaabadi.com",
+  "uploadedJpegSha256": "a52d7d3b2ec014f74e29db2999a049a998153b8bc13387d59ca879f690f3d031",
+  "uploadHttpStatus": 201,
+  "request": {
+    "deviceId": "13ced0d5-5992-4689-a15a-bd46cf347099",
+    "entityType": "photo",
+    "payload": {
+      "photoFileId": "2ffacb21-be01-482c-921d-8da2b9ff67d7"
+    },
+    "idempotencyKey": "cp127-photo-drop-6953fb75aa57470989f3cedaeb983df3"
+  },
+  "firstAttempt": {
+    "upstreamStatus": 202,
+    "upstreamResponseConsumed": true,
+    "upstreamStatusValue": "applied",
+    "clientObservation": "RemoteDisconnected",
+    "proxyDroppedOnlyAfterSuccessful202": true
+  },
+  "sameKeyReplay": {
+    "httpStatus": 202,
+    "status": "already_queued"
+  },
+  "canonicalCloneDbBeforeTeardown": {
+    "fileId": "2ffacb21-be01-482c-921d-8da2b9ff67d7",
+    "storagePath": "/tmp/nka-imp010-clone-media/2ffacb21-be01-482c-921d-8da2b9ff67d7",
+    "sha256": "a52d7d3b2ec014f74e29db2999a049a998153b8bc13387d59ca879f690f3d031",
+    "sizeBytes": 517,
+    "uploadedBy": "sales@niagakitaabadi.com",
+    "outboxId": "11b4ff9f-06e5-49aa-9e04-3b93d0f494a7",
+    "entityType": "photo",
+    "outboxStatus": "applied",
+    "idempotencyKey": "cp127-photo-drop-6953fb75aa57470989f3cedaeb983df3",
+    "deviceId": "13ced0d5-5992-4689-a15a-bd46cf347099",
+    "auditId": "50dde4aa-56cd-485d-a659-35c6e29f8dc4",
+    "auditAction": "photo.offline_applied",
+    "auditEntityId": "2ffacb21-be01-482c-921d-8da2b9ff67d7",
+    "auditMetadata": {
+      "result": {
+        "fileId": "2ffacb21-be01-482c-921d-8da2b9ff67d7"
+      },
+      "idempotencyKey": "cp127-photo-drop-6953fb75aa57470989f3cedaeb983df3"
+    }
+  },
+  "countsBeforeTeardown": {
+    "files": 1,
+    "outbox": 1,
+    "audit": 1
+  },
+  "result": "PASS for photo sync response loss after canonical commit followed by same-key idempotent replay. The upload and all sync writes exist only in the disposable clone and are removed by dropping that clone."
+}

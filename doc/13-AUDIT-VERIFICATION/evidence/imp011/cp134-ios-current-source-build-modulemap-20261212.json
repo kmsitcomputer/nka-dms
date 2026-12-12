@@ -1,0 +1,37 @@
+{
+  "built_at": "2026-12-11T21:23:00Z",
+  "scope": "Current-source iOS Release simulator build, install and launch; no distribution signing or business-workflow acceptance claimed",
+  "build": "PASS",
+  "build_exit_code": 0,
+  "command": "NODE_ENV=production EXPO_PUBLIC_API_URL=http://localhost:19080 REACT_NATIVE_PATH=<repo>/node_modules/react-native xcodebuild -quiet -workspace apps/mobile/ios/NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphonesimulator -destination id=3080FDF3-7A9B-4BBD-AE4D-DB4E1744ECDF -derivedDataPath /Volumes/Data/Developer/DerivedData/NKA-DMS-current-20261211 CODE_SIGNING_ALLOWED=NO build",
+  "build_log": "/tmp/nka-ios-current-filter-modulemap-implonly-build-20261212.log",
+  "dependency_fix": {
+    "cause": "ExpoSQLite vendored C declarations were unavailable to its Swift source under Xcode 26 module import.",
+    "solution": "Added a dedicated NKAExpoSQLiteC Clang module map and an implementation-only import through the existing repository postinstall hook. No SQLite engine, database schema, or app architecture was changed.",
+    "pod_install": "PASS; 94 Podfile dependencies and 99 pods installed; vendored sqlite3 header/source present.",
+    "postinstall_idempotence": "PASS; repeated patch invocation leaves exactly one implementation-only import."
+  },
+  "simulator": {
+    "device": "iPhone 17 Pro Max",
+    "ios": "26.5",
+    "udid": "3080FDF3-7A9B-4BBD-AE4D-DB4E1744ECDF",
+    "install": "PASS",
+    "launch": "PASS; Niaga Kita login screen rendered",
+    "screenshot": "evidence/imp011/cp135-central-filter-ios-pro-max-launch-20261212.png",
+    "screenshot_sha256": "ca43a6266b0a5fbae358d5e6976c4aed815f57e9be72b314473a238297789ae9"
+  },
+  "application": {
+    "display_name": "Niaga Kita",
+    "bundle_identifier": "com.niaga.kitaabadi.dms",
+    "code_signing": "Disabled for simulator build",
+    "binary_sha256": "683620788ad69e0ddc95be790d8aa5ed2f994c894d9f6f012307531dbfe394fb",
+    "embedded_js_sha256": "08e49c0ae03ebbecbf40eda4ecb3ff868a7c797f748395793634e03ee3ffd980",
+    "embedded_bundle_contains": ["Filter dashboard", "dashboard/central", "Terapkan", "Seluruh cabang"]
+  },
+  "canonical_dev_business_mutation": false,
+  "production_touched": false,
+  "limitations": [
+    "Only login-screen launch was visually verified on iOS.",
+    "Fresh login, central dashboard filter interaction, role workflows, release signing and Owner acceptance remain unverified."
+  ]
+}

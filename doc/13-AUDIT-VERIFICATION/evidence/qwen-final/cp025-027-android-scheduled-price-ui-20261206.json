@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-12-06T17:57:24.842907+07:00",
+  "environment": {
+    "platform": "Android API 37 emulator-5556",
+    "role": "CENTRAL",
+    "appId": "com.niaga.kitaabadi.dms",
+    "versionName": "0.1.0",
+    "installedApkSha256": "ea673bce88f928b0eb9dc43589987097ca18c9b5cfabf239c822ba4e3e76f6bf",
+    "api": "DEV 127.0.0.1:19080"
+  },
+  "fixture": {
+    "sku": "TST-ANDROID-PRICE-AD4F73EC",
+    "productId": "1a6bd2e4-a153-4cfa-ae06-faa32b25044b",
+    "type": "temporary inactive QA SKU"
+  },
+  "checks": [
+    {
+      "name": "native product editor shows schedule and official carton price fields",
+      "pass": true,
+      "evidence": "android-product-scheduled-price-form-20261206.png"
+    },
+    {
+      "name": "native form rounds 100000/24 to Rp4,167",
+      "pass": true
+    },
+    {
+      "name": "native save submitted scheduled version; API returned exact persisted values",
+      "pass": true,
+      "versionCode": "MOB-1796554570485",
+      "pricePcs": 4167,
+      "priceCarton": 100000,
+      "pcsPerCarton": 24,
+      "effectiveAt": "2026-12-09T11:10:00Z"
+    },
+    {
+      "name": "native history panel displays scheduled and current INIT versions",
+      "pass": true,
+      "evidence": "android-product-scheduled-price-history-20261206.png"
+    },
+    {
+      "name": "current price remains Rp4,104/PCS and Rp98,500/carton",
+      "pass": true
+    },
+    {
+      "name": "fixture cleanup",
+      "pass": true,
+      "sqlOutput": "DELETE 2\nDELETE 2\nDELETE 1",
+      "remainingProductsPriceVersionsAndPrices": "0|0|0"
+    },
+    {
+      "name": "test session logged out",
+      "pass": true,
+      "httpStatus": 204
+    }
+  ],
+  "result": "PASS",
+  "limitation": "Android Central scheduled-price submit/history verified. Effective-time transition and iOS mutation remain unverified."
+}

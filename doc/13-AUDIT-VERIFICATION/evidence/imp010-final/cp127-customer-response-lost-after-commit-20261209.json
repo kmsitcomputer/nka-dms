@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-12-09T16:58:00+07:00",
+  "checkpoint": "CP-127",
+  "environment": "Disposable cloned DEV database nka_imp010_continue_20261208; current API at 127.0.0.1:19081; localhost response-dropping proxy at 127.0.0.1:19082; primary DEV and production were not used.",
+  "apiBinarySHA256": "029c7ca5912558a29598eb0873ab32e4fa53dfb725437fa38a0beaf3152c8d04",
+  "entityType": "customer",
+  "request": {
+    "deviceId": "0dd8e493-4d0e-4234-896f-5df437313c4f",
+    "idempotencyKey": "cp127-customer-response-lost-495232ee6f74413e9213ad596408dc0c",
+    "payload": {
+      "name": "CP127-RESP-LOSS-CUSTOMER-2b0e72f886b6",
+      "address": "CP127 isolated response-loss test",
+      "phone": "08128c7e252945",
+      "latitude": -6.94675,
+      "longitude": 107.67377,
+      "photoFileId": "da285435-8c04-4f7d-a50c-e8a873a0f712"
+    },
+    "photoUploadHttpStatus": 201,
+    "uploadedFileId": "da285435-8c04-4f7d-a50c-e8a873a0f712",
+    "uploadedFileSHA256": "e09ab11f0428db223a98ab2b7a75d9833fe74a94aec4fe21e9a3c4003e00ad14"
+  },
+  "firstAttempt": {
+    "proxyUpstreamResponseConsumed": true,
+    "proxyDropsOnlyAfterSuccessful2xx": true,
+    "expectedCommittedHttpStatus": 202,
+    "clientObservation": "RemoteDisconnected"
+  },
+  "sameKeyReplay": {
+    "httpStatus": 202,
+    "status": "already_queued"
+  },
+  "canonicalCloneDbBeforeCleanup": {
+    "customerId": "307019ff-5f83-48ae-8262-5abf3f99a2cd",
+    "exactNameCount": 1,
+    "outboxId": "2e1a3313-fc43-4102-9577-12962cbc2daf",
+    "outboxEntityType": "customer",
+    "outboxStatus": "applied",
+    "matchingAuditId": "0457e05c-7d06-4307-b7c2-63d8da1446d6",
+    "matchingAuditAction": "customer.offline_applied",
+    "matchingAuditEntityId": "307019ff-5f83-48ae-8262-5abf3f99a2cd",
+    "photoReferenceCountBeforeCleanup": 1,
+    "otherProductPhotoReferencesBeforeCleanup": 0
+  },
+  "cleanup": {
+    "testCustomerDeleted": true,
+    "matchingOutboxDeleted": true,
+    "matchingApplicationAuditDeleted": true,
+    "syncDeviceDeleted": true,
+    "uploadedFileRowDeleted": true,
+    "uploadedBlobDeletedByExactPath": true,
+    "loginSessionRevokedAndDeleted": true,
+    "loginAuditDeletedByExactId": true,
+    "postCleanupCounts": {
+      "customer": 0,
+      "outbox": 0,
+      "syncDevice": 0,
+      "file": 0,
+      "applicationAudit": 0,
+      "session": 0
+    }
+  },
+  "result": "PASS for the customer offline-creation entity path: upstream 202 commit with lost client response followed by same-key 202 already_queued; exactly one canonical customer, applied outbox row and matching audit existed before exact cleanup. No sync changes-feed assertion was made. This does not close remaining CP-127 entity, retry-policy, dependency-order, or OS-background coverage."
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-05",
+  "scope": "IMP-012 / FAV-T10 OpenAPI typed response schemas for catalog/pricing/media",
+  "source_spec": "contracts/openapi/nka-api-v1.yaml",
+  "source_sha256": "a133189d443454b875bdb866bce3be28780dfda1c93964018e6b5d56134450c2",
+  "running_dev_api_image": "sha256:4c3c9b4feeb759123f74958753f547c67acac85aefcfd1584ed231c4c8ba537e",
+  "running_api_binary_sha256": "a264b6a33b0e18541f64afbf5439f72db30f8d5de506b1d7f3fc39a03b2ac81b",
+  "static_validation": {
+    "route_method_pairs_in_source": 175,
+    "route_method_pairs_in_openapi": 180,
+    "missing_pairs": 0,
+    "redocly_lint": "valid, 1 existing info.license advisory"
+  },
+  "authenticated_readonly_dev_runtime": {
+    "role": "CENTRAL",
+    "products": 26,
+    "pricing_catalog": 26,
+    "sample_price_history_rows": 1,
+    "sample_product_photo_rows": 2,
+    "response_fields_checked": [
+      "product list envelope and Product fields",
+      "product detail envelope and fields",
+      "pricing catalog item fields",
+      "price history item fields",
+      "product photo item fields"
+    ],
+    "writes_performed": false
+  },
+  "schemas_added": [
+    "Product",
+    "ProductDetail",
+    "ProductListEnvelope",
+    "ProductDetailEnvelope",
+    "PricingCatalogItem",
+    "PricingCatalogEnvelope",
+    "PriceVersion",
+    "PriceHistoryEnvelope",
+    "ProductPhoto",
+    "ProductPhotoListEnvelope",
+    "ProductPhotoMutationEnvelope",
+    "ProductPhotoRemovedEnvelope",
+    "UUIDResultEnvelope",
+    "APIError"
+  ],
+  "limitation": "Other API success responses still lack complete payload schemas; DB constraint and concurrent API endpoint coverage remain partial."
+}

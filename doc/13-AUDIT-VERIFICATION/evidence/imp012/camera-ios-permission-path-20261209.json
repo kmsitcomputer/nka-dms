@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-09",
+  "scope": "iOS physical-camera permission and capture path",
+  "change": [
+    "Camera permission check/request now uses expo-image-picker, the same native module that presents launchCameraAsync.",
+    "expo-camera CameraView remains the embedded in-app fallback.",
+    "Existing NSCameraUsageDescription retained and validated in ios/NKADMS/Info.plist."
+  ],
+  "source_files": {
+    "apps/mobile/src/native/fieldTools.ts": "75cd6fdeb8037c1bf3f00fa1ef87b1be2885fa0f8233277e624f50cedc73afc2",
+    "apps/mobile/app/(tabs)/field.tsx": "074ca14fe5fc6b1548df2ca1a99f64c7a4466ff8d10a41e24f3b91c7184788d5",
+    "apps/mobile/ios/NKADMS/Info.plist": "b40700115ed54130de6336125c1a6a0f1366e3be9f971ec186ee7d47779fcc6b"
+  },
+  "checks": {
+    "mobile_typescript": "PASS: npx tsc --noEmit",
+    "ios_info_plist": "PASS: plutil -lint; NSCameraUsageDescription present",
+    "native_dependencies": "ExpoCamera 16.0.18 and ExpoImagePicker 16.0.6 listed in Podfile.lock",
+    "physical_iphone": "NOT VERIFIED: xcrun devicectl list devices returned No devices found; no camera capture or physical-device install was claimed.",
+    "ios_simulator_native_build": "PASS: xcodebuild workspace, nkadms scheme, generic iOS Simulator destination, ARM64 only; exit 0. App Info.plist includes NSCameraUsageDescription and NSPhotoLibraryUsageDescription. Built NKADMS.debug.dylib contains ExpoCamera, CameraViewModule, ExpoImagePicker and launchCameraAsync markers."
+  },
+  "acceptance": "Native simulator build proves module linkage only. Physical iPhone capture requires an attached device and remains unverified.",
+  "native_build_artifacts": {
+    "binary_sha256": "f0d3411c87525b228e94b198c5aba0860b739c20bc65c4b31e9b97a1b45afecf",
+    "info_plist_sha256": "034dc50b6d34c3d61f5107c263a301681fbb67045392374f79537e1c9b9b64f0",
+    "ExpoCamera": true,
+    "CameraViewModule": true,
+    "ExpoImagePicker": true,
+    "launchCameraAsync": true
+  },
+  "ios_build_command": "xcodebuild -quiet -workspace ios/NKADMS.xcworkspace -scheme nkadms -destination \"generic/platform=iOS Simulator\" -derivedDataPath /tmp/nka-ios-arm64-current-20261209 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build",
+  "ios_build_exit_code": 0,
+  "temporary_derived_data": "Removed after recording the built app binary and Info.plist SHA-256 values."
+}

@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-09",
+  "checkpoint": "CP-160",
+  "scope": "Source-aligned review of six role manuals against active Web and Mobile role menus, FS-UI and Locked Decision Register",
+  "manuals": {
+    "CENTRAL": {
+      "has_role_heading": true,
+      "has_task_sections": true,
+      "has_scope_or_safety_guidance": true,
+      "characters": 2698
+    },
+    "BRANCH_OWNER": {
+      "has_role_heading": true,
+      "has_task_sections": true,
+      "has_scope_or_safety_guidance": true,
+      "characters": 2444
+    },
+    "BRANCH_ADMIN": {
+      "has_role_heading": true,
+      "has_task_sections": true,
+      "has_scope_or_safety_guidance": true,
+      "characters": 2410
+    },
+    "WAREHOUSE": {
+      "has_role_heading": true,
+      "has_task_sections": true,
+      "has_scope_or_safety_guidance": true,
+      "characters": 1864
+    },
+    "SALES": {
+      "has_role_heading": true,
+      "has_task_sections": true,
+      "has_scope_or_safety_guidance": true,
+      "characters": 2696
+    },
+    "PARTNER": {
+      "has_role_heading": true,
+      "has_task_sections": true,
+      "has_scope_or_safety_guidance": true,
+      "characters": 2049
+    }
+  },
+  "source_sha256": {
+    "docs/user-manuals/ROLE-PUSAT.md": "4e68f8648c688d3b06bef0bcbca1283dea898b92ea3827d15b6d76bb78ca903e",
+    "docs/user-manuals/ROLE-OWNER-CABANG.md": "4fb40ca1ff1e876518c93aa48cd50902a902ae244eb95f791465b19debd09c08",
+    "docs/user-manuals/ROLE-ADMIN.md": "497f1852d117a110b865da3bd566616499b98bead4b9f8a669100b408cb9d478",
+    "docs/user-manuals/ROLE-GUDANG.md": "f1b67355e2471202240af7c3f8b54101988ccd3685adf148658c0597a4633cad",
+    "docs/user-manuals/ROLE-SALES.md": "7ed96477ed354b7ac40dcf0424dff31d3a6f8d3935638ef3be40f05c8fc8b781",
+    "docs/user-manuals/ROLE-MITRA.md": "521f80e1a2507585478c87fbd782c85efe27452f4c4d48102598995414eb1950",
+    "apps/web/src/config/roleMenusStructured.ts": "59417756dd8e2d2b5e71776a4a7f64368a6402f3db6750cfdb7467b813dc5a3a",
+    "apps/mobile/app/(tabs)/more.tsx": "43a0678e5e9e9d612cce0041d2b0ba4199db7c7f680e288c11a3d206f2d02c61",
+    "doc/06-UIUX/FS-UI-001-010.md": "27c809843890a0b8f84c08d31940346f96250d48bfc455f392ee9edc80a45129",
+    "doc/01-BUSINESS/NKA-LOCKED-DECISION-REGISTER.md": "414c712b5b98bf23195f18a2d3b27e65704931cd96f10403bdc9b7ef1f6ab0af"
+  },
+  "reviewed_rules": [
+    "universal login and role/branch scope",
+    "Pusat-only product master/pricing authority",
+    "stored carton price used for carton sales/order lines",
+    "Mitra order is not a sale until Sales realization",
+    "final sale correction is reasoned and does not require Central approval",
+    "manifest does not independently mutate stock",
+    "out-of-radius GPS check-in requires a reason",
+    "offline conflict/late sync is not resolved by duplicate writes"
+  ],
+  "verification": {
+    "manual_heading/task/scope_checks": "6/6 pass",
+    "cross_platform_runtime": "not executed",
+    "role_workflow_e2e": "not executed",
+    "active_web_menu_review": "6 role menu declarations reviewed against manual navigation claims; Closing Harian included for Branch Owner/Admin",
+    "mobile_more_menu_review": "6 role menu declarations reviewed against manual navigation claims; Closing Harian included for Branch Owner/Admin; no central closing link",
+    "source_route_resolution": "See evidence/imp012/menu-route-source-coverage-20261209.json (Web 23/23 unique paths; Mobile 25/25 unique paths)"
+  },
+  "status": "PARTIAL",
+  "remaining": "Manuals now reference the active Web menu source (roleMenusStructured.ts), not legacy menus.ts; static navigation alignment was reviewed. End-to-end comparison against each role UI/API and platform acceptance remain incomplete.",
+  "activeNavigationSources": {
+    "web": "apps/web/src/config/roleMenusStructured.ts",
+    "mobile": "apps/mobile/app/(tabs)/more.tsx"
+  }
+}

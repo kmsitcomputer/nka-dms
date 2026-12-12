@@ -1,0 +1,33 @@
+/* NKA Visual Design Lock — Liquid Glass / Emerald / Gold / Orange */
+:root {
+  --nka-emerald-50: #ecfdf5;
+  --nka-emerald-500: #10b981;
+  --nka-emerald-700: #047857;
+  --nka-gold-400: #d4af37;
+  --nka-gold-600: #b8860b;
+  --nka-orange-500: #f97316;
+  --nka-surface: rgba(255, 255, 255, 0.72);
+  --nka-glass-border: rgba(255, 255, 255, 0.35);
+  --nka-sidebar-width: 280px;
+  --nka-sidebar-collapsed-width: 88px;
+  --nka-header-height: 64px;
+  --nka-radius-lg: 16px;
+  --nka-shadow-glass: 0 8px 32px rgba(4, 120, 87, 0.12);
+  --nka-font-sans: "Inter", system-ui, sans-serif;
+  --nka-page-mesh: radial-gradient(ellipse 80% 60% at 10% 0%, rgba(16, 185, 129, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(212, 175, 55, 0.14), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(249, 115, 22, 0.08), transparent 55%);
+  --nka-nav-active: linear-gradient(135deg, #047857 0%, #10b981 45%, #b8860b 100%);
+  --nka-page-bg: #f0fdf4;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --nka-surface: rgba(15, 23, 42, 0.82);
+  --nka-glass-border: rgba(148, 163, 184, 0.22);
+  --nka-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --nka-page-bg: #020617;
+  --nka-page-mesh: radial-gradient(ellipse 80% 50% at 0% 0%, rgba(16, 185, 129, 0.1), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(184, 134, 11, 0.08), transparent 45%);
+  color-scheme: dark;
+}

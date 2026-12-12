@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-05",
+  "scope": "DEV only; rejected scheduled price version rolled back",
+  "endpoint": "POST /api/v1/pricing/versions",
+  "productPcsPerCarton": 24,
+  "priceCarton": 123000,
+  "expectedPricePcs": 5125,
+  "submittedPricePcs": 5124,
+  "httpStatus": 400,
+  "errorCode": "BAD_REQUEST",
+  "priceVersionsBefore": 29,
+  "priceVersionsAfter": 29,
+  "rollbackVerified": true
+}

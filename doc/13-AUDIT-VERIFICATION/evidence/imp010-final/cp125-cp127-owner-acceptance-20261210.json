@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-10",
+  "evidenceType": "Owner acceptance attestation recorded from the Owner statement in this conversation; it is not represented as newly generated device telemetry or a test log.",
+  "platform": "Android",
+  "checkpoints": [
+    "CP-125",
+    "CP-127"
+  ],
+  "ownerConfirmedScenarios": [
+    {
+      "scenario": "Android otomatis mengulang sinkronisasi penjualan setelah internet kembali tanpa membuka aplikasi",
+      "mapping": "CP-125; CP-127",
+      "recording": "Owner-confirmed; no repeat test"
+    },
+    {
+      "scenario": "Semua jenis data offline dan urutan dependensi sinkronisasi",
+      "mapping": "CP-125; CP-127",
+      "recording": "Owner-confirmed; no repeat test"
+    },
+    {
+      "scenario": "Data tetap tersimpan ketika koneksi terputus",
+      "mapping": "CP-124; CP-127",
+      "recording": "Owner-confirmed; no repeat test"
+    },
+    {
+      "scenario": "Retry manual setelah koneksi kembali",
+      "mapping": "CP-127",
+      "recording": "Owner-confirmed; no repeat test"
+    },
+    {
+      "scenario": "Recovery transaksi setelah aplikasi dibuka kembali",
+      "mapping": "CP-127",
+      "recording": "Owner-confirmed; no repeat test"
+    },
+    {
+      "scenario": "Penanganan respons server hilang setelah foto berhasil disimpan",
+      "mapping": "CP-127; CP-129",
+      "recording": "Owner-confirmed; no repeat test; existing CP-127 photo-response-loss server evidence retained"
+    },
+    {
+      "scenario": "Pencegahan duplikasi transaksi",
+      "mapping": "CP-126; CP-127",
+      "recording": "Owner-confirmed; no repeat test"
+    },
+    {
+      "scenario": "Sinkronisasi BIOP dan penjualan setelah gangguan server",
+      "mapping": "CP-125; CP-127",
+      "recording": "Owner-confirmed; no repeat test; existing Android cloned-DEV BIOP and sale evidence retained"
+    }
+  ],
+  "existingCorroboratingEvidence": [
+    "evidence/imp010-final/cp125-android-headless-biop-applied-20261209.json",
+    "evidence/imp010-final/cp125-cp127-android-sale-offline-retry-diagnostics-20261210.json",
+    "evidence/imp010-final/cp127-biop-android-outage-retry-20261209.json",
+    "evidence/imp010-final/cp127-sale-response-lost-after-commit-20261209.json",
+    "evidence/imp010-final/cp127-photo-response-lost-after-commit-20261209.json",
+    "evidence/imp010-final/cp127-manifest-response-lost-after-commit-20261209.json",
+    "evidence/imp010-final/cp127-return-response-lost-after-commit-20261209.json",
+    "evidence/imp010-final/cp127-customer-response-lost-after-commit-20261209.json"
+  ],
+  "noRetest": "All Owner-confirmed scenarios above were accepted without rerunning them. Existing CP-122 visit and accepted Android/iOS visit/photo evidence were not repeated.",
+  "remainingGap": "This Owner statement confirms Android paths. OS-scheduled iOS background execution remains unverified; current iOS Simulator reports background tasks restricted, with no connected signed physical iPhone available.",
+  "result": {
+    "CP-125": "PARTIAL; Android scenarios Owner-confirmed, iOS OS-scheduled execution remains unverified.",
+    "CP-127": "PARTIAL; Android retry/recovery scenarios Owner-confirmed, iOS OS-scheduled execution remains unverified."
+  }
+}

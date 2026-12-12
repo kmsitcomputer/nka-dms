@@ -1,0 +1,23 @@
+{
+  "checkpoint_ids": [
+    "CP-155",
+    "CP-156"
+  ],
+  "verification_gate_ids": [
+    "VG-037"
+  ],
+  "timestamp_local": "2026-12-06 Asia/Jakarta",
+  "scope": "NKA-DMS DEV isolated restore only",
+  "api_image_id": "sha256:3d8e4d288e80444f4da6fc972b84b3ec4018ad957939649dfc4bed1786d6f2ee",
+  "isolated_database": "nka_qwen_restore_api_20261206",
+  "checks": {
+    "readyz_http": 200,
+    "central_login_http": 200,
+    "product_catalog_http": 200,
+    "product_count": 26,
+    "logout_session_revoke_http": 204,
+    "revoked_token_auth_me_http": 401
+  },
+  "result": "PASS: authenticated API read and session writes were exercised against restored DB; temporary Central identity/password fixture existed only in isolated DB copy",
+  "cleanup": "temporary API container, isolated database and environment file removed"
+}

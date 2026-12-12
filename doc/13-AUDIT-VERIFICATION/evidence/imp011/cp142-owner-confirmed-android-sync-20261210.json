@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-142",
+  "imp": "IMP-011",
+  "evidence_type": "Owner-confirmed acceptance; no duplicate test run by Codex.",
+  "platform": "Android",
+  "status": "PASS_OWNER_CONFIRMED",
+  "confirmed_cases": [
+    "Sales automatically retries synchronization when connectivity returns without reopening the app.",
+    "All data types synchronize in dependency order.",
+    "Offline data is retained while connectivity is unavailable.",
+    "Manual retry succeeds after connectivity returns.",
+    "Transaction recovery works after reopening the app.",
+    "A lost server response after the photo was saved is handled safely.",
+    "Duplicate transactions are prevented.",
+    "BIOP and sales synchronize after a server interruption."
+  ],
+  "owner_statement": "Owner stated these Android scenarios were already tested. No screenshots/logs were supplied in that message, so this entry records Owner confirmation and does not claim independent reproduction.",
+  "remaining": "Equivalent iOS cold-launch/background/foreground and offline-to-online acceptance remains open."
+}

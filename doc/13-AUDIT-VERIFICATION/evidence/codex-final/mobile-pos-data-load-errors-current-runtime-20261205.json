@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-05T09:00:41.128210+00:00",
+  "environment": "Android API 37 x86_64 emulator; DEV API",
+  "sourceChanges": [
+    "mobile POS searchable customer dropdown by name/phone",
+    "mobile POS now displays customer/catalog/history fetch failures and identifies cached offline data instead of silently showing empty lists"
+  ],
+  "checks": {
+    "mobileTypeScript": "PASS",
+    "androidGradleAssembleRelease": "PASS",
+    "installedApkMatchesBuild": true,
+    "apkSha256": "1179459d9a7dbe462393cd629164e314cefb6296af150e04d5324e72fdd7251f",
+    "installedBaseApkSha256": "1179459d9a7dbe462393cd629164e314cefb6296af150e04d5324e72fdd7251f",
+    "embeddedJsBundleSha256": "5b490b2aed2e3e72c521ca495107ad40ff6149cb3cd94ba75d3db37e6cac0983",
+    "liveSalesPos": "Customer picker shows one DEV customer Toko KMS; POS form renders selected customer/product and current prices. No error message while API is healthy."
+  },
+  "businessWrites": 0,
+  "transactionSubmissions": 0,
+  "limitations": [
+    "Offline failure branch was not runtime verified: emulator airplane-mode broadcast was rejected by system permission.",
+    "No six-role or full POS acceptance inferred."
+  ]
+}

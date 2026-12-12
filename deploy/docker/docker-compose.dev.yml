@@ -1,0 +1,109 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nka
+      POSTGRES_PASSWORD: nka_dev_password
+      POSTGRES_DB: nka_dms
+    ports:
+      - "5432:5432"
+    volumes:
+      - nka_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nka -d nka_dms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.migrate
+    environment:
+      GOOSE_DRIVER: postgres
+      GOOSE_DBSTRING: postgres://nka:nka_dev_password@postgres:5432/nka_dms?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.api
+    restart: unless-stopped
+    environment:
+      NKA_ENV: development
+      NKA_HTTP_ADDR: ":8080"
+      NKA_DATABASE_URL: postgres://nka:nka_dev_password@postgres:5432/nka_dms?sslmode=disable
+      NKA_REDIS_URL: redis://redis:6379/0
+      NKA_STORAGE_PATH: /data/media
+      NKA_SESSION_SECRET: dev-change-me-in-production
+      NKA_DEV_BOOTSTRAP_PASSWORD: ${NKA_DEV_BOOTSTRAP_PASSWORD:-}
+      NKA_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      NKA_KMSIT_ROUTING_BASE_URL: ${NKA_KMSIT_ROUTING_BASE_URL:-}
+      NKA_KMSIT_ROUTING_API_KEY: ${NKA_KMSIT_ROUTING_API_KEY:-}
+      NKA_KMSIT_ROUTING_OSRM_CAR_URL: ${NKA_KMSIT_ROUTING_OSRM_CAR_URL:-}
+      NKA_KMSIT_ROUTING_OSRM_MOTORCYCLE_URL: ${NKA_KMSIT_ROUTING_OSRM_MOTORCYCLE_URL:-}
+      NKA_FCM_SERVICE_ACCOUNT_JSON: ${NKA_FCM_SERVICE_ACCOUNT_JSON:-}
+      NKA_FCM_SERVICE_ACCOUNT_FILE: ${NKA_FCM_SERVICE_ACCOUNT_FILE:-}
+      NKA_APNS_KEY_FILE: ${NKA_APNS_KEY_FILE:-}
+      NKA_APNS_KEY_ID: ${NKA_APNS_KEY_ID:-}
+      NKA_APNS_TEAM_ID: ${NKA_APNS_TEAM_ID:-}
+      NKA_APNS_TOPIC: ${NKA_APNS_TOPIC:-}
+      NKA_APNS_PRODUCTION: ${NKA_APNS_PRODUCTION:-false}
+    ports:
+      - "19080:8080"
+    volumes:
+      - nka_media:/data/media
+      - ${NKA_PUSH_CREDENTIALS_DIR:-./push-secrets}:/run/nka-secrets:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    networks:
+      - default
+      - caddy-ingress
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      - default
+      - caddy-ingress
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.worker
+    restart: unless-stopped
+    environment:
+      NKA_DATABASE_URL: postgres://nka:nka_dev_password@postgres:5432/nka_dms?sslmode=disable
+      NKA_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  nka_pg_data:
+  nka_media:
+
+networks:
+  caddy-ingress:
+    external: true

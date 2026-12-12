@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10 / CP-122",
+  "environment": "current-source isolated API with disposable DEV clone",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "Sales login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales branch context",
+      "status": 200,
+      "result": "PASS",
+      "hasBranch": true
+    },
+    {
+      "check": "Sales reads geocoded customer for visit",
+      "status": 200,
+      "result": "PASS",
+      "found": true
+    },
+    {
+      "check": "Sales reads priced item for in-visit order",
+      "status": 200,
+      "result": "PASS",
+      "found": true
+    },
+    {
+      "check": "Configured central GPS tolerance available",
+      "status": 10.0,
+      "result": "PASS",
+      "radiusMeters": 10.0
+    },
+    {
+      "check": "Sales plans customer visit for the date",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales starts planned route",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Outside-radius check-in requires reason without creating visit",
+      "status": "GPS_REASON_REQUIRED",
+      "result": "PASS",
+      "httpStatus": 400
+    },
+    {
+      "check": "Outside-radius check-in succeeds with reason and warning",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true,
+      "gpsWarning": true,
+      "distanceMeters": 1105.90496733,
+      "radiusMeters": 10
+    },
+    {
+      "check": "Checkout without an order requires no-order reason",
+      "status": "NO_ORDER_REASON_REQUIRED",
+      "result": "PASS",
+      "httpStatus": 400
+    },
+    {
+      "check": "Sales records reason and completes no-order visit",
+      "status": "checked_out_without_order",
+      "result": "PASS"
+    },
+    {
+      "check": "Visit history retains GPS warning and no-order reason",
+      "status": 200,
+      "result": "PASS",
+      "gpsWarningReason": "akses jalan ditutup untuk simulasi",
+      "noOrderReason": "Toko sedang tutup",
+      "checkedOut": true
+    },
+    {
+      "check": "Sales completes route after visit",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales plans second route to same customer",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales starts second route",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "At-customer GPS check-in needs no warning reason",
+      "status": 201,
+      "result": "PASS",
+      "distanceMeters": 0,
+      "gpsWarning": false
+    },
+    {
+      "check": "Sales creates POS order while visit is open",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales completes ordered visit without no-order reason",
+      "status": "checked_out_with_order",
+      "result": "PASS"
+    },
+    {
+      "check": "Sales completes order route",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Ordered visit history has no no-order reason",
+      "status": 200,
+      "result": "PASS",
+      "noOrderReason": null,
+      "checkedOut": true
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "result": "PASS"
+}

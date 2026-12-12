@@ -1,0 +1,26 @@
+{
+  "checkpoint": "CP-132",
+  "scope": "Central Web audit and backup metadata monitoring",
+  "route": "/audit-backup",
+  "role_guard": "Central only",
+  "read_apis": ["GET /api/v1/audit-logs", "GET /api/v1/system/backups", "GET /api/v1/system/metrics"],
+  "ui": ["search audit action/entity/id", "database service status and latency", "backup type/path/checksum/metadata verification time", "explicit warning that metadata is not restore proof"],
+  "checks": {
+    "typescript_build": "PASS (latest Web project typecheck exit 0)",
+    "vite_build": "PASS; asset index-BbMMpzn0.js",
+    "api_go_test_internal_server": "PASS",
+    "openapi_parse": "PASS",
+    "source_openapi_route_coverage": "195/195",
+    "dev_api_image_container": "sha256:9a9ee8bc25383e1c2c0587c1b2698b59e9e89f47ec5303d5468e454afc48ccd4",
+    "dev_web_image_container": "sha256:99437a2437f19f81ab63d6e092c3f288ec31cc41538684fdb1718b2b3414114f",
+    "vhost_http": 200,
+    "api_health": 200,
+    "central_headless_browser_mock_api": {"audit_entry_rendered": true, "backup_metadata_rendered": true, "restore_warning_rendered": true, "page_errors": 0},
+    "branch_admin_audit_read": 403,
+    "branch_admin_backup_read": 403,
+    "branch_admin_system_metrics_read": 403,
+    "central_live_browser": "NOT VERIFIED; Central test login probe returned 401",
+    "business_mutation": false
+  },
+  "limitations": ["Read-only monitor only; API createBackup records metadata and is deliberately not represented as an actual backup operation", "Actual DEV backup and isolated database/media restore evidence already resides under CP-154 through CP-157", "No audit/backup user action was performed"]
+}

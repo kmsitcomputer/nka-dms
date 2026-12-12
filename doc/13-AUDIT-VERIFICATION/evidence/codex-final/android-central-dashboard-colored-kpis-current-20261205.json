@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-05",
+  "scope": "Locked mobile Pusat dashboard visual alignment: four color-coded KPI tiles",
+  "device": "Android API 37 emulator-5556",
+  "role": "CENTRAL",
+  "runtime_source": "apps/mobile/src/dashboard/MobileDashboard.tsx",
+  "source_sha256": "7a9a187895153a618ab1b93cc8facf56e6878865cba22156a5ab16a7e0e6c833",
+  "apk_sha256": "a09f21b9f885a7d8a0f14cf9e0b1cc84128ce3589e59dcaf65e448888e655c6d",
+  "installed_base_apk_sha256": "a09f21b9f885a7d8a0f14cf9e0b1cc84128ce3589e59dcaf65e448888e655c6d",
+  "build_install_match": true,
+  "checks": {
+    "four_central_kpis_visible": true,
+    "color_order": [
+      "green",
+      "orange",
+      "gold",
+      "green"
+    ],
+    "actual_dev_values_rendered": {
+      "salesIdr": 0,
+      "salesPCS": 0,
+      "branches": 2,
+      "activeSales": 1
+    },
+    "transaction_created": false
+  },
+  "screenshot": {
+    "path": "doc/13-AUDIT-VERIFICATION/evidence/codex-final/android-central-dashboard-colored-kpis-current-20261205.png",
+    "sha256": "1ee9d2f7b2db8094bce91856d6ccb796918b81de32b4d5933c5adb7a9c5f060e"
+  },
+  "limitations": "Targeted Central home screen only. Other dashboard blocks, six-role visual parity, iOS fresh-auth/current-source runtime, and full locked mockup comparison remain incomplete."
+}

@@ -1,0 +1,43 @@
+{
+  "recorded_at_local": "2026-12-11T01:56+0700",
+  "checkpoint": "CP-148",
+  "test": "TestConcurrentUnsupportedSyncConflictResolutionPreservesConflict",
+  "scenario": "Two Central resolution attempts target the same open customer conflict, whose entity type has no canonical resolution action.",
+  "result": "PASS",
+  "database": {
+    "name": "nka_test_cp148_syncrace_20261211",
+    "schema_version": 23,
+    "disposable_dev_clone": true,
+    "dropped": true,
+    "absence_verified": true
+  },
+  "assertions": {
+    "concurrent_requests": 2,
+    "responses": [
+      "409 CONFLICT_REQUIRES_REVIEW",
+      "409 CONFLICT_REQUIRES_REVIEW"
+    ],
+    "conflict_status_after": "open",
+    "outbox_status_after": "conflict",
+    "payload_discarded": false,
+    "fixture_counts_before_drop": {
+      "products": 0,
+      "price_race_users": 0,
+      "price_versions": 0,
+      "sync_conflicts": 0,
+      "sync_outbox": 0
+    }
+  },
+  "paired_price_race_test": {
+    "test": "TestConcurrentPriceVersionCodeCreatesOneCompleteVersion",
+    "responses": [
+      201,
+      409
+    ],
+    "version_headers": 1,
+    "product_price_rows": 1
+  },
+  "canonical_dev_business_data_changed": false,
+  "production_changed": false,
+  "limitation": "Unsupported-conflict preservation is verified; accepted-client sale-conflict resolution concurrency and conflict types requiring business review remain untested. CP-148 remains PARTIAL."
+}

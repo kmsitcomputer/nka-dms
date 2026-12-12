@@ -1,0 +1,70 @@
+{
+  "checkpoint": "CP-150",
+  "tested_at": "2026-12-05",
+  "environment": "Local NKA-DMS DEV API at localhost:19080; authenticated Central read requests; production untouched; no writes.",
+  "load": "40 requests per route at concurrency 8, across 4 read-only routes (160 total).",
+  "routes": {
+    "/healthz": {
+      "status_counts": {
+        "200": 40
+      },
+      "latency_ms": {
+        "min": 4.26,
+        "median": 8.51,
+        "p95": 11.4,
+        "max": 16.11
+      },
+      "response_bytes": [
+        25,
+        25
+      ]
+    },
+    "/api/v1/products": {
+      "status_counts": {
+        "200": 40
+      },
+      "latency_ms": {
+        "min": 16.78,
+        "median": 25.98,
+        "p95": 53.64,
+        "max": 93.57
+      },
+      "response_bytes": [
+        11198,
+        11198
+      ]
+    },
+    "/api/v1/pricing/catalog": {
+      "status_counts": {
+        "200": 40
+      },
+      "latency_ms": {
+        "min": 13.17,
+        "median": 23.67,
+        "p95": 46.09,
+        "max": 51.59
+      },
+      "response_bytes": [
+        1349,
+        1349
+      ]
+    },
+    "/api/v1/dashboard/central": {
+      "status_counts": {
+        "200": 40
+      },
+      "latency_ms": {
+        "min": 29.98,
+        "median": 74.8,
+        "p95": 134.54,
+        "max": 142.2
+      },
+      "response_bytes": [
+        1517,
+        1517
+      ]
+    }
+  },
+  "result": "PASS for this scoped DEV read-load run: all 160 requests returned HTTP 200.",
+  "limitations": "No workload profile, SLO/latency threshold, or production-scale capacity target is defined by the locked requirements. This evidence is not a production capacity claim and does not close VG-036 security findings."
+}

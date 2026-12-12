@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "environment": "DEV localhost:19080; isolated AVD NKA-CP022-Isolated-20261206 (emulator-5554); built current Android Release APK SHA-256 1fd54802b598aba181d1defe163295b418bb255c3d038a482282abf6c3bf2fc6",
+  "scope": "Central product edit UI submission and canonical DEV persistence from Android current-source release app",
+  "fixture": {
+    "sku": "QACP022EDIT20261206",
+    "productId": "fabeedd4-e643-4c37-b10c-4a9eee6b73fa",
+    "initialName": "QA CP022 Before",
+    "editedName": "QACP022Edited",
+    "active": false,
+    "pcsPerCarton": 24,
+    "pricePCS": 500,
+    "priceCarton": 12000,
+    "createdBy": "Canonical DEV product API solely as an inactive isolated test fixture; no inventory/sales created"
+  },
+  "execution": [
+    "Android Central catalog showed the QA fixture with its saved baseline data and Edit action.",
+    "The native edit form showed name, PCS/carton, derived PCS price, carton price, schedule field, image picker and save action.",
+    "Submitted edited name through the Android form; API log records PATCH /api/v1/products/{id} HTTP 200 and subsequent product refresh HTTP 200.",
+    "Post-save UI rendered QACP022Edited with inactive status and preserved 24 PCS/carton, Rp500/PCS and Rp12,000/carton.",
+    "DEV DB independently confirmed those exact values after the UI save."
+  ],
+  "screenshots": {
+    "before": "android-central-product-edit-before-20261206.png",
+    "after": "android-central-product-edit-after-20261206.png"
+  },
+  "cleanup": {
+    "method": "DEV transaction performed product FK preflight across all referencing tables; only expected product_prices references existed. Deleted the exact test product price, INIT price version and inactive test product.",
+    "verification": "zero product row, price row or INIT version remains for QACP022EDIT20261206"
+  },
+  "limitations": [
+    "This establishes Android Central product edit submission. It does not establish iOS product edit submission.",
+    "No official product, stock, sale, customer, or production data was modified."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-08",
+  "checkpoint": "CP-122",
+  "environment": "Primary local DEV only; no business writes; production untouched",
+  "api": {
+    "container": "docker-api-1",
+    "runningBinarySha256": "029c7ca5912558a29598eb0873ab32e4fa53dfb725437fa38a0beaf3152c8d04",
+    "health": "HTTP 200",
+    "healthBody": {
+      "data": {
+        "status": "ok"
+      }
+    },
+    "salesLoginProbe": "HTTP 401 INVALID_CREDENTIALS; credential value omitted",
+    "syncBootstrap": "HTTP 200",
+    "salesLogin": "HTTP 200; login JSON field username (email value); credentials omitted",
+    "gpsValidationRadius": {
+      "radiusMeters": 100
+    },
+    "productsReturned": 26,
+    "customersReturned": 1
+  },
+  "result": "Primary DEV API current-source binary and health verified; corrected login request using the documented username field authenticated successfully and bootstrap returned the existing 100 m radius. Earlier 401 was caused by the probe sending an unsupported email field and is superseded."
+}

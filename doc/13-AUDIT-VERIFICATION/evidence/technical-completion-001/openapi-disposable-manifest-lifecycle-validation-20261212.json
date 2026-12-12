@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "current-source isolated API with disposable local DEV database clone",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "Sales login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales branch scope",
+      "status": 200,
+      "result": "PASS",
+      "hasBranch": true
+    },
+    {
+      "check": "Sales reads active store fixture",
+      "status": 200,
+      "result": "PASS",
+      "found": true
+    },
+    {
+      "check": "Sales reads active price fixture",
+      "status": 200,
+      "result": "PASS",
+      "found": true
+    },
+    {
+      "check": "Sales creates manifest with whole-carton carry quantity",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true,
+      "pcsPerCarton": 24
+    },
+    {
+      "check": "Manifest expands carton input to canonical PCS",
+      "status": 200,
+      "result": "PASS",
+      "carryQtyCartons": 1,
+      "carryQtyPcs": 24,
+      "remainingQtyPcs": 24
+    },
+    {
+      "check": "Negative manifest additions rejected",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales realizes one PCS from manifest",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Manifest sales ledger reconciles PCS and carton equivalents",
+      "status": 200,
+      "result": "PASS",
+      "soldQtyPcs": 1,
+      "soldLooseQtyPcs": 1,
+      "remainingQtyPcs": 23
+    },
+    {
+      "check": "Branch Admin login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin verifies manifest",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Warehouse login for returned goods",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Warehouse clone-only forced password gate",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Warehouse clone-only re-login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin cannot confirm goods returned to warehouse",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "Warehouse confirms returned PCS quantity",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Manifest reconciles zero shortage after return",
+      "status": 200,
+      "result": "PASS",
+      "returnQtyPcs": 23,
+      "differenceQtyPcs": 0,
+      "returnConfirmed": true
+    },
+    {
+      "check": "Branch Admin closes verified manifest",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate manifest close rejected",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Manifest-linked sale posts inventory once",
+      "status": 1,
+      "result": "PASS",
+      "before": 215,
+      "after": 214
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "result": "PASS"
+}

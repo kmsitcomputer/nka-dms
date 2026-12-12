@@ -1,0 +1,51 @@
+{
+  "checkpoint": "CP-132",
+  "verifiedAt": "2026-12-10",
+  "path": "/fees",
+  "roles": {
+    "CENTRAL": {
+      "policyConfiguration": true,
+      "dailyCalculationControl": true,
+      "salesPayoutControl": true
+    },
+    "BRANCH_OWNER": {
+      "policyConfiguration": true,
+      "dailyCalculationControl": true,
+      "salesPayoutControl": true
+    },
+    "BRANCH_ADMIN": {
+      "policyConfiguration": false,
+      "dailyCalculationControl": true,
+      "salesPayoutControl": true
+    },
+    "SALES": {
+      "policyConfiguration": false,
+      "dailyCalculationControl": false,
+      "salesPayoutControl": false
+    }
+  },
+  "method": "Playwright with mocked API responses; control visibility only; no backend or financial mutation.",
+  "build": {
+    "typescript": "PASS",
+    "vite": "PASS",
+    "bundle": "index-DYdFdZj_.js"
+  },
+  "devVhost": {
+    "url": "https://nkadms.kmsit.localhost/",
+    "httpStatus": 200,
+    "bundle": "index-DYdFdZj_.js",
+    "dockerImage": "sha256:bcf32fa3d7fddfc0a3184a4e8a99eed6052c10e47913a0902f6085ba4f13d370",
+    "service": "docker-web-1"
+  },
+  "payoutUiMock": {
+    "feeRows": 2,
+    "accountSelectionRequired": true,
+    "idempotencyHeaderPresent": true,
+    "branchPayoutSuccessMessage": "Rp250.000",
+    "browserErrors": 0,
+    "mutations": 0,
+    "screenshot": "cp132-fee-payout-ui-current-build-20261210.png"
+  },
+  "status": "PARTIAL",
+  "remaining": "Live backend calculate/finalize/payout behavior, payment/account role authorization, all specified UI workflows and six-role cross-platform acceptance."
+}

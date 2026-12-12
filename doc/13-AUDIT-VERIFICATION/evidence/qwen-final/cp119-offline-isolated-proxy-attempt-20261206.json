@@ -1,0 +1,27 @@
+{
+  "checkpoint": "CP-119",
+  "imp": "IMP-010",
+  "date": "2026-12-06",
+  "environment": "New isolated Android AVD NKA-Offline-Isolated-20261206; QA-only package com.niaga.kitaabadi.dms.qacp119; proxy 10.0.2.2:19081 -> DEV API :19080",
+  "preparation": {
+    "isolated_avd_booted": true,
+    "qa_application_id_separate_from_user_app": true,
+    "qa_apk_bundle_url_verified": "http://10.0.2.2:19081",
+    "main_emulator": "emulator-5556 remained running, user 0; QA test app was installed only on isolated AVD",
+    "proxy_offline_mode": "Enabled and confirmed by control endpoint; then returned to online and proxy process stopped"
+  },
+  "attempt": {
+    "map": "MapLibre map tiles/labels rendered and map tap updated coordinates on isolated AVD",
+    "form": "Customer name, address, phone and selected gallery image were visible before submission",
+    "offline_save": "NOT_TESTED: accessibility/gesture sequence navigated away from the registration form before activating Save; no claim that a record entered local outbox",
+    "reconnect": "NOT_TESTED"
+  },
+  "cleanup": {
+    "temporary_avd_shutdown": true,
+    "temporary_avd_userdata_and_config_removed": true,
+    "proxy_process_stopped": true,
+    "user_emulator_left_running": true,
+    "dev_side_effects": false
+  },
+  "acceptance": "CP-119 remains PARTIAL. Isolated proxy test infrastructure is prepared, but offline Save -> persistent outbox -> reconnect/photo sync remains unproven."
+}

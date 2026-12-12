@@ -1,0 +1,66 @@
+# Production-oriented compose (prepare only — no deployment authorized by IMP-EXECUTION-001)
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.api
+    restart: unless-stopped
+    environment:
+      NKA_ENV: production
+      NKA_DATABASE_URL: ${NKA_DATABASE_URL}
+      NKA_REDIS_URL: redis://redis:6379/0
+      NKA_SESSION_SECRET: ${NKA_SESSION_SECRET}
+      NKA_STORAGE_PATH: /data/media
+      NKA_FCM_SERVICE_ACCOUNT_JSON: ${NKA_FCM_SERVICE_ACCOUNT_JSON:-}
+      NKA_FCM_SERVICE_ACCOUNT_FILE: ${NKA_FCM_SERVICE_ACCOUNT_FILE:-}
+      NKA_APNS_KEY_FILE: ${NKA_APNS_KEY_FILE:-}
+      NKA_APNS_KEY_ID: ${NKA_APNS_KEY_ID:-}
+      NKA_APNS_TEAM_ID: ${NKA_APNS_TEAM_ID:-}
+      NKA_APNS_TOPIC: ${NKA_APNS_TOPIC:-}
+      NKA_APNS_PRODUCTION: ${NKA_APNS_PRODUCTION:-false}
+    volumes:
+      - media_data:/data/media
+      - backup_data:/data/backups
+      - ${NKA_PUSH_CREDENTIALS_DIR:-./push-secrets}:/run/nka-secrets:ro
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.worker
+    restart: unless-stopped
+    environment:
+      NKA_DATABASE_URL: ${NKA_DATABASE_URL}
+      NKA_REDIS_URL: redis://redis:6379/0
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - media_data:/data/media:ro
+      - cert_data:/etc/nginx/certs:ro
+    depends_on:
+      - api
+
+volumes:
+  pg_data:
+  media_data:
+  backup_data:
+  cert_data:

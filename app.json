@@ -1,0 +1,13 @@
+{
+  "name": "Niaga Kita",
+  "scheme": "nka-dms",
+  "android": {
+    "package": "com.niaga.kitaabadi.dms"
+  },
+  "ios": {
+    "bundleIdentifier": "com.niaga.kitaabadi.dms"
+  },
+  "plugins": [
+    "@maplibre/maplibre-react-native"
+  ]
+}

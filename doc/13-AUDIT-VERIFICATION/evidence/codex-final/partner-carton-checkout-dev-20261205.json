@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-05",
+  "environment": "DEV only",
+  "scope": "Partner/Mitra and Sales POS checkout carton price consistency",
+  "behavior": {
+    "pcs": "quantity PCS multiplied by saved price_pcs",
+    "carton": "quantity cartons multiplied directly by saved price_carton",
+    "stock_quantity": "carton quantity converted to PCS using products.pcs_per_carton",
+    "partner_checkout": "Review and confirmation screen; payment is recorded when the branch realizes the order as a sale, per the existing workflow",
+    "server": "Partner order stores unit counts and price snapshots; realization passes stored line totals into the canonical sale transaction"
+  },
+  "verification": {
+    "android_emulator": "Mitra order POS shows a 1 carton line and total Rp112500 for UJ-UM-200-COKLAT (24 PCS/carton); checkout review displays Rp112500. Order was not submitted.",
+    "database_migration": "goose migration 18 applied; partner_order_items has qty_cartons, price_pcs, price_carton, line_total",
+    "product_catalog": "26/26 Ultra Jaya products active with positive PCS and carton prices",
+    "api_runtime": "DEV API /healthz returned status ok",
+    "api_container_image": "sha256:fcb74e6a87f135b4f8900320d7169dab014d9754e3b3bcfc183206eb84cebafc",
+    "web_container_image": "sha256:eed2e469ba68ed9df7931ce55d40445ee63b6ca88bd87f7bd1ac9ec8fbba798b",
+    "checks": [
+      "go test ./internal/server ./internal/inventory passed",
+      "Web TypeScript lint passed",
+      "Mobile TypeScript check passed",
+      "Docker API and Web builds passed",
+      "git diff --check passed"
+    ],
+    "not_performed": "No order submission, sale realization, or production change was made"
+  },
+  "evidence_files": {
+    "android_checkout_screenshot": "android-partner-checkout-carton-price-20261205.png",
+    "android_pos_screenshot": "android-partner-order-pos-current-20261205.png",
+    "migration": "database/migrations/00018_partner_order_price_snapshots.sql"
+  },
+  "sha256": {
+    "android_checkout_screenshot": "9bd51774c1a57ff42c62a9018960b2a9a19e7014d8125afba9ca079527bc4906",
+    "android_pos_screenshot": "b8cab6bad9b68b22656b844300b19c4f75d3f31ade87bea7384e6fc80f14eb0d",
+    "migration": "fd6d2046f1317b176a3ab9f6b5f5cc2db72b67371b50b5c3f2a0334c912a33e6"
+  }
+}

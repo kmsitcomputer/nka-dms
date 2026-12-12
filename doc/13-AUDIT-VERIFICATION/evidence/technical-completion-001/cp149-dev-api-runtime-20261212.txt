@@ -1,0 +1,4 @@
+container_image_id=sha256:adfe30967e99c9f4907c3944c2f887836a329ef31c0e764d6406025ab2355858
+b62851aa886a19ec6c1e7ef13a187f35301f1b84bcc91e41ee4c73dc58c43e24  /app/nka-api
+health_http=200
+{"data":{"status":"ok"}}

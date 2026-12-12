@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-09",
+  "checkpoint": "CP-129 / CP-139",
+  "verificationType": "Source-current iOS Expo Router Metro export; no simulator or physical-camera behavior claimed",
+  "command": "expo export --platform ios --output-dir /tmp/nka-imp129-ios-export-20261209-current (run from apps/mobile)",
+  "bundle": "/tmp/nka-imp129-ios-export-20261209-current/_expo/static/js/ios/entry-f3a6341e0424b7accdc5c7d86bde7d70.hbc",
+  "sha256": "27336137793f99a24a077ad0fc143bc0801d36c509135b00f64045eb26b470bc",
+  "bytes": 3893925,
+  "bundleStringChecks": {
+    "Kamera perangkat tidak merespons": true,
+    "Kamera iPhone tidak terdeteksi": true,
+    "Coba kamera aplikasi": true,
+    "Buka Pengaturan": true,
+    "onCameraReady": true,
+    "Foto kunjungan": true
+  },
+  "buildResult": "PASS",
+  "physicalIphoneConnected": false,
+  "physicalCameraCapture": "NOT VERIFIED; no iPhone connected. Existing prior evidence remains."
+}

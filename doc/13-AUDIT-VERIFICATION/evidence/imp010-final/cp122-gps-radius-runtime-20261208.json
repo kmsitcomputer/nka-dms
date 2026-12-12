@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-08T15:17:19+07:00",
+  "checkpoint": "CP-122",
+  "environment": "Disposable cloned DEV database nka_imp010_test, local source-current API port 19081; primary DEV and production untouched",
+  "configuration": {
+    "setting": "gps_validation_radius",
+    "unit": "meters",
+    "observedDevValue": 100,
+    "note": "Existing DEV value observed; no operational radius policy was assigned by this QA run."
+  },
+  "withinRadius": {
+    "platform": "iOS 26.5 iPhone 17 Pro Simulator",
+    "accuracyMeters": 5,
+    "customer": "Toko KMS",
+    "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca",
+    "outbox": "pending offline, then applied after reconnect",
+    "visitId": "1d036b13-6573-4265-8cab-ffdf4d219ba0",
+    "capturedAt": "2026-12-08T05:58:37.248Z"
+  },
+  "outsideRadius": {
+    "distanceMeters": 552.9525418,
+    "configuredDevRadiusMeters": 100,
+    "withoutReason": "HTTP 400 GPS_REASON_REQUIRED; no visit inserted",
+    "withReason": "HTTP 202 applied; gpsWarningReason persisted; one canonical visit",
+    "idempotencyKey": "cp122-ios-radius-reason-20261208",
+    "visitId": "ec53d9d6-a08f-4485-8988-a14be224dfa6"
+  },
+  "lifecycle": "iOS app queued GPS visit in SQLite while cloned API was stopped, survived app termination, then synced once after reconnect.",
+  "limitations": [
+    "Android native visit enqueue/check-in not evidenced in this run.",
+    "Cross-platform cached radius behavior remains unverified.",
+    "No GPS freshness threshold is locked; timestamp is persisted and no threshold was invented."
+  ],
+  "evidence": [
+    "cp122-ios-offline-visit-20261208.json",
+    "cp122-ios-offline-visit-synced-20261208.png",
+    "qwen-final/cp122-gps-radius-outside-20261208.json"
+  ],
+  "result": "PARTIAL; iOS offline capture/reconnect and radius reason enforcement verified; Android native visit and cross-platform cached radius remain open."
+}

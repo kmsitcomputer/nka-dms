@@ -1,0 +1,36 @@
+{
+  "checkpoint": "CP-133",
+  "capturedAt": "2026-12-10",
+  "ios": {
+    "simulator": "iPhone 17 Pro / iOS 26.5",
+    "configuration": "Release",
+    "appInstalledAndLaunched": true,
+    "loginScreenRendered": true,
+    "bundleEndpoint": "http://localhost:19080",
+    "appExecutableSha256": "df7098b6c36d4c58cf26ae0baab1a3b0584eb4b51c0b4201a8d737647494d5da",
+    "jsBundleSha256": "7f058ca462fb7a252c40814e7dc561f50def03e9e0e18212aaf2709602f72f7c",
+    "authenticatedCatalogPhotoRuntime": "NOT_VERIFIED",
+    "loginBlocker": "SecureStore setValueWithKeyAsync failed: required entitlement is not present; no valid local code-signing identities are available for a signed simulator build.",
+    "localAdHocBuildNote": "SecureStore entitlement failure observed only in Codex local ad-hoc simulator build; not evidence of failure in Owner-tested signed application."
+  },
+  "api": {
+    "environment": "canonical DEV on port 19080",
+    "activeProductsWithPhoto": "26/26",
+    "sampleAuthenticatedDownloads": [
+      "200 image/png",
+      "200 image/png",
+      "200 image/png"
+    ]
+  },
+  "android": {
+    "runtimePhotosVisible": true,
+    "evidence": "cp133-android-products-photos-canonical-after-api-fix-20261210.png"
+  },
+  "screenshot": "cp133-ios-release-login-current-20261210.png",
+  "acceptance": "PARTIAL",
+  "ownerReportedLogin": {
+    "works": true,
+    "basis": "Owner statement 2026-12-10",
+    "retested": false
+  }
+}

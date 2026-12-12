@@ -1,0 +1,36 @@
+{
+  "recorded_at_local": "2026-12-11T01:30:23+0700",
+  "checkpoint": "CP-053",
+  "scope": "Sales daily route stop workflow: order directly for the selected stop, or complete the GPS visit with a required reason when no order exists.",
+  "source_changes": [
+    {
+      "file": "apps/web/src/pages/CustomerMapPage.tsx",
+      "behavior": "Daily route stop exposes a direct POS link with customerId preselected, a GPS visit selection action, and latest visit outcome/status."
+    },
+    {
+      "file": "apps/mobile/app/(tabs)/field.tsx",
+      "behavior": "Daily route for today loads automatically; each stop shows latest visit outcome, offers direct POS with customerId preselected, and lets Sales select that customer for GPS check-in. Active visits offer order and no-order reason actions."
+    },
+    {
+      "file": "apps/api/internal/server/handlers_sales.go",
+      "behavior": "Check-out queries sales for the same customer, employee and branch since check-in; without one it requires and persists a trimmed reason; with a sale it completes as with-order and drops any reason."
+    },
+    {
+      "file": "apps/api/internal/server/visit_outcome.go",
+      "behavior": "No-order outcome requires non-empty reason <=500 characters; ordered outcome does not store a no-order reason."
+    }
+  ],
+  "verification": {
+    "go_test": "PASS: go test ./internal/server -run ^TestVisitCompletionRequiresNoOrderReason$ -count=1",
+    "web_typescript": "PASS: docker node:22-alpine; npm run lint in apps/web, network disabled",
+    "mobile_typescript": "PASS: rerun after automatic daily-route detail loading; docker node:22-alpine; root tsc --noEmit -p apps/mobile/tsconfig.json, network disabled",
+    "git_diff_check": "PASS: git diff --check"
+  },
+  "limits": [
+    "No transaction or visit was created during this source check.",
+    "No Web/Android/iOS runtime acceptance was claimed in this check; the current work is source/type and existing domain-rule verification.",
+    "Existing CP-122 Owner-confirmed offline GPS/radius evidence was not retested."
+  ],
+  "production_changed": false,
+  "commit_or_deployment": false
+}

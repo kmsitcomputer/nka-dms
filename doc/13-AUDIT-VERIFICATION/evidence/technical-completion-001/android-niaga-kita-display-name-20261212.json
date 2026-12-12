@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-12",
+  "environment": "local isolated Android emulator NKA-CP022-Isolated-20261206, API 37, x86_64",
+  "expoConfig": {
+    "displayName": "Niaga Kita",
+    "androidApplicationId": "com.niaga.kitaabadi.dms",
+    "iosBundleIdentifier": "com.niaga.kitaabadi.dms",
+    "iosCFBundleDisplayName": "Niaga Kita"
+  },
+  "builds": [
+    {
+      "variant": "Debug",
+      "result": "BUILD SUCCESSFUL",
+      "abis": "default four ABI",
+      "apkSha256": "c855b4d4128539137e8e711ba758fc2167792a625003f989cf8db56aac36956f",
+      "artifactRetained": false,
+      "note": "Installed during initial launcher verification; APK removed during generated cache cleanup."
+    },
+    {
+      "variant": "Release local emulator test build",
+      "result": "BUILD SUCCESSFUL",
+      "abis": "x86_64 only",
+      "command": "EXPO_PUBLIC_API_URL=http://10.0.2.2:19080 NODE_ENV=production ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon",
+      "apk": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+      "apkSha256": "e4d194a7814e6649f8b4b444343688d79f35c5bbab133b0d43b34a850e38613e",
+      "embeddedBundle": "1201 modules, 48 assets",
+      "note": "Signed with local debug keystore for emulator only; not a distributable production artifact."
+    }
+  ],
+  "runtime": {
+    "installResult": "Success",
+    "package": "com.niaga.kitaabadi.dms",
+    "launcherAccessibilityLabel": "Niaga Kita",
+    "launcherScreenshot": "evidence/technical-completion-001/android-niaga-kita-launcher-20261212.png"
+  },
+  "scope": "Build, install, application display name, login rendering and Warehouse forced-password-change gate only. No dashboard or broader role/business acceptance claimed.",
+  "productionTouched": false
+}

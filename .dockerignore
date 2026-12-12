@@ -1,0 +1,11 @@
+.git
+node_modules
+**/node_modules
+**/dist
+apps/mobile/android
+apps/mobile/ios
+**/.gradle
+**/build
+node-v*-darwin-*.tar.gz
+doc/evidence
+doc/13-AUDIT-VERIFICATION/evidence

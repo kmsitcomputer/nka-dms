@@ -1,0 +1,80 @@
+{
+  "directive": "NKA — MOBILE APPLICATION NAMING AMENDMENT",
+  "date": "2026-12-11",
+  "publicDisplayName": "Niaga Kita",
+  "technicalIdentity": {
+    "repositoryAndProject": "NKA-DMS",
+    "expoSlug": "nka-dms",
+    "urlScheme": "nka-dms",
+    "androidApplicationId": "com.niaga.kitaabadi.dms",
+    "iosBundleIdentifier": "com.niaga.kitaabadi.dms",
+    "companyName": "Niaga Kita Abadi",
+    "motto": "Dari Kita, Oleh Kita dan Untuk Kita",
+    "logo": "Existing Owner-approved logo retained"
+  },
+  "sourceConfiguration": {
+    "expo": "apps/mobile/app.config.ts and root app.json declare name=Niaga Kita; resolved Expo config confirms slug/scheme nka-dms and both canonical IDs",
+    "androidAppConfig": "Both root android/ and apps/mobile/android/ launcher resources declare Niaga Kita; root Gradle namespace/applicationId and Kotlin package are aligned to the existing canonical application ID",
+    "iosAppConfig": "Both root ios/nkadms/Info.plist and apps/mobile/ios/NKADMS/Info.plist set CFBundleDisplayName=Niaga Kita; Xcode project bundle identifiers remain com.niaga.kitaabadi.dms",
+    "userFacingCopy": "Mobile biometric gate, iOS camera/Face ID/location/microphone/photo permission prompts, field camera messages and BIOP copy use Niaga Kita; official logo is retained on login/splash/dashboard"
+  },
+  "builds": {
+    "androidRootNative": {
+      "result": "PASS",
+      "command": "ANDROID_HOME=/Volumes/Data/Developer/Android/Sdk ./gradlew --no-daemon :app:assembleDebug (run in android/ with Node 22.23.5 and Android SDK on PATH)",
+      "artifact": "apps/mobile/dist/acceptance/niaga-kita-android-debug-20261211.apk",
+      "sha256": "ab2261a3e314f70e639bd92f775729efeffb98b8ced568aefcefe35d19e89c92",
+      "package": "com.niaga.kitaabadi.dms",
+      "launcherLabel": "Niaga Kita",
+      "verification": "aapt dump badging; APK not installed or launched"
+    },
+    "androidMobileNative": {
+      "result": "PASS",
+      "command": "./gradlew --no-daemon :app:assembleDebug (run in apps/mobile/android/)",
+      "package": "com.niaga.kitaabadi.dms",
+      "launcherLabel": "Niaga Kita",
+      "verification": "aapt dump badging; no app launch"
+    },
+    "iosRootWorkspace": {
+      "result": "PASS",
+      "command": "xcodebuild -workspace ios/nkadms.xcworkspace -scheme nkadms -configuration Debug -sdk iphonesimulator -arch x86_64 -derivedDataPath /Volumes/Data/Developer/DerivedData/NKA-DMS-NiagaKita-20261211 CODE_SIGNING_ALLOWED=NO build",
+      "product": "nkadms.app",
+      "executableSha256": "c5d769c54ec912d4e1f1471efc38a66f2d119768782efa53ca4e7f395457ca73",
+      "bundle": "com.niaga.kitaabadi.dms",
+      "CFBundleDisplayName": "Niaga Kita",
+      "bundleName": "nkadms",
+      "verification": "Built product Info.plist and executable hash inspected; app not installed or launched",
+      "productPath": "/Volumes/Data/Developer/DerivedData/NKA-DMS-NiagaKita-20261211/Build/Products/Debug-iphonesimulator/nkadms.app",
+      "permissionCopyVerified": "Face ID, location and microphone permission descriptions use Niaga Kita; camera/photo copy also uses Niaga Kita"
+    },
+    "iosMobileWorkspace": {
+      "result": "PASS",
+      "command": "xcodebuild -workspace apps/mobile/ios/NKADMS.xcworkspace -scheme nkadms -configuration Debug -sdk iphonesimulator -arch x86_64 -derivedDataPath <project-specific DerivedData> CODE_SIGNING_ALLOWED=NO build",
+      "product": "NKADMS.app",
+      "bundle": "com.niaga.kitaabadi.dms",
+      "CFBundleDisplayName": "Niaga Kita",
+      "verification": "Build succeeded; app not installed or launched",
+      "productPath": "/Volumes/Data/Developer/DerivedData/NKA-DMS-NiagaKita-mobile-20261211/Build/Products/Debug-iphonesimulator/NKADMS.app",
+      "permissionCopyVerified": "Face ID, location and microphone permission descriptions use Niaga Kita; camera/photo copy also uses Niaga Kita"
+    },
+    "expoResolvedConfig": {
+      "result": "PASS",
+      "name": "Niaga Kita",
+      "slug": "nka-dms",
+      "scheme": "nka-dms",
+      "androidPackage": "com.niaga.kitaabadi.dms",
+      "iosBundleIdentifier": "com.niaga.kitaabadi.dms",
+      "iosDisplayName": "Niaga Kita"
+    }
+  },
+  "warnings": [
+    "Android builds succeeded with existing Gradle/deprecation and SDK metadata warnings.",
+    "iOS builds succeeded with existing dependency deployment-target, duplicate-library and script-phase warnings."
+  ],
+  "scopeLimitations": [
+    "No functional testing, simulator/device launch, UI inspection, or Owner acceptance was performed.",
+    "No Google Play Console or App Store Connect account/listing was available in the repository; source/native display metadata was updated, but remote store listing titles were not edited.",
+    "No production service was changed."
+  ],
+  "approval": "Owner naming decision recorded in Locked Decision Register section 13"
+}

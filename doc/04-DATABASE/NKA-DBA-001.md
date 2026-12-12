@@ -1,5 +1,7 @@
 # NKA-DBA-001 — Database Architecture V1.0
-**Status:** LOCKED secara logis. DDL fisik, daftar tabel/kolom DBA001–030 dan 16 proposed views asli belum tersedia utuh; tidak direka ulang.
+**Status:** Baseline keputusan logis dipertahankan; physical baseline kini direkam dari DEV schema aktual. Snapshot aplikasi read-only Goose v24 (2026-12-11) mencakup 78 public tables, 532 columns, 78 primary keys, 43 unique constraints, 38 CHECK constraints dan 153 foreign-key constraints. SQL migrations tetap canonical; snapshot tidak menggantikan source DDL. PostGIS-owned `spatial_ref_sys` dan dua system views tidak dihitung sebagai tabel aplikasi.
+
+Physical ERD: [`NKA-PHYSICAL-ERD-001.md`](NKA-PHYSICAL-ERD-001.md). Schema-only DDL, daftar kolom, foreign keys dan PK/UNIQUE/CHECK berada di [`generated/`](generated/README.md). Snapshot tidak berisi row data.
 
 ## Kelompok entitas logis (FDR)
 | Domain | Cakupan |
@@ -45,4 +47,4 @@
 14. Histori pelanggan setelah transfer.
 15. Tidak menghapus transaksi final permanen.
 
-**Terbuka:** physical ERD/DDL/constraints, precision dan concurrency, mekanisme koreksi dan konflik offline. Jangan menganggap skema ini lengkap. FAV-T03/04/05/06/07/08/09/10.
+**Catatan audit:** nilai uang dan kuantitas menggunakan integer; batas positif/nonnegatif, referential integrity, unique/idempotency, immutable correction history, direction/sign, media integrity, manifest return dan Retail source tercermin dalam migrations 00001–00024 serta snapshot. Transaction/concurrency behavior tetap diaudit pada handler canonical; pengujian concurrency/business yang belum dilakukan dicatat sebagai acceptance Owner, bukan otomatis sebagai kegagalan implementasi.

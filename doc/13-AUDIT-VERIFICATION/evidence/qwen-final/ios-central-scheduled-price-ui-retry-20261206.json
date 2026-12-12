@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-12-06",
+  "environment": "DEV; isolated iPhone 17 Pro simulator FA929BE3-3453-492E-8634-B5C2FF6A7288; Appium 2.19.0/XCUITest",
+  "fixture": {
+    "sku": "QACP025IOSUI20261206",
+    "productId": "78c51af1-a97d-4a77-bfb5-923200999870",
+    "created": "inactive, ppc 12, carton Rp12,000, PCS Rp1,000"
+  },
+  "observations": [
+    "The current-source signed simulator build launched and authenticated; the product edit form showed the scheduled-price input, current price preview, save and cancel actions.",
+    "Automated typing into the iOS numeric field did not produce the intended amount: the visible preview changed to carton Rp120 and PCS Rp10. The scheduled-price date remained empty.",
+    "No save action was submitted. Appium screenshot worked, but a subsequent WDA accessibility-source request timed out without response, preventing reliable UI value correction and submit verification."
+  ],
+  "cleanup": {
+    "preflight": "Confirmed the exact product identity and zero references from photos, receipts, distribution, inventory, stock, manifest, sales, partner orders and returns; the sole product_prices row and sole INIT price version belonged to this fixture.",
+    "deleted": [
+      "product_prices for the exact product id",
+      "price_versions id 56967424-9c7e-4ad6-bc2e-8dc5b2599186, code INIT-QACP025IOSUI20261206",
+      "products id 78c51af1-a97d-4a77-bfb5-923200999870, SKU QACP025IOSUI20261206"
+    ],
+    "postcondition": "DEV SQL verified zero product, price and INIT-version rows for the fixture."
+  },
+  "result": "No price mutation was saved. This attempt does not satisfy iOS scheduled-price UI acceptance; CP-025/026/027 remain PARTIAL."
+}

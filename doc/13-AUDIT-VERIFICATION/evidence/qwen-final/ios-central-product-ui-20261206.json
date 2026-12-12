@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-06T17:13:00+07:00",
+  "environment": {
+    "platform": "iOS Simulator 26.5",
+    "device": "A0AD961B-ACD9-4488-9291-55CDCCC3F026",
+    "role": "CENTRAL",
+    "appBinarySha256": "ee099c6b2025f0ec1c460fefcca51ff399bbe5971dccf1ef5af3d8b2e33adb8b"
+  },
+  "observations": [
+    {
+      "screen": "product catalog",
+      "result": "26 SKU count; product packshots visible; PCS/carton, PCS price, carton price and active status visible",
+      "screenshot": "ios-central-products-26sku-20261206.png"
+    },
+    {
+      "screen": "edit product UJ-SAJ-250",
+      "result": "persisted carton price Rp123000, computed PCS Rp5125, 24 PCS/carton, schedule field, photo control, save/cancel visible; cancelled with no submit",
+      "screenshot": "ios-central-product-edit-form-20261206.png"
+    },
+    {
+      "screen": "create product",
+      "result": "SKU/name/conversion/carton price/derived PCS price/photo/save/cancel inputs visible; cancelled without submit",
+      "screenshot": "ios-central-product-create-form-20261206.png"
+    },
+    {
+      "screen": "price history UJ-SAJ-250",
+      "result": "INIT version, current price and pack conversion displayed",
+      "screenshot": "ios-central-product-price-history-20261206.png"
+    },
+    {
+      "screen": "photo selection",
+      "result": "iOS photo picker opened; exact existing UJ-SAJ-250 product image was selected and previewed; cancelled without upload or product write",
+      "sha256": "0e182c9ba328efb6764bd62d9f3d700cdf96168cb3d5c596a684f14f33a4e943",
+      "screenshot": "ios-central-product-photo-preview-20261206.png"
+    }
+  ],
+  "validation": {
+    "mobileTypescript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json, Node v22.23.4",
+    "build": "PASS: current-source iOS Release simulator build, see ios-maplibre-none-level-runtime-20261206.json",
+    "backendWrites": "none",
+    "acceptance": "Not complete; iOS product mutations, scheduled submission and role-restriction parity not asserted.",
+    "backendPriceRoundingUnit": "PASS: go test ./internal/server -run ^TestProductUnitPriceRoundsToNearestRupiahHalfUp$ -count=1"
+  },
+  "roleScopeProbe": {
+    "role": "BRANCH_ADMIN (TST1)",
+    "login": "DEV login succeeded using provided test account after using simulator pasteboard input",
+    "productCatalog": "read-only active catalog rendered product photos and Central prices; no edit control",
+    "menu": "role menu contains branch admin functions and omits Central-only \u201cKelola master produk\u201d action",
+    "writes": "none",
+    "screenshots": [
+      "ios-branch-admin-product-catalog-readonly-20261206.png",
+      "ios-branch-admin-role-menu-20261206.png"
+    ],
+    "limits": "No direct backend unauthorized write probe on iOS; Web/API denial evidence is recorded elsewhere."
+  }
+}

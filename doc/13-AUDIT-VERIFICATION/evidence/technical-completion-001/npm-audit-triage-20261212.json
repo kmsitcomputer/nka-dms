@@ -1,0 +1,212 @@
+{
+  "checkedAt": "2026-12-12",
+  "scope": "Local npm dependency advisory audit only; no dependency changes made.",
+  "commands": [
+    "npm audit --json",
+    "npm audit --omit=dev --json"
+  ],
+  "fullAudit": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 36,
+      "high": 7,
+      "critical": 1,
+      "total": 44
+    },
+    "highOrCritical": [
+      {
+        "package": "@expo/cli",
+        "severity": "high",
+        "direct": false,
+        "range": "<=0.0.0-canary-20231123-1b19f96-4 || 0.0.1-canary-20231125-d600e44 - 56.0.2",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "@xmldom/xmldom",
+        "severity": "high",
+        "direct": false,
+        "range": "<=0.8.14",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "cacache",
+        "severity": "high",
+        "direct": false,
+        "range": "14.0.0 - 20.0.2",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "decode-uri-component",
+        "severity": "high",
+        "direct": false,
+        "range": "<=0.5.0",
+        "fixAvailable": {
+          "name": "query-string",
+          "version": "10.0.1",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "image-size",
+        "severity": "high",
+        "direct": false,
+        "range": "0.6.3 - 2.0.2",
+        "fixAvailable": true
+      },
+      {
+        "package": "postcss",
+        "severity": "high",
+        "direct": false,
+        "range": "<=8.5.22",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "query-string",
+        "severity": "high",
+        "direct": true,
+        "range": "5.0.0 - 9.4.1",
+        "fixAvailable": {
+          "name": "query-string",
+          "version": "10.0.1",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "tar",
+        "severity": "critical",
+        "direct": false,
+        "range": "<=8.0.1",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      }
+    ]
+  },
+  "omitDevAudit": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 36,
+      "high": 7,
+      "critical": 1,
+      "total": 44
+    },
+    "highOrCritical": [
+      {
+        "package": "@expo/cli",
+        "severity": "high",
+        "direct": false,
+        "range": "<=0.0.0-canary-20231123-1b19f96-4 || 0.0.1-canary-20231125-d600e44 - 56.0.2",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "@xmldom/xmldom",
+        "severity": "high",
+        "direct": false,
+        "range": "<=0.8.14",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "cacache",
+        "severity": "high",
+        "direct": false,
+        "range": "14.0.0 - 20.0.2",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "decode-uri-component",
+        "severity": "high",
+        "direct": false,
+        "range": "<=0.5.0",
+        "fixAvailable": {
+          "name": "query-string",
+          "version": "10.0.1",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "image-size",
+        "severity": "high",
+        "direct": false,
+        "range": "0.6.3 - 2.0.2",
+        "fixAvailable": true
+      },
+      {
+        "package": "postcss",
+        "severity": "high",
+        "direct": false,
+        "range": "<=8.5.22",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "query-string",
+        "severity": "high",
+        "direct": true,
+        "range": "5.0.0 - 9.4.1",
+        "fixAvailable": {
+          "name": "query-string",
+          "version": "10.0.1",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "tar",
+        "severity": "critical",
+        "direct": false,
+        "range": "<=8.0.1",
+        "fixAvailable": {
+          "name": "expo",
+          "version": "58.1.3",
+          "isSemVerMajor": true
+        }
+      }
+    ]
+  },
+  "notableFindings": [
+    "The omit-dev audit reports the same 44 findings as the full audit; npm classifies most affected dependency tree entries as production dependencies in this workspace lockfile.",
+    "High/critical findings include tar (critical), @expo/cli, @xmldom/xmldom, cacache, decode-uri-component, image-size, postcss, and direct query-string (high).",
+    "npm remediation proposal upgrades Expo to 58.1.x and query-string to 10.0.1 (major changes). Those upgrades were not applied because Expo 52 / React Native 0.76 is the locked platform baseline and requires planned compatibility work.",
+    "Audit advisories alone do not establish exploitability or exposure of a specific deployed runtime. Keep the finding open for scoped compatibility remediation."
+  ],
+  "manifestsChanged": false,
+  "productionTouched": false,
+  "evidenceHashes": {
+    "fullAuditSha256": "21c65413b364d15fcbe6e4a69019712825d4982c8eb155cb86991e3e6a1fdaf5",
+    "omitDevAuditSha256": "3e80c15336cbe4bb08f8b1bf9b6bf497ba0c3ea9bcc640fa4150fc05aad6d965"
+  }
+}

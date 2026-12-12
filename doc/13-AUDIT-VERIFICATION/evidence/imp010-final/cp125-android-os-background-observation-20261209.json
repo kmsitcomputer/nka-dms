@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-09T16:35:00+07:00",
+  "checkpoint": "CP-125",
+  "environment": "Disposable Android AVD NKA-CP125-Background-QA-20261209 on emulator-5558; source-current Release APK SHA-256 80dd103e8e7bbedd8cc397ddf76eda40a41673091d99b0d41623f514172321f9; isolated clone API 127.0.0.1:19081. User-owned emulator-5554 and iOS simulator were not touched.",
+  "scenario": "A Sales BIOP draft was queued offline, showing one pending local record. Network was disabled and the app process was terminated with am kill (not force-stop).",
+  "androidScheduler": {
+    "registeredTask": "nka-offline-sync",
+    "receiver": "expo.modules.taskManager.TaskBroadcastReceiver",
+    "alarmType": "ELAPSED_WAKEUP",
+    "minimumIntervalSeconds": 900,
+    "observedDueWindow": "approximately 2m50s to 14m05s from scheduler snapshot",
+    "headlessHandlerObserved": false,
+    "receiverManualBroadcast": "not used as evidence; manifest receiver is non-exported"
+  },
+  "observation": {
+    "logcatObservationWindowSeconds": 540,
+    "taskHandlerInvocationObserved": false,
+    "localPendingAfterProcessTermination": true,
+    "serverApplicationClaimed": false
+  },
+  "cleanup": {
+    "qaAvdShutdown": true,
+    "onlyDisposableQaAvdRemoved": true,
+    "qaAvdDiskBytesRemoved": 2611272529,
+    "userOwnedEmulator5554Touched": false,
+    "primaryDevOrProductionMutated": false,
+    "cloneBiopFixtureCreated": false
+  },
+  "result": "PARTIAL: background task registration and pending-record persistence through process termination are proven; OS-triggered handler execution was not observed during the 540-second window and remains unverified. This observation is not a pass for background sync."
+}

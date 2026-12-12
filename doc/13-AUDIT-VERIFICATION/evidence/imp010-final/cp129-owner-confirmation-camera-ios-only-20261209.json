@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09",
+  "checkpoint": "CP-129",
+  "source": "Owner messages and screenshots in this conversation",
+  "ownerConfirmation": {
+    "androidVisitSync": "Owner confirmed Android visit sync already works; existing accepted evidence remains authoritative.",
+    "androidPhoto": "Owner confirmed Android photo capture/sync works; supplied Android screenshot shows photo synced/server applied.",
+    "iosPhoto": "Owner confirmed iOS photo sync works; supplied iPhone Simulator screenshot shows photo synced/server applied.",
+    "remainingIssue": "Only physical iPhone camera detection/capture remains for CP-129."
+  },
+  "doNotRepeat": [
+    "Android visit sync",
+    "iOS visit sync",
+    "Android photo sync",
+    "iOS photo sync"
+  ],
+  "retainedEvidence": [
+    "evidence/imp010-final/cp122-owner-confirmation-20261209.json",
+    "evidence/imp010-final/cp129-android-reconnect-ui-server-applied-20261209.json",
+    "evidence/imp010-final/cp129-ios-photo-sync-runtime-20261208.json",
+    "evidence/imp010-final/owner-ios-visit-photo-sync-ui-20261209.json"
+  ],
+  "cameraRemediationEvidence": [
+    "evidence/imp010-final/cp129-ios-camera-startup-recovery-20261209.json",
+    "evidence/imp010-final/cp129-ios-physical-camera-remediation-20261209.json",
+    "evidence/imp010-final/cp129-ios-physical-target-build-20261209.json",
+    "evidence/imp010-final/cp129-ios-camera-current-source-build-20261209.json"
+  ],
+  "environmentLimit": "The current Mac reports no connected physical iPhone and has no valid Apple code-signing identity. Generic iPhoneOS Release build and permission/config verification succeeded, but physical camera presentation/capture cannot be verified here.",
+  "status": "PARTIAL — only physical iPhone camera runtime remains unverified; owner-confirmed visit/photo sync is not a blocker."
+}

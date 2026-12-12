@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "isolated current-source API image and disposable local DEV database clone",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "sourceBuiltApiImage": "nka-cp149-api-source:20261212",
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "Central login in clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central auth context",
+      "status": 200,
+      "result": "PASS",
+      "roleCode": "CENTRAL"
+    },
+    {
+      "check": "Central finds active customer fixture",
+      "status": 200,
+      "result": "PASS",
+      "found": true
+    },
+    {
+      "check": "Central reads active product price fixture",
+      "status": 200,
+      "result": "PASS",
+      "found": true
+    },
+    {
+      "check": "Central finds active operating branch",
+      "status": 200,
+      "result": "PASS",
+      "found": true
+    },
+    {
+      "check": "Central creates SALES test fee policy",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Central creates BRANCH test fee policy",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Branch Admin login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin branch scope matches fee policy",
+      "status": 200,
+      "result": "PASS",
+      "matches": true
+    },
+    {
+      "check": "Branch Admin creates fee payout account",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales uses same branch fixture",
+      "status": 200,
+      "result": "PASS",
+      "matches": true
+    },
+    {
+      "check": "Sales creates fee-date transaction",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true,
+      "subtotal": 2938
+    },
+    {
+      "check": "Closing preview blocks while this transaction awaits verification",
+      "httpStatus": 200,
+      "transactionStatus": "pending_verification",
+      "ready": false,
+      "pendingVerification": 1,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin verifies transaction before close",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Closing preview ready after verification",
+      "status": 200,
+      "result": "PASS",
+      "ready": true,
+      "pending": 0
+    },
+    {
+      "check": "Branch Admin finalizes daily closing",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate daily closing is rejected",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Closing finalizes the sale in the date ledger",
+      "status": "finalized",
+      "result": "PASS"
+    },
+    {
+      "check": "Daily fee calculation persists Sales and Branch results",
+      "status": 200,
+      "result": "PASS",
+      "salesFeeIdr": 3,
+      "branchFeeIdr": 3
+    },
+    {
+      "check": "Fee summary reads calculated date results",
+      "status": 200,
+      "result": "PASS",
+      "rows": 2
+    },
+    {
+      "check": "Branch Admin finalizes fees after daily close",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central creates payout account for Branch fee",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Branch Admin pays finalized Sales fee from branch account",
+      "status": 201,
+      "result": "PASS",
+      "hasIds": true,
+      "amountIdr": 3
+    },
+    {
+      "check": "Duplicate Sales fee payout rejected",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Central pays finalized Branch fee",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true,
+      "amountIdr": 3
+    },
+    {
+      "check": "Duplicate Branch fee payout rejected",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Payouts update Central ledger balance",
+      "status": 200,
+      "result": "PASS",
+      "balanceIdr": -3
+    },
+    {
+      "check": "Clone inventory reflects one test sale only",
+      "status": 1,
+      "result": "PASS",
+      "before": 800,
+      "after": 799
+    }
+  ],
+  "passed": 29,
+  "failed": 0,
+  "notRun": 0,
+  "result": "PASS"
+}

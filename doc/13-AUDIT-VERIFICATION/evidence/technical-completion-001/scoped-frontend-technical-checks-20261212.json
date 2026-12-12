@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12",
+  "scope": "Technical source checks only; no browser, functional workflow, simulator, E2E or business mutation.",
+  "environment": "macOS x86_64; Node 22.23.5; project local dependency tree.",
+  "checks": {
+    "webTypeScriptProjectBuild": "PASS; npm run lint -w @nka/web",
+    "webProductionBuild": "PASS; Vite 6.4.6; 2301 modules",
+    "mobileTypeScript": "PASS; tsc --noEmit -p apps/mobile/tsconfig.json",
+    "openApiYamlParse": "PASS; 161 paths; 196 operations; unique operationId",
+    "sourceRouteCoverage": "PASS; 160 route-method pairs; 0 uncovered",
+    "interactiveControlStructure": "PASS_STATIC_STRUCTURE_ONLY; 443 controls; 17 form/Link; 0 unresolved"
+  },
+  "webArtifacts": {
+    "js": "apps/web/dist/assets/index-ChYRW5yS.js",
+    "jsSha256": "b33020616a5af67e5bc9e3ca7762f1604dd15f6c7d8e8e51f420ccdba95a8fc6",
+    "jsBytes": 2921819,
+    "css": "apps/web/dist/assets/index-DEELNv8l.css",
+    "cssSha256": "bc15d08733ddb4ef850683b2e6f2fca354a07039d3bf08c0381d2d67d5678a29"
+  },
+  "environmentRemediation": {
+    "missingPackage": "@rollup/rollup-darwin-x64@4.69.3",
+    "manifestAndLockfileChanged": false,
+    "installedLocallyWithoutSave": true
+  },
+  "warnings": [
+    "Vite reports the main minified JS chunk is 2921.82 kB (gzip 861.68 kB), above its 500 kB advisory threshold.",
+    "This evidence does not verify browser runtime, visual parity, backend connectivity from UI, or functional behavior."
+  ],
+  "productionTouched": false,
+  "businessDataMutated": false
+}

@@ -1,0 +1,46 @@
+{
+  "/healthz": {
+    "status": 200,
+    "elapsedMs": 53.94,
+    "body": {
+      "data": {
+        "status": "ok"
+      }
+    }
+  },
+  "/readyz": {
+    "status": 200,
+    "elapsedMs": 3.67,
+    "body": {
+      "data": {
+        "status": "ready"
+      }
+    }
+  },
+  "loginStatus": 200,
+  "systemMetrics": {
+    "status": 200,
+    "elapsedMs": 5.77,
+    "body": {
+      "data": {
+        "apnsConfigured": false,
+        "database": true,
+        "databaseLatencyMs": 0,
+        "fcmConfigured": false
+      }
+    }
+  },
+  "systemStatus": {
+    "status": 200,
+    "elapsedMs": 5.19,
+    "body": {
+      "data": {
+        "api": "ok",
+        "environment": "development",
+        "version": "0.1.0-imp-exec-001"
+      }
+    }
+  },
+  "observedAtLocal": "2026-12-06 Asia/Jakarta",
+  "scope": "DEV only; read-only"
+}

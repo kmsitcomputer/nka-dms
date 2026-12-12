@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-06",
+  "environment": {
+    "purpose": "isolated DEV verification",
+    "simulator": "iPhone 17 Pro, iOS 26.5, FA929BE3-3453-492E-8634-B5C2FF6A7288",
+    "appSource": "current apps/mobile/ios/NKADMS.xcworkspace source",
+    "build": "Xcode Debug simulator build succeeded; CODE_SIGN_ENTITLEMENTS= override used only for this simulator test artifact after iOS 26.5 rejected the repo's restricted application-identifier under ad-hoc signing",
+    "nativeBinarySha256": "9e844f916f496ecdfc2bc66a002a088b9a9f0e83330f7a41e2f4da3f86971956",
+    "debugDylibSha256": "1631ad09229bf8734b8cfadadebc678da9d0d87c40570ce54770712a4ace8aee"
+  },
+  "scope": "Central iOS native product edit submission against a disposable inactive DEV QA product",
+  "fixture": {
+    "sku": "QACP022IOS20261206",
+    "productId": "403df75d-6cd3-4b65-ae00-6a6c273d3eb3",
+    "initialName": "QA CP022 iOS Before",
+    "savedName": "QQA CP022 iOS Edite",
+    "isActive": false,
+    "pcsPerCarton": 12,
+    "pricePcs": 1000,
+    "priceCarton": 12000,
+    "stockOrTransactions": "none"
+  },
+  "results": {
+    "iOSUI": "Opened native edit form, changed the name on the QA fixture, submitted Simpan perubahan, and observed the refreshed catalog row with the saved name.",
+    "canonicalDevApi": "GET /api/v1/products returned HTTP 200 and independently confirmed the exact SKU, product id, saved name, inactive status, 12 PCS/carton, Rp1,000/PCS and Rp12,000/carton.",
+    "cleanup": "FK preflight found no business references or photo rows and exactly one initial QA product-price row. A DEV SQL transaction removed that price row, exact INIT-QACP022IOS20261206 version and exact product; postcondition count was zero."
+  },
+  "evidence": {
+    "screenshot": "ios-central-product-edit-submit-runtime-20261206.png",
+    "buildLog": "/tmp/nka-ios-build-no-entitlements.log",
+    "launchDiagnostic": "ios-simulator-product-edit-launch-denied-20261206.json"
+  },
+  "limitations": [
+    "This verifies Central iOS edit submission only; it does not close CP-022 cross-role and cross-client parity.",
+    "No official product was changed. Owner-confirmed iOS taxonomy management and product photo upload were not repeated.",
+    "No production service, release signing, commit, push or deployment was used."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-133",
+  "scope": "Current-source native iOS Simulator Release build; build-only verification.",
+  "command": "NODE_BINARY=/tmp/nka-node-v22/bin/node xcodebuild -quiet -workspace apps/mobile/ios/NKADMS.xcworkspace -scheme nkadms -configuration Release -destination 'platform=iOS Simulator,id=FA929BE3-3453-492E-8634-B5C2FF6A7288' -derivedDataPath /tmp/nka-cp133-mobile-ios-arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build",
+  "exit_code": 0,
+  "app_path": "/tmp/nka-cp133-mobile-ios-arm64/Build/Products/Release-iphonesimulator/NKADMS.app",
+  "app_executable_sha256": "bb2d6ac47d674ad80bc7caed489de46936fbcc29e67d5abc8ab4db07f7f978f4",
+  "main_jsbundle_sha256": "cd00edb82c13fb982b1d467120648ae34cdc51e06285ba85579b14c89c10faa1",
+  "active_simulator_session_preserved": false,
+  "limitations": "Current-source native Release compilation succeeded. Ad-hoc installation did not preserve access to SecureStore; previous app binary was restored. Latest-source runtime acceptance still requires a correctly signed iOS build. No business transaction or product data was changed.",
+  "compiled_app_installed_directly": false,
+  "ad_hoc_signed_variant_install_attempted": true,
+  "ad_hoc_signed_variant_executable_sha256": "ed3e47d2040295b9097d7bc7e911bebc58fde958e877080d290781fcb7c0034d",
+  "ad_hoc_test_result": "Installed and launched, but the rebuilt binary could not read the prior SecureStore token and opened the login screen.",
+  "previous_app_restored": true,
+  "restored_app_executable_sha256": "df7098b6c36d4c58cf26ae0baab1a3b0584eb4b51c0b4201a8d737647494d5da",
+  "active_simulator_state": "Prior app binary restored; user session is authenticated again, confirmed by auth/me 200 and current iOS catalog photo screenshot."
+}

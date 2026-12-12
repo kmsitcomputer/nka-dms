@@ -1,0 +1,31 @@
+{
+  "checkpoint": "CP-125",
+  "date": "2026-12-10",
+  "scope": "Current-source iOS background-task native integration and simulator capability check. No offline user data was created.",
+  "environment": {
+    "device": "isolated NKA-CP125-iOS-Background-QA-20261210 simulator, iOS 26.5",
+    "bundleId": "com.niaga.kitaabadi.dms",
+    "apiBaseEmbedded": "http://localhost:19081",
+    "databaseWrites": false
+  },
+  "findingAndFix": {
+    "finding": "The existing iOS CocoaPods lock/project omitted ExpoBackgroundTask although current JavaScript imported expo-background-task. A freshly built app crashed at startup with Cannot find native module 'ExpoBackgroundTask'.",
+    "action": "Ran CocoaPods install with the repo-managed Node on PATH. Podfile.lock and Pods/Manifest.lock now include ExpoBackgroundTask 0.1.5; rebuilt the Release Simulator app from current source.",
+    "build": "BUILD SUCCEEDED",
+    "runtime": "Fresh app installed and launched to the login screen; scoped process logs have no ExpoBackgroundTask missing-module or JS fatal error.",
+    "builtInfoPlist": {
+      "UIBackgroundModes": ["fetch", "processing"],
+      "BGTaskSchedulerPermittedIdentifiers": ["com.expo.modules.backgroundtask.processing"]
+    }
+  },
+  "platformLimit": {
+    "source": "expo-background-task 0.1.5 iOS BackgroundTaskScheduler.supportsBackgroundTasks()",
+    "behavior": "Returns false under targetEnvironment(simulator); Expo reports BackgroundTaskStatus.restricted and skips registration/execution.",
+    "result": "An iOS simulator cannot provide runtime acceptance for OS-scheduled BGProcessingTask. Physical iPhone execution still requires an attached iPhone and signed install; devicectl currently reports no devices and code signing identity count is zero."
+  },
+  "artifact": {
+    "app": "~/Library/Developer/Xcode/DerivedData/NKADMS-fiaacpuiqlfbyhgtedzbdodragyb/Build/Products/Release-iphonesimulator/NKADMS.app",
+    "pod": "apps/mobile/ios/Podfile.lock"
+  },
+  "status": "IMPLEMENTATION FIXED; OS-SCHEDULED EXECUTION NOT VERIFIED"
+}

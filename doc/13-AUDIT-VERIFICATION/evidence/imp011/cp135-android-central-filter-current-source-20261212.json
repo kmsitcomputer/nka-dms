@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-12",
+  "checkpoint": "CP-135 Android Central dashboard filters",
+  "device": "NKA-CP022-Isolated-20261206 API 37 x86_64",
+  "appApkSha256": "ba633dd7721c7818e3c6324dd0ca0c1ab2ed746274e0e986461096350802a8e5",
+  "account": "admin@niagakitaabadi.com",
+  "role": "CENTRAL",
+  "apiEnvironment": "DEV via 10.0.2.2:19080",
+  "steps": [
+    {
+      "action": "Set dashboard period to 2026-11 and apply",
+      "observedPeriod": "2026-11",
+      "observedFinalSales": "0 PCS",
+      "result": "PASS"
+    },
+    {
+      "action": "Select branch Niaga Kita Abadi and apply",
+      "observedBranchCount": "1 (previously 2 with all branches)",
+      "result": "PASS"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-central-mobile-filter-20261212.png",
+      "sha256": "1ea4d25e48568fd8fbd9ff6e6675ebb4663ec06c6427887739d23731df7f55bc"
+    },
+    {
+      "path": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-central-mobile-filter-20261212-branch.png",
+      "sha256": "1c37c1558bca488ad84b73854721f4313651412a2c62c39864067a99e9ffe83e"
+    }
+  ],
+  "errors": "No ReactNativeJS or AndroidRuntime errors observed during the filtered requests.",
+  "scope": "This verifies Central dashboard period/branch filter actions only. It does not cover all dashboards, other actions, iOS interaction, visual mockup acceptance or role parity. Read-only DEV queries; no business record mutation; production untouched."
+}

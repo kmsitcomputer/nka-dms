@@ -1,0 +1,7 @@
+FROM golang:1.24-alpine
+RUN go install github.com/pressly/goose/v3/cmd/goose@v3.22.1
+WORKDIR /migrations
+COPY database/migrations /migrations
+COPY deploy/docker/migrate.sh /migrate.sh
+RUN chmod +x /migrate.sh
+ENTRYPOINT ["/migrate.sh"]

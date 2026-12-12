@@ -1,0 +1,22 @@
+{
+  "evidence_id": "CP132-ROUTE-POS-TYPECHECKS-20261211",
+  "environment": "NKA-DMS source workspace",
+  "scope": "Focused source/type verification for the Sales route stop and active visit to POS flow",
+  "source_observations": {
+    "mobile_daily_route_stop_action": "apps/mobile/app/(tabs)/field.tsx navigates to /(tabs)/sales with that stop customerId",
+    "mobile_active_visit_action": "apps/mobile/app/(tabs)/field.tsx navigates to /(tabs)/sales with the active visit customerId",
+    "mobile_pos_prefill": "apps/mobile/app/(tabs)/sales.tsx consumes customerId and selects it after customer data loads",
+    "mobile_no_order_reason": "Active visit form has a 500-character reason field; checkout invokes canonical visit completion",
+    "web_route_to_pos_runtime": "Existing CP-132 Web test confirms route stop navigates to POS and preselects the same customer; see cp132-route-stop-pos-prefill-web-20261210.json"
+  },
+  "checks": {
+    "web_typescript": "PASS: tsc --noEmit -p apps/web/tsconfig.json",
+    "mobile_typescript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "api_visit_completion_unit": "PASS: go test ./internal/server -run ^TestVisitCompletion -count=1"
+  },
+  "limitations": [
+    "This focused source/type check does not provide a new Android or iOS device interaction run.",
+    "CP-132 remains PARTIAL for broad functional UI actions, all roles/platforms, and mockup parity."
+  ],
+  "business_data_mutated": false
+}

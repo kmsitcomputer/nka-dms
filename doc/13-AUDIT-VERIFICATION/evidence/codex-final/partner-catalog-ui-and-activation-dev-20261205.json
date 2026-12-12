@@ -1,0 +1,102 @@
+{
+  "observed_at": "2026-12-05",
+  "environment": "local DEV via https://nkadms.kmsit.localhost",
+  "accounts_used": [
+    "CENTRAL admin@niagakitaabadi.com",
+    "PARTNER toko@niagakitaabadi.com"
+  ],
+  "read_only_verification": {
+    "central_product_list_http": 200,
+    "partner_pricing_catalog_http": 200,
+    "ultrajaya_master_count": 26,
+    "ultrajaya_active_count": 26,
+    "ultrajaya_with_photo_count": 26,
+    "ultrajaya_with_valid_prices_count": 26,
+    "ultrajaya_in_partner_catalog_count": 26,
+    "teh_kotak": [
+      {
+        "sku": "UJ-TK-200-APEL",
+        "name": "Teh Kotak UHT 300 ml — Apel",
+        "pcsPerCarton": 24,
+        "pricePcs": 3250,
+        "priceCarton": 78000,
+        "photoFileId": "c48d8a3d-7922-4e33-ba1c-1db718222d1c"
+      },
+      {
+        "sku": "UJ-TK-200-BLACKCURRANT",
+        "name": "Teh Kotak UHT 300 ml — Blackcurrant",
+        "pcsPerCarton": 24,
+        "pricePcs": 3250,
+        "priceCarton": 78000,
+        "photoFileId": "bf570cf4-d0da-4032-96f3-71d27c2c5e7d"
+      },
+      {
+        "sku": "UJ-TK-200-JASMINE",
+        "name": "Teh Kotak UHT 300 ml — Jasmine",
+        "pcsPerCarton": 24,
+        "pricePcs": 3250,
+        "priceCarton": 78000,
+        "photoFileId": "894a7586-4b31-4451-866e-16a2a576d587"
+      },
+      {
+        "sku": "UJ-TK-200-LECI",
+        "name": "Teh Kotak UHT 300 ml — Leci",
+        "pcsPerCarton": 24,
+        "pricePcs": 3250,
+        "priceCarton": 78000,
+        "photoFileId": "e1839920-52a0-4e13-b700-207c9b6100e5"
+      },
+      {
+        "sku": "UJ-TK-200-LEMON",
+        "name": "Teh Kotak UHT 300 ml — Lemon",
+        "pcsPerCarton": 24,
+        "pricePcs": 3250,
+        "priceCarton": 78000,
+        "photoFileId": "a5d4a7ba-a5c5-4f68-b348-b1d38f72e4fa"
+      },
+      {
+        "sku": "UJ-TK-200-MANGGA",
+        "name": "Teh Kotak UHT 300 ml — Mangga",
+        "pcsPerCarton": 24,
+        "pricePcs": 3250,
+        "priceCarton": 78000,
+        "photoFileId": "e31126fd-92f8-47e7-9e8d-73b8da2ffbf7"
+      }
+    ]
+  },
+  "qa_fixture_cleanup": {
+    "sku": "QA-CORR-20261204164256",
+    "result": "hard-deleted in DEV after owner authorization",
+    "deleted_relations": [
+      "product row",
+      "product price",
+      "inventory balance (7 PCS)",
+      "6 stock movements",
+      "sales transaction item",
+      "finalized QA sales transaction (Rp1,000)",
+      "2 append-only transaction correction rows",
+      "4 zero-value fee correction adjustments",
+      "2 transaction-corrected audit rows"
+    ],
+    "postcondition_counts": {
+      "product": 0,
+      "prices": 0,
+      "photos": 0,
+      "inventory_balances": 0,
+      "stock_movements": 0,
+      "sales_items": 0,
+      "sales_transaction": 0,
+      "transaction_corrections": 0,
+      "fee_correction_adjustments": 0
+    },
+    "transaction_correction_append_only_trigger": "enabled after cleanup"
+  },
+  "web_dev_image": "sha256:0a60a6874cb554c5e61ea87f787d7b9bcbdb26dcdac39d2c734ed9c7a8e4dae2",
+  "ui_changes": [
+    "Web partner dashboard product tiles render authenticated product photos",
+    "Web partner ordering page has searchable/filterable product cards, PCS/carton selection, quantity controls and cart total",
+    "Mobile partner dashboard cards render authenticated product photos",
+    "Mobile partner catalog uses mockup-aligned branded catalog cards and filters",
+    "Mobile partner order page uses product photos, PCS/carton selector, quantity controls and subtotal; order POST sends canonical qtyPcs"
+  ]
+}

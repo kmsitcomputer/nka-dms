@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-08T13:17:05+07:00",
+  "platform": "iOS 26.5 iPhone 17 Pro Simulator; current-source Release build from apps/mobile/ios/NKADMS.xcworkspace",
+  "appBundleId": "com.niaga.kitaabadi.dms",
+  "mainJsBundleSha256": "4b3eb53d60ea8a79525bfd5f76d817dafeb17d627b2478ae038240a5c217b67b",
+  "apiEnvironment": "Isolated cloned DEV database nka_imp010_test via local API port 19081; test API stopped during offline enqueue, then restarted; primary DEV and production untouched",
+  "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca",
+  "customer": "Toko KMS",
+  "deviceGps": { "latitude": -6.946744916682305, "longitude": 107.67376708393525, "accuracyMeters": 5, "capturedAt": "2026-12-08T05:58:37.248Z" },
+  "offlineLocalOutbox": { "rowId": 2, "entityType": "visit", "statusBeforeReconnect": "pending", "attemptsBeforeReconnect": 0, "idempotencyKey": "visit-1796709517533" },
+  "serverAfterReconnect": { "httpStatus": 200, "localUi": "1 data dikirim ke antrean server; 0 gagal", "localStatus": "synced", "serverStatus": "applied", "attempts": 1, "visitId": "1d036b13-6573-4265-8cab-ffdf4d219ba0", "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca", "salesEmployeeId": "a86e697a-bd6a-404d-8f06-60deda064310", "branchId": "10b14382-e3b8-4c2a-8bb9-c032af1a33de", "canonicalCheckInAt": "2026-12-08T05:58:37.248Z" },
+  "evidence": ["SQLite outbox before reconnect: pending/0 attempts; after reconnect: synced/applied/1 attempt", "cloned DEV visits row matches exact customer, Sales, branch, GPS, capturedAt", "screenshot cp122-ios-offline-visit-synced-20261208.png"],
+  "result": "PASS for iOS simulator GPS visit capture, local persistent outbox and reconnect application. This does not assert physical-device hardware behavior."
+}

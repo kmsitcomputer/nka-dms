@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-05",
+  "scope": "OpenAPI typed response contracts for offline sync bootstrap, incremental changes, outbox push, conflict list and conflict resolution",
+  "source_spec": "contracts/openapi/nka-api-v1.yaml",
+  "source_sha256": "1b7a678ce3e666a1e055bdb0ec8b811f25ee5e843f341be03bcfe1c9bd08a18f",
+  "running_dev_api_image": "sha256:4c3c9b4feeb759123f74958753f547c67acac85aefcfd1584ed231c4c8ba537e",
+  "running_api_binary_sha256": "a264b6a33b0e18541f64afbf5439f72db30f8d5de506b1d7f3fc39a03b2ac81b",
+  "static_validation": {
+    "route_method_pairs_in_source": 175,
+    "route_method_pairs_in_openapi": 180,
+    "missing_pairs": 0,
+    "redocly": "valid; one existing info.license advisory"
+  },
+  "authenticated_readonly_dev_runtime": {
+    "role": "CENTRAL",
+    "bootstrap_products": 26,
+    "bootstrap_customers": 0,
+    "bootstrap_expense_categories": 0,
+    "sync_changes": 0,
+    "open_conflicts": 0,
+    "shape_checks": [
+      "bootstrap products, customers, expenseCategories, serverTime",
+      "bootstrap product id/sku/name/pcsPerCarton/pricePcs/priceCarton",
+      "changes list and serverTime",
+      "conflict response is array"
+    ],
+    "writes_performed": false
+  },
+  "schemas_added": [
+    "SyncBootstrapProduct",
+    "SyncBootstrapCustomer",
+    "SyncExpenseCategory",
+    "SyncBootstrapEnvelope",
+    "SyncChange",
+    "SyncChangesEnvelope",
+    "SyncPushEnvelope",
+    "SyncConflict",
+    "SyncConflictListEnvelope",
+    "SyncConflictResolutionEnvelope"
+  ],
+  "limitation": "No sync push or conflict resolution was issued to avoid creating or mutating DEV records; other API response payloads and exhaustive constraints/concurrency remain incomplete."
+}

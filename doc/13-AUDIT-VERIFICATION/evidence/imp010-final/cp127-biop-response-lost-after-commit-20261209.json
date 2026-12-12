@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-09T17:44:53+07:00",
+  "checkpoint": "CP-127",
+  "environment": "Isolated cloned DEV database nka_cp127_biop_qa_20261209; current source API built from deploy/docker/Dockerfile.api; local ephemeral response-dropping proxy; original DEV clone and production not written. Disposable QA database dropped after evidence.",
+  "entityType": "biop",
+  "firstAttempt": {
+    "upstreamHttpStatusCommitted": 202,
+    "proxyConsumedSuccessfulResponse": true,
+    "clientObservation": "RemoteDisconnected"
+  },
+  "sameKeyReplay": {
+    "httpStatus": 202,
+    "status": "already_queued"
+  },
+  "changesFeed": {
+    "matchingRows": 1,
+    "status": "applied"
+  },
+  "canonicalDatabaseCountsBeforeDroppingDisposableClone": {
+    "syncOutboxApplied": 1,
+    "biopExpense": 1,
+    "matchingBiopOfflineAppliedAudit": 1
+  },
+  "result": "PASS for BIOP response lost after canonical commit and same-key replay: exactly one applied outbox, one pending BIOP expense and one matching application audit. All test writes remained in the disposable clone."
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-133",
+  "imp": "IMP-011",
+  "evidenceType": "Owner-confirmed test report in conversation; no simulator artifact or backend log is claimed.",
+  "platform": "Android",
+  "ownerConfirmedScenarios": [
+    "Sales synchronization retries automatically when connectivity returns without reopening the app.",
+    "All data types synchronize with dependency ordering respected.",
+    "Data remains present after connectivity is interrupted.",
+    "Manual retry succeeds after connectivity returns.",
+    "Pending transactions recover when the app is reopened.",
+    "A missing server response after a photo has been persisted is handled safely.",
+    "Duplicate transactions are prevented.",
+    "BIOP and sales synchronize after a server interruption."
+  ],
+  "scopeLimit": "This confirms only the scenarios and Android platform reported by Owner. It does not establish six-role authorization coverage, conflict recovery for every entity, parity with Web/iOS, mockup fidelity, or release acceptance.",
+  "result": "These Android offline-sync scenarios are recorded as Owner-confirmed. CP-133 remains PARTIAL for the unverified role/action and cross-platform scope."
+}

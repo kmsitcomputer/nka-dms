@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-135 / GAP-054 Central dashboard filter implementation slice",
+  "environment": "local NKA-DMS DEV; no production services changed",
+  "apiImage": "sha256:1c8a9e8a2947d7bc52fb0e56268070fb28cbb8235ec4fc9cf1a4df314fa5d29f",
+  "webImage": "sha256:5ad4f01adccf1a5c4b7d46eec7bd2a8b09e09c77ce966c52dad306e765af9598",
+  "apiHealthHttp": 200,
+  "vhostHttp": 200,
+  "webBundleServed": "index-CN5HqV6f.js",
+  "checks": {
+    "goTestInternalServer": "PASS",
+    "webViteBuild": "PASS",
+    "mobileTypeScript": "PASS (tsc --noEmit, exit 0)",
+    "androidExpoExport": {
+      "result": "PASS",
+      "sha256": "22d38dddceba79df2b82704be6170e97712b42b4f0d5250a44719f96ab7a8f87",
+      "sizeBytes": 4176881,
+      "containsFilterUi": true
+    },
+    "iosExpoExport": {
+      "result": "PASS",
+      "sha256": "1d177eaba148cb0b477109f92c6743a684fc1f97247d53eed5b19884ea945810",
+      "sizeBytes": 4178298,
+      "containsFilterUi": true
+    },
+    "openapiRouteCoverage": "160 source methods, 196 contract methods, 0 missing",
+    "isolatedClone": "Month range, branch scope, invalid month/branch, and Partner 403 all PASS",
+    "canonicalDevReadOnly": "Month all branches and TST1 each 200, 12 points, invalid month 400; session logged out"
+  },
+  "sourceSha256": {
+    "apps/api/internal/server/handlers_platform.go": "e0be63a357fa19ef77c5a4717b084c658044d857f65b2e8f96f65a6d8ff14122",
+    "apps/web/src/components/dashboard/CentralDashboard.tsx": "b49ee23ba6fb7976715fdcd4bd748ac45a55df055be2b9df42d99662c73a4c42",
+    "apps/mobile/src/dashboard/MobileDashboard.tsx": "d889bd5dc8bd8bf4636df42f60ebdb85af2ad9f523523d5bd6eb69cc8671c9a9",
+    "contracts/openapi/nka-api-v1.yaml": "a336c72a76bb2be9f5b8e208c90300ab0b58e8187067fa601212891828a2b40b"
+  },
+  "limitations": [
+    "No browser screenshot or simulator UI interaction was run for these new controls.",
+    "Only Central dashboard period/branch filters were implemented; complete all-role/page cross-platform mockup parity remains open.",
+    "Expo bundle export does not prove native runtime behavior."
+  ],
+  "canonicalDevBusinessMutation": false,
+  "productionTouched": false
+}

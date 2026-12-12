@@ -1,0 +1,378 @@
+{
+  "checkedAt": "2026-12-11",
+  "successResponsesMissingContent": 62,
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/notifications/devices",
+      "status": "200",
+      "description": "Push token registered"
+    },
+    {
+      "method": "DELETE",
+      "path": "/notifications/devices",
+      "status": "200",
+      "description": "Push token removed"
+    },
+    {
+      "method": "GET",
+      "path": "/files/{id}/download",
+      "status": "200",
+      "description": "Authenticated media bytes, image/jpeg, image/png, or image/webp"
+    },
+    {
+      "method": "POST",
+      "path": "/sales-remittances/{id}/verify",
+      "status": "200",
+      "description": "Remittance verified"
+    },
+    {
+      "method": "POST",
+      "path": "/sales-remittances",
+      "status": "201",
+      "description": "Pending Sales remittance recorded"
+    },
+    {
+      "method": "GET",
+      "path": "/sales-remittances",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/branch-remittances",
+      "status": "200",
+      "description": "Corrected finalized sales less verified BIOP and paid Sales fee, with cumulative branch remittance balances"
+    },
+    {
+      "method": "POST",
+      "path": "/branch-remittances",
+      "status": "201",
+      "description": "Pending branch remittance recorded"
+    },
+    {
+      "method": "POST",
+      "path": "/branch-remittances/{id}/verify",
+      "status": "200",
+      "description": "Remittance verified"
+    },
+    {
+      "method": "POST",
+      "path": "/expenses/{id}/reimburse",
+      "status": "201",
+      "description": "BIOP reimbursement and financial movement recorded"
+    },
+    {
+      "method": "POST",
+      "path": "/expenses/{id}/sales-liability",
+      "status": "201",
+      "description": "Liability recorded and visible on the scoped BIOP list"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/exports/download",
+      "status": "200",
+      "description": "Excel workbook with summary and per-SKU detail"
+    },
+    {
+      "method": "GET",
+      "path": "/returns",
+      "status": "200",
+      "description": "Scoped return requests and items"
+    },
+    {
+      "method": "POST",
+      "path": "/returns",
+      "status": "201",
+      "description": "Return request created"
+    },
+    {
+      "method": "POST",
+      "path": "/returns/{id}/verify",
+      "status": "200",
+      "description": "Return verified"
+    },
+    {
+      "method": "POST",
+      "path": "/returns/{id}/exchange",
+      "status": "200",
+      "description": "Return and replacement stock movements applied atomically"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/admin",
+      "status": "200",
+      "description": "Branch-scoped pending operations and finalized sales"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "status": "200",
+      "description": "User-scoped notifications with read state and deep link"
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/{id}/read",
+      "status": "200",
+      "description": "Notification marked read"
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "status": "200",
+      "description": "Own unread notifications marked read"
+    },
+    {
+      "method": "GET",
+      "path": "/announcements",
+      "status": "200",
+      "description": "Role-scoped announcements"
+    },
+    {
+      "method": "POST",
+      "path": "/announcements",
+      "status": "201",
+      "description": "Announcement published with notification fan-out"
+    },
+    {
+      "method": "PUT",
+      "path": "/system/settings/gps-validation-radius",
+      "status": "200",
+      "description": "Radius saved and audit event recorded"
+    },
+    {
+      "method": "POST",
+      "path": "/system/backups",
+      "status": "202",
+      "description": "Request accepted or queued"
+    },
+    {
+      "method": "GET",
+      "path": "/audit-logs",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/contexts",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/sessions",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/branch-remittances/preview",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/branches/{id}/profile",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "PUT",
+      "path": "/branches/{id}/profile",
+      "status": "200",
+      "description": "Updated resource returned by the handler"
+    },
+    {
+      "method": "GET",
+      "path": "/company",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/company/profile",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "PUT",
+      "path": "/company/profile",
+      "status": "200",
+      "description": "Updated resource returned by the handler"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/partner",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/push-status",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/partner-accounts",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/partner-accounts",
+      "status": "201",
+      "description": "Resource created"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/sales",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/returns/history",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/roles",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/roles/permissions",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/sales-verifications/pending",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/stock-opnames",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/system/settings",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "GET",
+      "path": "/system/status",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/context",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/password/change",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/branches/{id}/activate",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/branches/{id}/deactivate",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/customers/{id}/activate",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/customers/{id}/deactivate",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/daily-closings/finalize",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/expenses/{id}/verify",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/files/upload",
+      "status": "201",
+      "description": "Resource created"
+    },
+    {
+      "method": "POST",
+      "path": "/partner-orders/{id}/assign",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/partner-orders/{id}/claim",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/partner-orders/{id}/realize",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/partner-orders/{id}/realize",
+      "status": "201",
+      "description": "Resource created"
+    },
+    {
+      "method": "POST",
+      "path": "/sales-transactions/{id}/verify",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/sales-verifications/{id}/verify",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/system/backups/{id}/verify",
+      "status": "200",
+      "description": "Successful response from the canonical handler"
+    },
+    {
+      "method": "POST",
+      "path": "/sales-manifests/{id}/confirm-return",
+      "status": "200",
+      "description": "Actual returns recorded; branch stock is unchanged"
+    }
+  ]
+}

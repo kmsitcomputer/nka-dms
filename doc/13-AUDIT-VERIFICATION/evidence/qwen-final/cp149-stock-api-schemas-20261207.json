@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-12-07 Asia/Jakarta",
+  "scope": "OpenAPI source-alignment slice for distribution requests, goods receipt summaries/creation, inventory balances, and stock movements",
+  "source": "Go handlers in apps/api/internal/server/handlers_operations.go and contracts/openapi/nka-api-v1.yaml",
+  "changes": [
+    "Added concrete envelope schemas for GET /distribution/requests, POST /distribution/requests, GET /goods-receipts, and POST /goods-receipts.",
+    "Added concrete data item schemas for GET /inventory/balances and GET /inventory/movements.",
+    "Kept broader CP-149 PARTIAL because other operation response bodies and generic envelopes have not been exhaustively aligned.",
+    "Added source-typed success response envelopes for shipment dispatch/receipt, goods receipt confirmation, opening stock and stock adjustment confirmation.",
+    "Replaced generic verify/close manifest result objects with their handler status literals.",
+    "Added multipart file request bodies and XLSX binary response schemas for inventory template/preview/confirm operations.",
+    "Added source-shaped stock opname create/submit/confirm and supplier list/create success schemas."
+  ],
+  "verification": {
+    "yamlParse": "PASS (Ruby Psych YAML.load_file)",
+    "routeCoverage": "PASS; 193 source route-method pairs, 193 OpenAPI route-method pairs, 0 missing",
+    "diffCheck": "PASS (git diff --check on OpenAPI contract)",
+    "runtime": "No API build or runtime change; OpenAPI contract only",
+    "redocly": "PASS: schema valid; 5 warnings remain (info license, two ambiguous path warnings for existing product brand/category routes, and missing 4XX on healthz/readyz)."
+  },
+  "result": "Scoped contract improvements verified; CP-149 remains PARTIAL because response schemas for other handler operations and five Redocly warnings remain."
+}

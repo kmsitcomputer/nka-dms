@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-136",
+  "scope": "Mobile light/dark appearance control on Android and iOS source bundles.",
+  "change": {
+    "files": [
+      "apps/mobile/src/theme/ThemeContext.tsx",
+      "apps/mobile/app/_layout.tsx",
+      "apps/mobile/app/(tabs)/sync.tsx"
+    ],
+    "behavior": "Added a persistent light/dark setting using AsyncStorage and React Native Appearance.setColorScheme. The control is in the shared Account & Sync tab (labeled Profil for Partner). The sync screen responds with dark surfaces/text, and existing screens subscribing to useColorScheme receive the global override.",
+    "nativeConfig": "Expo userInterfaceStyle is automatic; AsyncStorage is already declared and linked in the iOS Pod lock."
+  },
+  "verification": {
+    "mobileTypeScript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "gitDiffCheck": "PASS",
+    "iosBundle": {
+      "result": "PASS: Expo export --platform ios",
+      "bundle": "_expo/static/js/ios/index-58ed591127e0dcace92895b805ddf1f6.hbc",
+      "sha256": "1602799d9c010b8bf6934d66cf2cd8074f837c9c53a45ce84e825a79515cb0f1"
+    },
+    "androidBundle": {
+      "result": "PASS: Expo export --platform android",
+      "bundle": "_expo/static/js/android/index-f039903b543d9b33d6ac24ee400d2af2.hbc",
+      "sha256": "094216b1864365f09b0907d620e676940c436c879ff5b6e67f18ce650fc34f52"
+    },
+    "runtimeUI": "Android runtime PASS as described. iOS runtime awaits current-source Release Simulator build/install; no iOS runtime acceptance claimed yet.",
+    "androidRuntime": {
+      "result": "PASS for toggle, theme application, and preference persistence after force-stop/relaunch on isolated Android API 37 AVD.",
+      "device": "NKA-CP022-Isolated-20261206 (headless for build setup, then visible; app com.niaga.kitaabadi.dms)",
+      "api": "Cloned DEV at emulator host 10.0.2.2:19081; Sales/TST1 session restored; auth bootstrap and changes feed succeeded; no business mutation.",
+      "debugApkSha256": "2f299d8d196f522abfc7e1fc1d313bd7e957e0375cc2c393934e9a5b68e6d376",
+      "steps": [
+        "Installed current-source Debug APK.",
+        "Opened Account & Sync and observed the Light/Dark control.",
+        "Switched to Light and confirmed the account page changed.",
+        "Switched to Dark, force-stopped and reopened the application; the Dashboard restored the dark palette and dark map."
+      ],
+      "screenshots": [
+        {
+          "path": "evidence/imp011/cp136-android-account-theme-dark-20261210.png",
+          "sha256": "2afca804593f55993f4a40a8797ae64357d31853b7c06967b93b8c616d0fd638"
+        },
+        {
+          "path": "evidence/imp011/cp136-android-dashboard-theme-dark-persisted-20261210.png",
+          "sha256": "6ef8c34eac6392d2ade3a55a14f8b950b02e103c900889fb01f884856d6dc030"
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Runtime toggle and persistence acceptance on isolated Android and iOS installations.",
+    "Dark visual parity is not yet confirmed across all mobile pages; several screens still use fixed light colors."
+  ],
+  "status": "PARTIAL; no checkpoint promotion claimed."
+}

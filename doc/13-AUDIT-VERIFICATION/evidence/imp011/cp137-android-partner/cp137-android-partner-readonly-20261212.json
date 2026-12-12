@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-137",
+  "imp": "IMP-011",
+  "platform": "Android API 37 x86_64 isolated project AVD",
+  "environment": "Canonical DEV API through emulator host bridge; current installed Release application.",
+  "runtime": {
+    "package": "com.niaga.kitaabadi.dms",
+    "apkSha256": "ba633dd7721c7818e3c6324dd0ca0c1ab2ed746274e0e986461096350802a8e5",
+    "authenticatedRole": "PARTNER",
+    "branch": "TST1"
+  },
+  "workflow": {
+    "page": "Partner Retur tab",
+    "customerOptions": 1,
+    "selectedCustomer": "Toko KMS",
+    "activeCatalogOptions": 26,
+    "selectedReturnSku": "UJ-SAJ-250",
+    "selectedExchangeSku": "UJ-SKH-250",
+    "secondLineReturnSku": "UJ-UM-125-COKLAT",
+    "renderedProductPhotos": true,
+    "pcsQuantityControls": true,
+    "actions": [
+      "opened partner dashboard and product-photo catalog",
+      "opened Retur POS exchange form",
+      "selected customer and return/replacement products",
+      "added second return line and selected a second SKU"
+    ],
+    "submitted": false,
+    "verificationOrExchange": false,
+    "businessDataChanged": false,
+    "draftCleared": "App force-stopped after capture; no request submitted."
+  },
+  "screenshots": {
+    "partner-dashboard.png": {
+      "path": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp137-android-partner/partner-dashboard.png",
+      "sha256": "70b40d9ed33ada6ef17b97ae2ad3bf60d538364a7fa8a3b3ce7eb7c189a13f8c"
+    },
+    "partner-returns.png": {
+      "path": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp137-android-partner/partner-returns.png",
+      "sha256": "c117bc80e34ccf56c4422982dea15f3a4eed6de8ce712fee903d12ecabf03db6"
+    },
+    "return-product-options.png": {
+      "path": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp137-android-partner/return-product-options.png",
+      "sha256": "7df8008d3fc71cc4706c0b3a64c761b950fb47afccdf2bc7b44b7e848d27be72"
+    },
+    "partner-return-two-lines-selected.png": {
+      "path": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp137-android-partner/partner-return-two-lines-selected.png",
+      "sha256": "273eed86180a85f8d62f8ec6b4408f30f6f353a89c1ca17d0d9cf0b7198dbf46"
+    }
+  },
+  "result": "Partner Android return/exchange cart and actual product photos verified through a two-line pre-submit workflow. CP-137 remains PARTIAL for iOS cart interaction, Central processing actions and combined safe end-to-end UI/API return lifecycle."
+}

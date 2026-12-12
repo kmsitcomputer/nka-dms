@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-09T12:51:24+07:00",
+  "checkpoint": "CP-127",
+  "environment": "Disposable cloned DEV database nka_imp010_continue_20261208 through source-current clone API on 127.0.0.1:19081; primary DEV and production untouched",
+  "entityType": "return",
+  "firstPush": {
+    "httpStatus": 202,
+    "status": "applied",
+    "canonicalReturnId": "1f6656f6-b518-42b3-a536-37ed6369c8ba"
+  },
+  "sameKeyReplay": {
+    "httpStatus": 202,
+    "status": "already_queued"
+  },
+  "changesFeed": {
+    "matchingRows": 1,
+    "entityType": "return",
+    "status": "applied"
+  },
+  "cleanup": {
+    "exactQaReturnDeleted": true,
+    "exactOutboxRowDeleted": true,
+    "dedicatedSyncDeviceDeleted": true,
+    "postCleanupCounts": {
+      "syncOutbox": 0,
+      "returnRequests": 0,
+      "syncDevices": 0
+    }
+  },
+  "result": "PASS for offline return application, same-key retry deduplication, and device-scoped applied status on the return entity path. This supplements the existing visit response-loss-after-commit test; it does not close all CP-127 entity, concurrency, or background lifecycle coverage.",
+  "apiBinarySHA256": "029c7ca5912558a29598eb0873ab32e4fa53dfb725437fa38a0beaf3152c8d04"
+}

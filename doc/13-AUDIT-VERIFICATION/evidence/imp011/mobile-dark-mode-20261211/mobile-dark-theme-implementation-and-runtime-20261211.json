@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-11",
+  "scope": "Persisted dark theme rendering across mobile screens; no business data mutations.",
+  "implementation": {
+    "sharedResolver": "apps/mobile/src/theme/resolveMobileStyle.ts transforms existing shared StyleSheet colors for all route screens. The resolver now uses the persisted application theme mode supplied by ThemeProvider rather than relying only on the OS appearance override; every route screen using shared styles subscribes to ThemeContext, including Return, Menu, Notifications, Orders, transfer, remittances, GPS settings, verification and forgot-password. This prevents default-light OS mode from rendering those routes light after the in-app Dark choice.",
+    "coverage": "33 React Native screens/components now route static StyleSheet values through the dark palette resolver; weekly route planner already uses a dark/light palette. Status bar, navigation scene and iOS root safe-area background follow the saved preference. TextInput placeholder colors follow the mode. Stack screen headers follow theme; registration, customer edit, and branch editor maps select OpenFreeMap dark style in dark mode. Customer registration camera/gallery/GPS/save actions use theme-aware branded controls instead of platform-default blue buttons. Dark resolver now also transforms light borderTopColor, borderBottomColor, borderLeftColor and borderRightColor to the dark separator tone while preserving gold/green accent borders. RGBA pale overlay alpha is preserved during dark-surface conversion. AlertMetric dashboard status chips, BIOP verification badges, field order-state text, inventory and finance movement values, and Central product activation actions now explicitly use readable dark-mode foreground/background colors while preserving the light palette. The shared resolver now handles 8-digit RGBA hex colors and retains alpha while darkening pale overlays, including translucent map callouts. A static route scan found all 34 mobile TSX route files either use the shared/dynamic theme mechanism or are the route entry redirect; no direct unresolved StyleSheet references were found in style/contentContainerStyle props. Field map loading/error overlay had inline colors that bypassed the shared resolver; it now has explicit dark error/loading background and accessible foreground colors. Loading indicators now use the shared ThemedActivityIndicator across 23 app screens; green spinner accents are mapped to mint and amber accents to gold in dark mode, while existing light-mode colors and white button spinners remain unchanged. Sales weekly route planner has explicit dark colors for success/error notices, stop-number badges, active-template badges, and route reorder/delete/add icons; its custom palette is kept intact.",
+    "themePreference": "ThemeContext uses AsyncStorage and Appearance; the existing Account & Sync control remains the switch. Screens that previously read useColorScheme() independently now consume useMobileTheme() so saved app preference is authoritative. Direct platform-scheme reads remain only in ThemeProvider for the initial fallback when no app preference is saved."
+  },
+  "builds": {
+    "mobileTypeScript": "PASS: PATH=/tmp/node-v22.24.0-darwin-x64/bin:$PATH node_modules/.bin/tsc --noEmit -p apps/mobile/tsconfig.json (2026-12-11; after app-wide theme subscription and persisted-mode resolver update).",
+    "expoExportAndroid": "PASS: current-source Expo export /tmp/nka-mobile-dark-final9-android/_expo/static/js/android/index-3ac523852a31ea7380394d7754befbca.hbc; SHA-256 2a632aeb1e04a75b02db711244889e5dab690c8671a1970743c1bc6a9c6cd762 (2026-12-11, shared persisted theme source and all mobile screens subscribe to ThemeContext).",
+    "expoExportIOS": "PASS: current-source Expo export /tmp/nka-mobile-dark-final9-ios/_expo/static/js/ios/index-3957a5d11a44422566d6a81cda51e868.hbc; SHA-256 225fba3f6aa2596b3065f6ef09cdb1833dbe85cd9e6f3339ddf2aeadc81c9b9e (2026-12-11, shared persisted theme source and all mobile screens subscribe to ThemeContext).",
+    "iosSimulatorDebugBuild": "PASS: xcodebuild Debug, local simulator identity only; installed and launched on iPhone 17 Pro iOS 26.5 simulator.",
+    "iosSimulatorReleaseBuild": "BLOCKED: Xcode Release DerivedData lacks Expo/EXConstants Release module maps. Debug simulator build and Expo iOS export pass; no release signing or production build is claimed."
+  },
+  "runtime": {
+    "android": "Current app role SALES_RETAIL/TST1 on emulator-5554. Read-only Home, Catalog (product photos and current prices visible), Menu, Sales POS (no submission), Manifest (zero values/no submit), Reports (empty period), Notifications (empty state), and Account & Sync theme control were visually inspected in dark mode. Deep-linked to customer registration on current SALES_RETAIL session: dark global header, form surfaces, dark map tiles, and branded GPS/camera/gallery/save actions rendered correctly; no fields submitted. 2026-12-11 follow-up: Sales Retail/TST1 session re-opened after Branch Admin read-only sampling. Rechecked dashboard, product catalog with product photos, menu, Account & Sync, POS cart with PCS selection, and product-picker modal; all app surfaces were dark. No checkout submitted. Central account was also authenticated and dashboard/chart/branch summary showed dark surfaces. Google Password Manager prompt was dismissed with Never; no credentials were saved. All seven current DEV mobile roles were additionally sampled on Android: Central, Branch Owner, Branch Admin, Warehouse, Sales, Partner and Sales Retail dashboards rendered with dark surfaces; Branch Owner reports, Warehouse inventory, and Partner photo catalog were also sampled. Sales dashboard map used dark tiles. Checks were read-only. Emulator returned to the original SALES_RETAIL/TST1 account and dashboard after role sampling. 2026-12-11 current-source runtime reload: Android DevSupport reload broadcast was delivered to com.anonymous.nkadms.RELOAD_APP_ACTION, the React Native bridge restarted, and logcat recorded Running main. Sales Retail/TST1 dashboard was captured again in dark mode after reload (android-sales-retail-dashboard-dark-after-current-source-reload-20261211.png). No business data changed. The alpha-bearing map callout is not visible on this dashboard, so its specific appearance is still not directly runtime-verified. After the field map overlay theme fix, Android dev bundle was reloaded from Metro; ReactNativeJS logged Running main and the original Sales Retail/TST1 dashboard remained dark. Screenshot and reload log are listed below. Final3 current-source read-only follow-up: navigated the restored Sales Retail/TST1 account to Product catalog after reload; product cards, official photos, prices, card surfaces, status bar and bottom navigation all rendered dark. Screenshot android-sales-retail-catalog-dark-final3-20261211.png. No mutations. Final4 reload after shared spinner component: DevSupport reload delivered, ReactNativeJS logged Running main, restored SALES_RETAIL/TST1, then Catalog route was opened and visually confirmed dark with readable photo/product/price cards and dark bottom navigation. Screenshot android-sales-retail-catalog-dark-final4-20261211.png. Spinner appearance is compile/export-verified; loading completes too quickly on this page for an honest captured spinner-state claim. No business mutation. 2026-12-11 Sales/TST1 role runtime: authenticated on the DEV Android emulator without business mutations, opened Sales Menu and Rute Mingguan. Header, hero, weekday chips, fields, buttons, cards, existing active-route badges, date presets and bottom tabs rendered in dark mode; active badges are bright mint and legible. Screenshots android-sales-route-plan-dark-final5-20261211.png and android-sales-route-plan-saved-dark-final5-20261211.png. Existing route templates/customer shown read-only; no route was created, changed or deactivated. 2026-12-11 current Android authenticated SALES/TST1 session was found in app Light mode; switched using Account & Sync in-app theme control to Dark (Mode gelap aktif), then read-only inspected Return, Menu and Product catalog. Dark page/card surfaces, legible labels, product photos and dark tab bar were visually confirmed after current-source reload. No return, order or sale was submitted. Screenshots android-sales-account-dark-final8-20261211.png, android-sales-returns-dark-final8-20261211.png, android-sales-menu-dark-final8-20261211.png and android-sales-catalog-dark-final8-20261211.png.",
+    "ios": "Current app role SALES/TST1 on iPhone 17 Pro simulator iOS 26.5. Current-source Debug app launched in dark mode; dashboard cards and MapLibre map rendered dark; Catalog showed product photos and dark cards. Simulator displayed an Expo debugger warning banner during Debug run. No business mutation. Deep-linked to customer registration on the current retail-enabled session: dark global header, form surfaces, dark map tiles, and branded GPS/camera/gallery/save actions rendered correctly; no fields submitted. 2026-12-11 read-only iOS Central session Account & Sync route opened by deep link; dark mode control and sync cards visually render with dark surfaces. Screenshot ios-central-sync-dark-20261211.png. 2026-12-11 read-only current-session deep-link review on iPhone 17 Pro iOS 26.5: Sales Field & Navigation map, Catalog (26 SKU and product imagery), Reports (monthly sales/product/visit summaries), POS (no save/checkout), and Customers list all rendered with dark app surfaces and dark bottom navigation. App was relaunched and deep-linked; no business mutations. Screenshots are listed below. Existing customer coordinates meant the empty-map translucent callout was not rendered; this does not directly verify that specific RGBA overlay in runtime. The latest current-source iOS session was read-only tested through the map loading failure state; the translucent error overlay and message remained legible in dark mode. Tapping the visible Retry control with Appium XCUITest changed the map state to PETA AKTIF and removed the failure overlay; no visit/order was created. Before/after screenshots and accessibility-state evidence are listed below. Appium XCUITest simulator log confirms the retry state; detail file ios-sales-map-retry-runtime-20261211.txt. The error/retry/recovered screenshots were captured on current iOS Sales/TST1 session after latest JS exports. The latest source also resolves inline dashboard/BIOP/field/inventory/finance/product action contrast; fresh final3 Android and iOS Expo exports pass. Runtime reload screenshot on Android confirms the currently open Sales Retail dashboard remains dark; the new inline badge/value colors still need targeted route-level runtime capture. Current iPhone 17 Pro simulator DEV session is CENTRAL/Pusat (verified in dashboard header). After correcting route-plan theme source and migrating independent system-scheme readers to ThemeContext, read-only deep-link captures show Central dashboard, field map and route planner dark, consistent with Account & Sync showing Mode gelap aktif. Screenshots ios-central-dashboard-dark-final6-20261211.png, ios-central-field-map-dark-final6-20261211.png and ios-central-route-plan-dark-final6-20261211.png. Route templates and map were viewed without create/update/visit actions. 2026-12-11 final role Pusat read-only page sweep on iPhone 17 Pro: Dashboard, Product catalog (26 products/photos), Returns, Menu, Account & Sync, Notifications, Orders, Remittances, Fees, Branch management, Employees, GPS settings, Verifications, Finance, BIOP, Daily closing, Partner accounts, Customer edit/transfer/register, Inventory, Reports, Manifest, Sales, Route plan, and Offline were opened via app deep links. Captures show dark NKA surfaces; Return and Menu were initially observed light, then fixed via persisted ThemeContext resolver/subscription and recaptured dark. No forms submitted and no business state changed. Screenshot set ios-central-*-dark-final8-20261211.png. Current-open-role verification (2026-12-11): captured the active iPhone 17 Pro Pusat Menu screen after the persisted-theme subscription fix. Pusat-only menu entries and all visible app surfaces (header, cards, labels, separators and bottom navigation) were dark; no action or business data changed. Screenshot: ios-central-menu-dark-current-open-20261211.png (SHA-256 c73d2c2ff29fe75bd58f1bd00fee0c2f76331c16f87f16c3b452d7b9df896503). Role-wide iOS page matrix remains incomplete, so no all-role/all-page PASS is claimed.",
+    "coverageLimit": "Android dashboard runtime samples cover Central, Branch Owner, Branch Admin, Warehouse, Sales, Partner and Sales Retail; deeper screens sampled for Retail, Branch Owner, Warehouse and Sales. iOS Sales runtime covers Field map (dark loading/error overlay and successful Retry to PETA AKTIF), Catalog, Reports, POS and Customers, plus earlier Account & Sync and registration/dashboard. Full iOS role/page coverage and remaining mobile pages still need verification; CP-136 stays PARTIAL. Shared dark spinner colors compile and export for both targets; the visible spinner transition itself was not captured in runtime. iOS role/page dark rendering is still not fully sampled, so no full parity claim. Route planner contrast changes are TypeScript/export-verified but do not yet have a live Sales route-plan screen capture. The Sales Android route-planner dark mode and visible active badges now have direct screenshots; full route-planner create/update actions were intentionally not exercised because that would mutate business data. iOS role/page matrix and other low-contrast action/runtime states remain open. iOS current Central role now directly verifies dashboard, field map, and route-plan dark mode after source consistency fix; iOS Sales and remaining role/page matrices remain to be captured."
+  },
+  "screenshots": [
+    {
+      "file": "android-retail-account-theme-dark.png",
+      "sha256": "e65f980063aa676094129cdf3148f3edee8b8a362bf204bb189c19b6adedafea"
+    },
+    {
+      "file": "android-retail-catalog-dark.png",
+      "sha256": "30e6ac55899dc4826d5c77512cf823def69c78b4cf6d70a20c1677bc58d3962c"
+    },
+    {
+      "file": "android-retail-home-dark.png",
+      "sha256": "d030d314cc51ed7877f81340b3fed69c86b11da00526b2170127194c461e8ed1"
+    },
+    {
+      "file": "android-retail-manifest-dark.png",
+      "sha256": "4644c927f6572165bad08bfa9cf617d158290ce924e9cf820fc6036dd76ada69"
+    },
+    {
+      "file": "android-retail-menu-dark.png",
+      "sha256": "46501fa62a3e80954d3cd27cbf861f1ae5d4aff02abc370bc75bc97e1b743690"
+    },
+    {
+      "file": "android-retail-notifications-dark.png",
+      "sha256": "66ff1a58fdad551fefd8562ef68f8c15c06da47908ea629669705935a0c9a762"
+    },
+    {
+      "file": "android-retail-report-dark.png",
+      "sha256": "ddd90e1eebf693bcc2d0057eadcf24e73a308c740ef9b4e17ca38e4f481d99a4"
+    },
+    {
+      "file": "android-retail-sales-pos-dark.png",
+      "sha256": "fb184ed8b3c5cc32dcfbb8cda6fd17fedc87bdde4834a04e4a71635e29cd0ad5"
+    },
+    {
+      "file": "ios-sales-catalog-dark.png",
+      "sha256": "078f1110cb619311f4e0025603bebda0b0da726d2ada0c1880f9874a35cb23d8"
+    },
+    {
+      "file": "ios-sales-dashboard-dark.png",
+      "sha256": "49eb2ebb6425bfbd172f4ed7c64f672908cf90ce022ae4fabd4c56230c595b05"
+    },
+    {
+      "file": "android-retail-customer-register-dark.png",
+      "sha256": "6dbc83bb46f5415a05a738f5f6e654f5ffcd8159204d322da51387186e7c7941"
+    },
+    {
+      "file": "ios-retail-customer-register-dark.png",
+      "sha256": "0d2cb6a3e52de412eb22b90d5a46ec02c3442574f42b3992b08e58f197879b68"
+    },
+    {
+      "file": "android-sales-retail-home-open-role-20261211.png",
+      "sha256": "c6ddc4aa02840a63bd1b1a5ef66f5450886fe1c7c34678ffd8dc989e76229fc8"
+    },
+    {
+      "file": "android-sales-retail-catalog-open-role-20261211.png",
+      "sha256": "ec83486173c2392ea85d2f49ac68ebabcb881504f99fb4f7a52fb4c5ebe98558"
+    },
+    {
+      "file": "android-sales-retail-menu-open-role-20261211.png",
+      "sha256": "cb801c8e28faf02752f978cd812dafcc755f66d8a0d7e41492031f57dd0afbe3"
+    },
+    {
+      "file": "android-sales-retail-account-open-role-20261211.png",
+      "sha256": "def16c74b15f84c8db203c37a27f6787a0a3e665fa18119e430ca7ad712a8494"
+    },
+    {
+      "file": "android-sales-retail-pos-open-role-20261211.png",
+      "sha256": "c01df6d0f326e86caa11c90d6cfcd9306a8c7a5c1f2b1386339efa86c9169410"
+    },
+    {
+      "file": "android-sales-retail-product-picker-open-role-20261211.png",
+      "sha256": "193de794e34dcc470411d746c4b7ee26f79c400dffe8caf9fe6ea6d1358ac3cf"
+    },
+    {
+      "file": "android-sales-retail-cart-open-role-20261211.png",
+      "sha256": "5f311337d254451c092ecb4691c01ea16ed69a9801ffc72ce55700c855358c3c"
+    },
+    {
+      "file": "android-central-dashboard-dark-20261211.png",
+      "sha256": "1ecd91a6d34e434c778fdd98c7a58d9b8043c37e0bbc289f12aca2e31adbc139"
+    },
+    {
+      "file": "android-branch-owner-dashboard-dark-20261211.png",
+      "sha256": "28555cb63bd4b329fb9b95ac45f700aac63f90715eff542a58dc6f4dc7cc4f47"
+    },
+    {
+      "file": "android-branch-owner-report-dark-20261211.png",
+      "sha256": "7491e076f6583c2562812c034da33ddeb1611dfd6da0ada6d56f6699126f44fe"
+    },
+    {
+      "file": "android-branch-admin-dashboard-dark-current-20261211.png",
+      "sha256": "9608e4ab1f459d94e6380d76489eea4288eb13f0dc9beb8ba5b90253da1982df"
+    },
+    {
+      "file": "android-sales-dashboard-dark-current-20261211.png",
+      "sha256": "8ac023947c9c86b24d36bbb4aa2b8c48201ef4cecb087f61a4ef54a0a91f1c8a"
+    },
+    {
+      "file": "android-partner-dashboard-catalog-dark-20261211.png",
+      "sha256": "0573dd37e00920766f290d3ea2d70178752f88048e469ef6dfe111d08a896df7"
+    },
+    {
+      "file": "android-warehouse-dashboard-dark-20261211.png",
+      "sha256": "0c036c264b3311bc3b5863f76bba33908861effcfef9346eb7b630fecfb5ad55"
+    },
+    {
+      "file": "android-warehouse-inventory-dark-20261211.png",
+      "sha256": "4811c62e2368aef3bf0ef669a03db27a22b8222ad936e03e4e96277ced2ffa54"
+    },
+    {
+      "file": "android-sales-retail-dashboard-restored-20261211.png",
+      "sha256": "b0550e09d85e24937e720584bd4dbce06825c3953b7a5e541c7e4e1174c8907a"
+    },
+    {
+      "file": "ios-central-sync-dark-20261211.png",
+      "sha256": "d2e3b72efaf3c77673d17cae423e22995aa650e303b7a1796b53cd4b69688ddd"
+    },
+    {
+      "file": "android-sales-retail-dashboard-dark-after-current-source-reload-20261211.png",
+      "sha256": "eab0210f8baa77debb7f1495ddd6b6ef2ea0542cc46aca89c6c16915170bc6d7"
+    },
+    {
+      "file": "ios-sales-field-dark-current-session-20261211.png",
+      "sha256": "bb9df8241a235ae1ca46db31cf7f6bc8b2afa319d637d42b5bcbee7c7682f69a"
+    },
+    {
+      "file": "ios-sales-catalog-dark-current-session-20261211.png",
+      "sha256": "18fcba9294a9106f7011adaa76ba45bb42bfeaa9905429b0017b869bdf699b6e"
+    },
+    {
+      "file": "ios-sales-reports-dark-current-session-20261211.png",
+      "sha256": "4bdcdf29e8f06ab2b9d4c4bcd6b61abcb17393dbebde91d8b1a102a14e8a6c4a"
+    },
+    {
+      "file": "ios-sales-pos-dark-current-session-20261211.png",
+      "sha256": "43274d32f63728304bb424a0174e23d5cd0c19364482590faf0eceffc14bcde6"
+    },
+    {
+      "file": "ios-sales-customers-dark-current-session-20261211.png",
+      "sha256": "2f670587a72e54a798769dd0be704e0741ba6ee20ed459cae35c5e11f2e22415"
+    },
+    {
+      "file": "ios-sales-map-error-overlay-dark-20261211.png",
+      "sha256": "ce5b3ed8bbcf1c231aa6bf6000ab74d187823ecbba6f344576717498a6b66e8f"
+    },
+    {
+      "file": "ios-sales-map-retry-recovered-dark-20261211.png",
+      "sha256": "06dac896d10295b01ecf92eb584cd5a1318a2ad29bbee7ba9b636a97610922f0"
+    },
+    {
+      "file": "android-sales-retail-dashboard-dark-after-map-overlay-fix-20261211.png",
+      "sha256": "1ef723ba5d71a27c5215a249341e628cef291660f37b1c8845c9969a057d98ef"
+    },
+    {
+      "file": "android-sales-retail-dashboard-dark-final3-20261211.png",
+      "sha256": "62daa926e9656c3fd7fb1cc3f27d6e6d32ebd16703b10050d6e31dcfd61e6c25"
+    },
+    {
+      "file": "android-sales-retail-catalog-dark-final3-20261211.png",
+      "sha256": "c243630e198ce95e335327a4317c2b3989bd5edaf947ba0a92e953793ba200be"
+    },
+    {
+      "file": "android-sales-retail-catalog-dark-final4-20261211.png",
+      "sha256": "5f0015ec13f29c01a2bba801448c10416f2f653a1b47f182fc2cf3acdea0c844"
+    },
+    {
+      "file": "android-sales-route-plan-dark-final5-20261211.png",
+      "sha256": "d9ccbb6ea0e3d84b34543ea1163a24ff8ab66181b5bdd87fb03ea5a53ac527c9"
+    },
+    {
+      "file": "android-sales-route-plan-saved-dark-final5-20261211.png",
+      "sha256": "8f2658d96a2a199db5b368d57eafa08d656619d5efb5ec23121a5537fa6c8b31"
+    },
+    {
+      "file": "ios-central-dashboard-dark-final6-20261211.png",
+      "sha256": "368a28655fab78d1721185744067cc7b51324ae24300def4bcefdfc8fb6737d2"
+    },
+    {
+      "file": "ios-central-field-map-dark-final6-20261211.png",
+      "sha256": "a78b22dfc4e12792219d7c584e89b24daa99acaf16e46838a5104d9db8165f2c"
+    },
+    {
+      "file": "ios-central-route-plan-dark-final6-20261211.png",
+      "sha256": "a95dd55dcc04b9c7f98c6050714b0569ffb3af1ea2b80ed0ee1f2904a335920b"
+    },
+    {
+      "file": "android-sales-account-dark-final8-20261211.png",
+      "sha256": "f897ebf233e379fde2ca7e629d06cb44ab83774ad73fcb6d407dcb2ae643bd2b"
+    },
+    {
+      "file": "android-sales-catalog-dark-final8-20261211.png",
+      "sha256": "90ca1dcc90f54e48b371ed74fd2b9381d2f2221ef6fdad7aa6a4531b06186c32"
+    },
+    {
+      "file": "android-sales-menu-dark-final8-20261211.png",
+      "sha256": "a93b52f0aecf33f1ae1dd23988396eb347a2e3806bdfd49977072d6df792b922"
+    },
+    {
+      "file": "android-sales-returns-dark-final8-20261211.png",
+      "sha256": "b8208d18451b9cf99c6ca7b6fcda66a184078f8321ad9f53fd320d58af190f19"
+    },
+    {
+      "file": "ios-central-biop-dark-final8-20261211.png",
+      "sha256": "9bd6a8dab3d34c7ddac04dcfef6541c1bee73bf61a606a3e33ffb5e4ade0f140"
+    },
+    {
+      "file": "ios-central-branches-dark-final8-20261211.png",
+      "sha256": "0c36e192a6109c33e3ac12aaa72b7a1a5692dcf369a2b50b41238bc55246b431"
+    },
+    {
+      "file": "ios-central-catalog-dark-final8-20261211.png",
+      "sha256": "ab6b284d69af3592ab9e5f06b0fc4c9c404efbf6d2a6dca96757d29916ff58ec"
+    },
+    {
+      "file": "ios-central-customers-edit-dark-final8-20261211.png",
+      "sha256": "e66406fa1f5130a006b6cb1acf285f316270a0fb97fd488fde9b571291ce36c4"
+    },
+    {
+      "file": "ios-central-customers-register-dark-final8-20261211.png",
+      "sha256": "d1f98aa4fd99602695efff624296ce5ca8318e6bdd6f9326f6dc18984e556915"
+    },
+    {
+      "file": "ios-central-customers-transfer-dark-final8-20261211.png",
+      "sha256": "ff15581dc47a18654aa271b9d250fbe1dad14f84bf9750967333cf1b648fcebd"
+    },
+    {
+      "file": "ios-central-daily-closing-dark-final8-20261211.png",
+      "sha256": "acbbfb92348db37fdf66fe335be0e8dcf470b53ba32cbb9c6b9f8720f9c4fa58"
+    },
+    {
+      "file": "ios-central-dashboard-dark-final8-20261211.png",
+      "sha256": "85fcddca29bbf072321e10e0c17f820f9f244e237c21a3175f018fc1650daeb3"
+    },
+    {
+      "file": "ios-central-employees-dark-final8-20261211.png",
+      "sha256": "99f7eff93c26b48af1c9acc943b8949c763c95ace4920088aff0da063625779b"
+    },
+    {
+      "file": "ios-central-fees-dark-final8-20261211.png",
+      "sha256": "a2158f15bdd6856ac163b788e6cbf010906f3122827512511757bc9339569e3e"
+    },
+    {
+      "file": "ios-central-financial-dark-final8-20261211.png",
+      "sha256": "bf6c59e3a4a387e9246c0d2657c5ab0572b5f09372d002e154c30db6a1848423"
+    },
+    {
+      "file": "ios-central-inventory-dark-final8-20261211.png",
+      "sha256": "9b17a16df7bd874274e9cbe51764f5105aed05039f6a169163a4edf055892b92"
+    },
+    {
+      "file": "ios-central-manifest-dark-final8-20261211.png",
+      "sha256": "5dc0c3d4b5890196043fdc7608a2f047b6397c51e20aaf004cc15ab1d7b75694"
+    },
+    {
+      "file": "ios-central-menu-dark-final8-20261211.png",
+      "sha256": "b918aa36f48ab8b923bcc45c03ee03ad368d6a537467de56b1dcc346bdc54936"
+    },
+    {
+      "file": "ios-central-notifications-dark-final8-20261211.png",
+      "sha256": "afeb83ea257248cbf13129d88f61f1c7cca0a28f8f824581561c0c67a4e961fe"
+    },
+    {
+      "file": "ios-central-offline-dark-final8-20261211.png",
+      "sha256": "bd1b4edb929df14f93d2fb7b816e2d3a45b1af1ebc0bf8e174c259b9b2c2075c"
+    },
+    {
+      "file": "ios-central-orders-dark-final8-20261211.png",
+      "sha256": "11c350de2ab6eee39412fee3e31bfa330df2c303a074052b9ad9407a8c90dbee"
+    },
+    {
+      "file": "ios-central-partner-accounts-dark-final8-20261211.png",
+      "sha256": "d94b8d26c028779cf4d7693b8c423b544e40c0416c67dcf8080fda911847d45d"
+    },
+    {
+      "file": "ios-central-remittances-dark-final8-20261211.png",
+      "sha256": "be27cb7eb8b435425104a10cd3d24e9627af2f25a20abe09e0fd8891de3d15dc"
+    },
+    {
+      "file": "ios-central-reports-dark-final8-20261211.png",
+      "sha256": "ee5dcef22e7c30f76c0428bf72ebfcfd4dd8e4c17f9ba7ade09b4ba0026caad2"
+    },
+    {
+      "file": "ios-central-returns-dark-final8-20261211.png",
+      "sha256": "479a6337a6336b9be55166c1ec0142669186870b0c39d1aed3c88c27819eebef"
+    },
+    {
+      "file": "ios-central-route-plan-dark-final8-20261211.png",
+      "sha256": "d5d9c79c3b197f62b35730d406cab12a4e460250e83921ed00d487e9a90302c4"
+    },
+    {
+      "file": "ios-central-sales-dark-final8-20261211.png",
+      "sha256": "555c221bc65c2ca602f8b3922caa676181b733156dd687b59116dac42f25c0c5"
+    },
+    {
+      "file": "ios-central-system-settings-dark-final8-20261211.png",
+      "sha256": "22bc8451654c2013b4b088a1a64bfdbb2eebddcb3a3dca0c604bfd416064cb0e"
+    },
+    {
+      "file": "ios-central-verifications-dark-final8-20261211.png",
+      "sha256": "cb48d971d1af33e1825fc2ca943b383f884fb28213d16ceed572b55592b4f194"
+    },
+    {
+      "file": "ios-central-menu-dark-current-open-20261211.png",
+      "sha256": "c73d2c2ff29fe75bd58f1bd00fee0c2f76331c16f87f16c3b452d7b9df896503"
+    }
+  ],
+  "runtimeLogs": [
+    {
+      "file": "android-sales-retail-current-source-reload-log-20261211.txt",
+      "sha256": "43a873cb233d1cebeef7536673c0928547f053f82a5954c5c7d4018ce90f65c0"
+    },
+    {
+      "file": "ios-sales-map-retry-runtime-20261211.txt",
+      "sha256": "c3172584a1bd2dcd8894113f59f1b4b7dfee19b3927e8a52b627a3c81bb64b0e"
+    },
+    {
+      "file": "android-sales-retail-map-overlay-fix-reload-20261211.txt",
+      "sha256": "f6554e015c7f710efd6d06f1848d82a1e05e83813266e0243ce30b5b484f9772"
+    }
+  ],
+  "coverageLimit": "Android runtime evidence includes dashboard samples for Central, Branch Owner, Branch Admin, Warehouse, Sales, Partner and Sales Retail; recent current-source dark-mode pages were directly checked for Sales. iOS current Central was read-only checked across its mobile route set, and earlier iOS Sales route evidence remains. Complete current-source page-by-page runtime validation across every role on both Android and iOS remains outstanding; this remediation does not qualify CP-136 for PASS. All role dashboards and source routes are not yet visually verified against every locked mockup. No business state was mutated."
+}

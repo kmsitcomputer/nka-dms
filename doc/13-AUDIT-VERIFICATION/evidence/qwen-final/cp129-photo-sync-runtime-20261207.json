@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07",
+  "scope": "IMP-010 CP-129 standalone offline photo sync server path",
+  "environment": "DEV Docker Compose only",
+  "api_image_sha256": "sha256:0d3d9dd4f7391bcd1f402e1edbaa39b576797eb6d8e45e4e1134cc28daa68dc6",
+  "mobile_source": "apps/mobile/src/offline/sync.ts handles the captured photo URI field and persists the uploaded file ID before push",
+  "server_source": "apps/api/internal/server/handlers_platform.go requires photoFileId belonging to the authenticated uploader and returns applied",
+  "tests": {
+    "go_test": "go test ./internal/server ./internal/syncpolicy: PASS",
+    "go_vet": "go vet ./internal/server ./internal/syncpolicy: PASS",
+    "mobile_typescript": "npx tsc --noEmit -p apps/mobile/tsconfig.json in isolated Node 22 Docker build stage: PASS (build was stopped after typecheck during temporary image export)",
+    "runtime": {
+      "account": "sales@niagakitaabadi.com",
+      "role": "SALES",
+      "upload_http": 201,
+      "photo_push_missing_file_http": 400,
+      "photo_push_valid_file_http": 202,
+      "photo_push_valid_file_status": "applied",
+      "cleanup": "Exact QA file row/blob, audit entry and sync_outbox keys removed; post-cleanup row count 0"
+    }
+  },
+  "limitations": [
+    "No mobile camera/gallery-to-reconnect runtime was run in this continuation.",
+    "Background retry and iOS runtime remain unverified."
+  ],
+  "checkpoint_status": "PARTIAL \u2014 Android gallery reconnect/server application passed; iOS and background lifecycle remain unverified.",
+  "mobile_runtime": {
+    "platform": "Android Emulator API 37, isolated AVD NKA-CP022-Isolated-20261206",
+    "apk_sha256": "ef580a30821425565585e40ecfc0eb8b9b1164112be7813beed6bfa5526a3fab",
+    "installed_base_apk_matches_build": true,
+    "account": "sales@niagakitaabadi.com",
+    "gallery_selection": "System document picker selected a temporary QA image; UI placed a standalone photo row in local outbox.",
+    "outbox_status": "photo \u00b7 synced; server status applied; one attempt",
+    "server_record_status": "applied",
+    "cleanup": "Exact QA image, outbox, device, audit and file blob removed; remaining exact references=0; app data and gallery test image removed."
+  }
+}

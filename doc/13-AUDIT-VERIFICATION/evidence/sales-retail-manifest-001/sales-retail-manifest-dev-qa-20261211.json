@@ -1,0 +1,164 @@
+{
+  "executionId": "NKA-AMENDMENT-SALES-RETAIL-MANIFEST-001",
+  "capturedAt": "2026-12-11",
+  "repository": {
+    "path": "/Users/kmsitcomputer/KMSIT-Server/apps/nka-dms",
+    "baseHead": "0145867b8e772cd9d6885e13f7e727a0dc86dea9",
+    "workingTreeWasAlreadyDirty": true,
+    "commitPushProductionDeployment": false
+  },
+  "development": {
+    "migration": "00024_sales_retail_manifest_return.sql",
+    "migrationVersion": 24,
+    "migrationAppliedToQaClone": true,
+    "migrationAppliedToDev": true,
+    "activeBranches": 2,
+    "activeProducts": 26,
+    "salesTransactionsAfterMigrationAndAccountCreation": 1,
+    "salesManifestsAfterMigrationAndAccountCreation": 0,
+    "retailAccountCount": 1,
+    "apiImageId": "sha256:6c19f19507e8927cba59bde1dd6e8222531324a4abc792179daa0a9db568e170",
+    "webImageId": "sha256:f7a19b4bc11a4a308073b5742fa6d6933a800b6f97f71699bcbf8e7fb188feeb",
+    "apiHealth": 200,
+    "apiReadiness": 200,
+    "localHttpsVhost": 200,
+    "webImageRebuiltAndRecreatedAt": "2026-12-11"
+  },
+  "ownerRequestedAccount": {
+    "username": "retail@niagakitaabadi.com",
+    "email": "retail@niagakitaabadi.com",
+    "passwordWasOwnerSupplied": true,
+    "passwordStoredInEvidence": false,
+    "creationMechanism": "POST /api/v1/employees using a Central session",
+    "employeeId": "9aa7a9f2-1e22-4324-b155-3d0606bb1004",
+    "userId": "19bde7e5-84fa-42e1-b35a-021dbb381933",
+    "roleCode": "SALES_RETAIL",
+    "branchCode": "TST1",
+    "employeeCode": "RETAIL-TST1-001",
+    "login": "PASS",
+    "authMeContext": "PASS"
+  },
+  "ownerAccountApiChecks": {
+    "allowed": {
+      "GET /api/v1/products": 200,
+      "GET /api/v1/sales-transactions": 200,
+      "GET /api/v1/sales-manifests": 200,
+      "GET /api/v1/dashboard/sales": 200,
+      "GET /api/v1/reports/sales": 200,
+      "GET /api/v1/sales-remittances": 200
+    },
+    "denied": {
+      "GET /api/v1/customers": 403,
+      "GET /api/v1/visits": 403,
+      "GET /api/v1/fees": 403,
+      "GET /api/v1/expenses": 403,
+      "GET /api/v1/returns": 403,
+      "GET /api/v1/sales-routes": 403
+    },
+    "emptyManifestList": "[]"
+  },
+  "isolatedQaIntegration": {
+    "qaDatabase": "nka_dms_retail_test_20261211",
+    "qaApiContainer": "nka-sales-retail-qa-20261211",
+    "qaMigrationVersion": 24,
+    "runtimeImage": "docker-api image built from current dirty source",
+    "retailBootstrapCustomers": 0,
+    "customerOfflineSync": "403; no customer row written",
+    "manifestCreateStockPCS": {
+      "before": 800,
+      "after": 800
+    },
+    "directSale": {
+      "customerId": null,
+      "salesSource": "retail",
+      "stockPCS": {
+        "before": 800,
+        "after": 798
+      },
+      "manifestCarrySoldRemainingDifferencePCS": [
+        10,
+        2,
+        8,
+        0
+      ],
+      "retailPersonalFeeRows": 0
+    },
+    "warehouseReturnConfirmation": {
+      "carrySoldRemainingReturnedDifferencePCS": [
+        10,
+        2,
+        8,
+        7,
+        1
+      ],
+      "stockPCS": {
+        "before": 798,
+        "after": 798
+      }
+    },
+    "offlineSaleRetry": {
+      "firstSync": "applied",
+      "sameIdempotencyRetry": "already_queued",
+      "persistedSaleRows": 1
+    },
+    "cartonPlusLoosePCS": {
+      "quantity": "1 carton (40 PCS) + 2 PCS",
+      "catalogPriceCalculationIDR": 123376,
+      "stockPCS": {
+        "before": 797,
+        "after": 755
+      },
+      "manifestCarryAdditionSoldRemainingPCS": [
+        40,
+        2,
+        42,
+        0
+      ]
+    },
+    "warehouseCreatesRetailManifest": {
+      "branch": "TST1",
+      "employeeRole": "SALES_RETAIL",
+      "carryQty": "1 carton + 2 PCS = 42 PCS",
+      "stockPCS": {
+        "before": 600,
+        "after": 600
+      }
+    },
+    "adminVerificationAndDailyClosing": "PASS on isolated QA data for Retail direct, offline, and mixed-unit transactions",
+    "feeCalc": {
+      "retailFinalizedVolumePCS": 45,
+      "retailPersonalFeeRows": 0,
+      "branchFeeAmountIDR": 0,
+      "branchFeeNote": "No active fee policy existed in this QA snapshot; no policy was created for testing."
+    },
+    "remittanceCreate": 201,
+    "crossBranchIsolation": "PST Retail returned no TST1 sales or manifests; another employee sale detail was inaccessible.",
+    "retailCatalogPriceWrite": 403
+  },
+  "sourceAndBuildChecks": {
+    "goTestInternalServer": "PASS: go test ./internal/server -count=1",
+    "webTypeScript": "PASS: tsc --noEmit -p apps/web/tsconfig.json",
+    "webDockerProductionBuild": "PASS",
+    "mobileTypeScript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "androidExpoBundle": {
+      "status": "PASS from current source after Sales Toko/UI updates",
+      "bundleFile": "_expo/static/js/android/index-87eadd89ba1d7ed506dc0af11b3fca9d.hbc",
+      "bundledModules": 1191
+    },
+    "iosExpoBundle": {
+      "status": "PASS from current source after Sales Toko/UI updates",
+      "bundleFile": "_expo/static/js/ios/index-af781381ad77266eeaa69e64d78a481a.hbc",
+      "bundledModules": 1194
+    },
+    "expoAllPlatforms": "Not used: current Expo project does not include react-native-web; separate native exports succeeded."
+  },
+  "notAcceptedByThisEvidence": [
+    "Authenticated Sales Retail Web UI interaction in Safari",
+    "Authenticated Sales Retail Android Emulator UI interaction",
+    "Authenticated Sales Retail iOS Simulator UI interaction",
+    "Native simulator install/build for the amendment",
+    "Full 7-role x 3-platform acceptance matrix",
+    "Final Owner acceptance"
+  ],
+  "qaCleanup": "PASS: removed isolated QA API container nka-sales-retail-qa-20261211 and dropped only database nka_dms_retail_test_20261211 after test capture."
+}

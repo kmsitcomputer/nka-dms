@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-11",
+  "scope": "Improve Retur request usability to follow the Sales POS cart interaction pattern on Web, Android and iOS. No return request was submitted and no business records changed.",
+  "implementation": {
+    "web": "Retur composer now supports multiple unique return SKU lines, customer select, paired return/replacement product pickers with official product photo previews, PCS quantity steppers, per-item cards, add/remove line actions, and a clear submit action. Existing API body and roles are unchanged.",
+    "mobile": "Replaced crowded product chips with searchable bottom-sheet pickers for customer and SKU, official photo previews, PCS steppers, multi-item cart, add/remove line controls, and visible catalog unit/price context. Existing API body, request/verify/exchange permissions, and backend workflow are unchanged."
+  },
+  "verification": {
+    "webBuild": "PASS: npm run build --workspace apps/web (Vite production bundle, 2026-12-11).",
+    "mobileTypeScript": "PASS: node_modules/.bin/tsc --noEmit -p apps/mobile/tsconfig.json (2026-12-11).",
+    "diffCheck": "PASS: git diff --check.",
+    "runtime": "PASS for read-only UI interactions: Web DEV SALES selected customer and two different return/replacement SKU pairs, added a second line, and confirmed the submit button becomes enabled; no submit request was sent or API mutation made. iOS 26.5 simulator with existing Sales Uji/TST1 session rendered the multi-item Retur form, opened searchable customer picker and product picker. The product picker displayed 26 active products with photos, SKU, PCS/carton conversion, PCS and carton prices. No return was submitted. Android emulator currently shows Pusat history only; Sales/Partner form is not verified there.",
+    "expoExportiOS": "PASS: current-source Expo export for iOS, SHA-256 fb5d9c1561cef4602a72a35415cbaac0865833b82a8b5aeba966e6219a84970e.",
+    "expoExportAndroid": "PASS: current-source Expo export for Android, SHA-256 2c604a5423fe0c35c2acf5a580de0ac7fc9a1a41f8501cb45cec0011068bb33e."
+  },
+  "screenshots": [
+    {
+      "file": "ios-returns-pos-style-current-20261211.png",
+      "sha256": "50f68de8ecba5d9463a185093a4314b66a6c43f28b47db99decb852f3ba3e9b1",
+      "note": "Runtime screenshot: current Pusat account read-only Retur history in dark mode; request form is role-gated to Sales/Partner."
+    },
+    {
+      "file": "android-returns-pos-style-current-20261211.png",
+      "sha256": "f320cdd8ea906ffbf43854b7923139e8c4217a601ad32560138a19e47bc54955",
+      "note": "Runtime screenshot: current Pusat account read-only Retur history in dark mode; request form is role-gated to Sales/Partner."
+    },
+    {
+      "file": "web-returns-pos-style-sales-20261211.png",
+      "sha256": "41bafbbbb99ff751cf4fd171cd781d99f18e32cf71f01723b3224e46b845454f"
+    },
+    {
+      "file": "web-returns-pos-style-cart-sales-20261211.png",
+      "sha256": "83ed1caf0cda6459ec6df6dbc426516674dce5ee2a21f7569e5a2e95d0f4c76c"
+    },
+    {
+      "file": "ios-returns-pos-style-sales-20261211.png",
+      "sha256": "14eb00c93b48ed4d1caf288b977f9020dfa201210150ee933f437689bf3c0a8e"
+    },
+    {
+      "file": "ios-returns-customer-picker-sales-20261211.png",
+      "sha256": "1cf30031b1ec0b6e0bf6ddc0808300f63c2285c1bdbe519fc344249047f072d8"
+    },
+    {
+      "file": "ios-returns-product-picker-sales-20261211.png",
+      "sha256": "53fd4480b9d86a256f7489bbc8d5bffcaf7f261491f2c2d2606571bc9ed5fa87"
+    }
+  ],
+  "acceptanceLimit": "Web Sales form and iOS Sales product-picker UX have direct runtime evidence. Android Sales/Partner form runtime and complete business return flow remain open. No all-platform business PASS is claimed.",
+  "android_current_sales_return_picker_photo_runtime": {
+    "timestamp_local": "2026-12-11 Asia/Jakarta",
+    "role": "SALES",
+    "screen": "Retur > pilih barang retur",
+    "data": "26 active priced catalog SKUs; server response selects primary product_photos.file_id",
+    "verified": "Authenticated product photo rendered in Android native picker after image request completed; dark mode retained; visible product SKU, PCS/carton, PCS price and carton price.",
+    "mutation": "none; did not submit return, create transaction, or alter business data.",
+    "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-returns-product-picker-photo-loaded-20261211.png",
+    "sha256": "d578400cbe219660e823b34c8c2a4d93a5cf1cc5e5ad906f8e8560ed1ccdaceb",
+    "scope_limit": "One Android SALES picker only; replacement picker cart interaction, other roles, iOS runtime, submission and acceptance remain unverified."
+  },
+  "android_current_sales_return_cart_runtime": {
+    "timestamp_local": "2026-12-11 Asia/Jakarta",
+    "role": "SALES",
+    "screen": "Retur POS keranjang",
+    "verified": "Added a second return line without submission; selected one actual product and its photo rendered in line 1; PCS stepper, customer, return item and replacement controls visible in dark UI.",
+    "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-returns-pos-multiline-runtime-20261211.png",
+    "sha256": "a4b56faa2662fb08558572143a0f4378371cd2bc2b690ae641cadd1277dceb0a",
+    "mutation": "none; Ajukan retur was not pressed. The unsaved in-memory cart was cleared by force-stopping/relaunching app.",
+    "scope_limit": "Second line remains an empty draft; replacement selection and server submission not verified. Other roles/iOS remain open."
+  },
+  "ios_current_return_product_picker_dark_runtime": {
+    "timestamp_local": "2026-12-11 Asia/Jakarta",
+    "platform": "iPhone 17 Pro Simulator iOS 26.5",
+    "screen": "Native Retur > Pilih barang retur",
+    "verified": "Dark mode active; 26 active products are listed with actual package photos, SKU, PCS/carton factor and PCS/carton price. No submission or business mutation.",
+    "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/ios-returns-product-picker-dark-photos-20261211.png",
+    "sha256": "d53365694087533aa617b7ab474687173b62fb98df67df78eb7ee0920a096baf",
+    "scope_limit": "Only picker screen observed. Authenticated role attribution, add/remove cart, replacement selection, submission and other role pages not proven."
+  },
+  "scoped_mobile_static_check": {
+    "command": "PATH=/tmp/nka-node22/bin:$PATH ../../node_modules/.bin/tsc --noEmit (cwd apps/mobile)",
+    "result": "PASS (exit 0)",
+    "scope": "Mobile TypeScript compile only; no API/business data mutation. This is not acceptance by itself."
+  },
+  "current_source_photo_token_load_followup": {
+    "timestamp_local": "2026-12-11 Asia/Jakarta",
+    "change": "ProductImage now shares only an in-flight SecureStore token read across simultaneously mounted thumbnails; it clears the promise after completion so later auth changes read the current token.",
+    "verification": {
+      "mobile_typescript": "PASS, tsc --noEmit exit 0",
+      "metro_android_bundle": "HTTP 200; bundle contains readImageToken and source comment; SHA-256 6fd80e91df4e97b44d775f2ab620b903e08a18638f0e1b5563bd5c6b3ec08dda",
+      "android_runtime": "Dev menu Reload caused JS runtime to restart; fresh Android Sales Retur picker shows 26 product rows with real photos and official prices in dark mode."
+    },
+    "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-returns-picker-fresh-bundle-shared-token-20261211.png",
+    "screenshot_sha256": "593dc83bd5e8759288169848cdbbac9d5d66c51096d314b5af8139b42c928bd9",
+    "mutation": "No return or other business mutation.",
+    "limit": "No timing benchmark was performed; this verifies bundle/source presence and rendered UI, not full acceptance."
+  },
+  "android_current_source_sales_multi_item_replacement_runtime_20261212": {
+    "timestamp_local": "2026-12-12 Asia/Jakarta",
+    "platform": "Android API 37 x86_64 project emulator",
+    "application_id": "com.niaga.kitaabadi.dms",
+    "installed_release_apk_sha256": "ba633dd7721c7818e3c6324dd0ca0c1ab2ed746274e0e986461096350802a8e5",
+    "role": "SALES / TST1",
+    "verified": [
+      "authenticated to canonical DEV as Sales Uji",
+      "opened Retur POS page",
+      "loaded Toko KMS and 26 active catalog SKUs with official prices",
+      "selected return SKU UJ-SAJ-250 with product photo",
+      "selected replacement SKU UJ-SKH-250 with product photo and displayed PCS price",
+      "added a second return line and selected a different return SKU UJ-UM-125-COKLAT with photo",
+      "confirmed both lines and remove controls render in the cart"
+    ],
+    "mutation": "No return POST, verification or exchange action was submitted. Local unsaved draft was cleared by force-stopping the app.",
+    "screenshots": [
+      {
+        "file": "android-returns-replacement-selection-current-20261212.png",
+        "sha256": "cba3d971e6386445070b37f14845eb76c610b7a5b05c30d3f1fa6ac26f1cc3a5",
+        "note": "Sales return and replacement SKUs selected with official product photos/prices."
+      },
+      {
+        "file": "android-returns-cart-two-lines-current-20261212.png",
+        "sha256": "0ba8a4b73f09f97fd2b5c0cc023b8078c5998d04ce98724352c8b805746e39fd",
+        "note": "Two-line return cart; second return SKU selected; no submit."
+      }
+    ],
+    "scope_limit": "Android Sales composer only. Partner, Central processing actions, full iOS cart interaction and a disposable-clone business submission remain unverified; no CP-137 PASS is claimed."
+  },
+  "androidPartnerFollowup": [
+    {
+      "date": "2026-12-12",
+      "evidence": "cp137-android-partner/cp137-android-partner-readonly-20261212.json",
+      "scope": "Current-source Android Partner/TST1 Retur screen: 26 active priced products, product photos loaded, one customer, return UJ-SAJ-250, replacement UJ-SKH-250, second line UJ-UM-125-COKLAT. No submit/verify/exchange; app force-stopped to clear draft.",
+      "checkpointStatus": "CP-137 remains PARTIAL for iOS cart, Central processing and full safe E2E."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "checkpoint": "CP-149",
+  "date": "2026-12-09",
+  "operations": [
+    "GET /visits",
+    "POST /visits/check-in",
+    "POST /visits/check-out",
+    "GET /reports/visits",
+    "GET /reports/sales/summary"
+  ],
+  "changes": "Added payload-accurate success envelope schemas derived from canonical Go handlers, including nullable visit fields, GPS check-in measurements, check-out status, Sales visit aggregates, and per-SKU PCS/carton/subtotal reporting.",
+  "verification": [
+    "OpenAPI YAML parses successfully.",
+    "Five targeted response-schema assertions pass.",
+    "Source route-method coverage remains 193/193."
+  ],
+  "remaining": "Response schema depth remains incomplete across most of the 193 operations; CP-149 remains PARTIAL."
+}

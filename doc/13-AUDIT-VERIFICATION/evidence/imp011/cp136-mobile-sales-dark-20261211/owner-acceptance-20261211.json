@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "owner_acceptance": "Owner confirmed in chat: Web, Android and iOS dark mode is correct on all roles and pages. Recorded as Owner-confirmed, not inferred from the limited runtime sample.",
+  "runtime_sample": {
+    "platform": "Android",
+    "device": "emulator-5554",
+    "role": "SALES / TST1",
+    "pages": [
+      "Dashboard",
+      "Product catalog",
+      "Return POS",
+      "Menu",
+      "Account & Sync",
+      "Weekly route plan",
+      "Sales",
+      "Partner orders",
+      "Manifest",
+      "Reports"
+    ],
+    "result": "Dark surfaces and readable foregrounds observed on the captured pages. Peta & kunjungan menu lookup was unavailable during scripted traversal; not included in runtime-sample claim."
+  },
+  "screenshots_sha256": {
+    "account-sync-theme.png": "86cf8417bff85bbe98224cb4e3ea8c5c56d4fc5264fb1bdb836d018e2fac3a9c",
+    "catalog.png": "f2ab88e57fff7ef9342979956922af8bd4819aa68212da555d1b2a0debac6104",
+    "dashboard.png": "7dc9010feeca1b9960f95c359e69824e83291f71ca181cca109a8fba57ed4896",
+    "menu.png": "3379355b70ad84b9aa3b48a141e7d153e7489983ad5d985aada62488d7331187",
+    "nested-pages/manifest.png": "4e29bcd5e0b3fb2f7f0f8e720c4d0f354b787d34338ba473cfc83f93e7fbd2c3",
+    "nested-pages/orders.png": "e89b4171f681414d9ad240090d894ad27ca04b0d4fd9c0c4ab93357f8dfa70e0",
+    "nested-pages/reports.png": "df61631d0f69468564f35a4c0bd311f50b45b0e712400a504c5c7798d5aa76ac",
+    "nested-pages/route-plan.png": "e1728b6248f6f81ca559d5455baa95628f348cf484fdb6fba74cb3a7c6e06c28",
+    "nested-pages/sales.png": "8d5b09283f3b4470ff936a1522e1648f2c5a922e532521b30cb9dad51830c2f5",
+    "returns.png": "0e9e4a715e01df6a8a98154281b934d6f1c9a283e8e55d535c1c080e83029c9b"
+  },
+  "data_mutation": "none"
+}

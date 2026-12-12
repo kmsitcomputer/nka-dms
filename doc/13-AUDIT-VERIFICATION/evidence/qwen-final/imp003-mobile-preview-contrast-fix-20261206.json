@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-06",
+  "issue": "Mobile Central product editor preview labels used the platform default black text on a dark-green preview panel.",
+  "change": {
+    "file": "apps/mobile/app/product-management.tsx",
+    "details": "Applied the existing light NKA palette to the 1 karton, Harga PCS, and Harga karton preview labels via previewText style (#eaf5ef). Prices remain gold."
+  },
+  "validation": {
+    "mobileTypeScript": "PASS (tsc --noEmit, exit 0)",
+    "androidReleaseArtifact": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "artifactSha256": "9912174faa71048f51ca39f16771ba9f17d938539603d41fc18ea94e559e3ca2",
+    "installedPackage": "com.niaga.kitaabadi.dms",
+    "installedApkSha256MatchesBuild": true,
+    "signatureMatchesPriorInstall": true,
+    "runtime": "Android DEV emulator launched the installed artifact and rendered the edit form; preview labels are light and readable on dark green.",
+    "screenshot": "android-central-product-price-preview-contrast-20261206.png"
+  },
+  "scope": "UI contrast-only change; no business data or production systems changed."
+}

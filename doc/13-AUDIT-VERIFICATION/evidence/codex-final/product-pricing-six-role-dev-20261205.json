@@ -1,0 +1,52 @@
+{
+  "tested_at": "2026-12-05",
+  "environment": "local DEV API localhost:19080; authenticated seeded six-role users; no existing prices changed.",
+  "roles": {
+    "CENTRAL": {
+      "product_list_http": 200,
+      "priced_catalog_http": 200,
+      "ultra_search_http": 200,
+      "ultra_search_count": 4,
+      "pricing_write_probe_http": 400,
+      "interpretation": "Authorized; empty item list was rejected by validation before a price-version transaction."
+    },
+    "BRANCH_OWNER": {
+      "product_list_http": 200,
+      "priced_catalog_http": 200,
+      "ultra_search_http": 200,
+      "ultra_search_count": 4,
+      "pricing_write_probe_http": 403
+    },
+    "BRANCH_ADMIN": {
+      "product_list_http": 200,
+      "priced_catalog_http": 200,
+      "ultra_search_http": 200,
+      "ultra_search_count": 4,
+      "pricing_write_probe_http": 403
+    },
+    "WAREHOUSE": {
+      "product_list_http": 200,
+      "priced_catalog_http": 200,
+      "ultra_search_http": 200,
+      "ultra_search_count": 4,
+      "pricing_write_probe_http": 403
+    },
+    "SALES": {
+      "product_list_http": 200,
+      "priced_catalog_http": 200,
+      "ultra_search_http": 200,
+      "ultra_search_count": 4,
+      "pricing_write_probe_http": 403
+    },
+    "PARTNER": {
+      "product_list_http": 200,
+      "priced_catalog_http": 200,
+      "ultra_search_http": 200,
+      "ultra_search_count": 4,
+      "pricing_write_probe_http": 403
+    }
+  },
+  "counts": "Product list returned 27 rows; priced active catalog returned 5 rows for each role. All non-null product prices were positive.",
+  "database_mutation": "Price probe used an empty items array; direct DEV query confirms zero price_versions rows for RBAC-PROBE-EMPTY.",
+  "limitation": "API role authorization and read/search only. Does not establish Web/Mobile edit UX, price history behavior across 26 SKU, or photo sourcing."
+}

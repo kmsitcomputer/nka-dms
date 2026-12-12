@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "environment": "Android API 37 emulator emulator-5556, DEV",
+  "role": "CENTRAL",
+  "route": "Menu > Kelola master produk (/product-management)",
+  "checks": {
+    "catalog_rows_visible": 26,
+    "product_photo_visible": true,
+    "edit_form_schedule_label_visible": true,
+    "edit_form_schedule_placeholder_visible": true,
+    "history_panel_opened_in_this_run": false,
+    "scheduled_price_submitted": false,
+    "catalog_mutated": false
+  },
+  "source_sha256": "43f50c8033e1e89aa8bc8a39b33d24e91e0c481ca10fd4ef94f7f4bfcb6824cc",
+  "built_apk_sha256": "d35c743acca7e7db4bc074f12ea18c29ce911f01981e8cc9bcb6d4b85f95b05f",
+  "installed_base_apk_sha256": "d35c743acca7e7db4bc074f12ea18c29ce911f01981e8cc9bcb6d4b85f95b05f",
+  "build_install_match": true,
+  "screenshots": [
+    {
+      "path": "doc/13-AUDIT-VERIFICATION/evidence/codex-final/android-central-product-management-menu-current-20261205.png",
+      "sha256": "a574ef7f3ed287fdfa56550fa9962bf343e253d7a9913c8c8a88c1a0fd3357e2"
+    },
+    {
+      "path": "doc/13-AUDIT-VERIFICATION/evidence/codex-final/android-central-product-management-schedule-menu-current-20261205.png",
+      "sha256": "1cf0857ed14d5e5e52f090239eceb41ba291b01bbc9a848c52c1114a2047dad2"
+    }
+  ],
+  "prior_history_ui_evidence": {
+    "path": "doc/13-AUDIT-VERIFICATION/evidence/codex-final/android-central-product-management-history-20261205.png",
+    "note": "Earlier Android runtime screenshot of the same /product-management history panel; this particular recheck did not reopen the panel."
+  }
+}

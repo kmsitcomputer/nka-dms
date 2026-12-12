@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-132 / IMP-011",
+  "scope": "Source-current Web final-transaction correction E2E against a disposable PostgreSQL clone restored from DEV; no canonical DEV row was changed.",
+  "environment": {
+    "sourceApiImage": "nka-cp132-api:20261211",
+    "imageSha256": "3adfe767a0939946e6278cec2c6504b1bf1270af2e02f704316ea5393033f923",
+    "isolatedApi": "127.0.0.1:19082",
+    "isolatedDatabase": "nka_test_cp132_20261211",
+    "apiBuiltFromCurrentWorkspaceSource": true
+  },
+  "actor": {
+    "role": "BRANCH_ADMIN",
+    "branch": "TST1",
+    "identity": "adm1@niagakitaabadi.com (Owner-supplied DEV test account; credentials omitted)"
+  },
+  "scenario": {
+    "transactionNumber": "TX-1796854418127556055",
+    "before": {
+      "status": "finalized",
+      "qtyPCS": 1,
+      "unitPricePCS": 5125,
+      "subtotalIDR": 5125,
+      "cashPaymentIDR": 5125,
+      "inventoryPCS": 239
+    },
+    "correction": {
+      "qtyPCS": 2,
+      "unitPricePCS": 5125,
+      "subtotalIDR": 10250,
+      "cashPaymentIDR": 10250,
+      "reason": "Uji koreksi final clone DEV"
+    },
+    "after": {
+      "status": "finalized",
+      "qtyPCS": 2,
+      "unitPricePCS": 5125,
+      "subtotalIDR": 10250,
+      "cashPaymentIDR": 10250,
+      "inventoryPCS": 238,
+      "correctionCount": 1,
+      "stockMovement": {
+        "type": "final_transaction_correction",
+        "qtyPCS": -1
+      },
+      "feeCorrectionRows": 2,
+      "feeCorrectionDeltaIDR": 0,
+      "salesReport": {
+        "date": "2026-12-10",
+        "transactionCount": 1,
+        "subtotalIDR": 10250,
+        "productQtyPCS": 2
+      }
+    }
+  },
+  "runtime": {
+    "web": "PASS: authenticated Branch Admin, opened finalized transaction correction form, changed quantity/payment to 2 PCS/Rp10,250, entered reason, confirmed and observed Koreksi tersimpan. No production/canonical submission.",
+    "api": "PASS: current-source endpoint returned HTTP 200; clone DB state matches correction; append-only before/after snapshots retained.",
+    "canonicalDevIsolation": "PASS: canonical database still has 1 PCS, subtotal/payment Rp5,125, inventory 239, 0 correction rows for target, 0 fee adjustments."
+  },
+  "cleanup": "PASS: isolated API container stopped/removed, cloned database dropped, temporary media volume and DB dump/token removed; canonical DEV remains unchanged.",
+  "remaining": "CP-132 remains PARTIAL: native Android/iOS correction mutation and full platform/role acceptance remain unverified.",
+  "screenshots": [
+    {
+      "file": "web-clone-correction-form-before-submit-20261211.png",
+      "sha256": "6359e320ca62a4e7b6596627253bac5b9a4be94ff5e4ec5acb2e1aec352db885"
+    },
+    {
+      "file": "web-clone-correction-saved-20261211.png",
+      "sha256": "0117a447a41773b3675881c5db21f9bcdba90cc920437acb1876ba394178a538"
+    }
+  ]
+}

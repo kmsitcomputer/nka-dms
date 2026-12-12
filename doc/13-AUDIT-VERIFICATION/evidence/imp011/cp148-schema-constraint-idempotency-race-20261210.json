@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-148",
+  "environment": "Disposable PostgreSQL nka_test_cp148 restored from current canonical DEV custom dump; test fixtures created and cleaned by Go integration test; test DB dropped after completion.",
+  "migrations": "All canonical DEV schema restored; goose migration state 21.",
+  "command": "NKA_TEST_DATABASE_URL=postgres://nka:***@127.0.0.1:5432/nka_test_cp148?sslmode=disable go test ./internal/db -run TestSchemaConstraintsAndIdempotencyRace -count=1",
+  "result": "PASS",
+  "coverage": [
+    "positive carton conversion constraint",
+    "unique product SKU and price-version keys",
+    "nonnegative inventory",
+    "positive sale item/payment/return quantities",
+    "foreign key and daily closing uniqueness",
+    "business amount and fee range constraints",
+    "append-only transaction correction history",
+    "concurrent duplicate sale idempotency"
+  ],
+  "limitations": "Focused integration slice only; not all database constraints or concurrent API endpoints are covered. CP-148 remains PARTIAL.",
+  "testDatabase": "Dropped after test; canonical DEV was read only.",
+  "productionTouched": false
+}

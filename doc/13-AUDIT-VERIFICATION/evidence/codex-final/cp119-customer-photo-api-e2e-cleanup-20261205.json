@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-05",
+  "scope": "CP-119 targeted API customer photo flow on DEV",
+  "environment": {
+    "api": "local DEV API through nkadms.kmsit.localhost",
+    "database": "DEV PostgreSQL",
+    "test_role": "Sales"
+  },
+  "steps": [
+    {
+      "action": "POST /api/v1/files/upload with official product PNG as customer photo test media",
+      "result": "HTTP 201; stored MIME image/png; 325701 bytes"
+    },
+    {
+      "action": "POST /api/v1/customers with uploaded photo file id and simulated coordinates",
+      "result": "HTTP 201; customer ID 69e88d97-1d80-4f29-ad0f-5d1bcda397bd"
+    },
+    {
+      "action": "GET created customer",
+      "result": "HTTP 200; returned linked photo and location"
+    },
+    {
+      "action": "DEV QA cleanup",
+      "result": "customer and file metadata deleted; media blob removed; post-cleanup customer/file row counts 0; all eight incoming customer FK counts were 0 before deletion"
+    }
+  ],
+  "cleanup": {
+    "customer_id": "69e88d97-1d80-4f29-ad0f-5d1bcda397bd",
+    "file_id": "e68f617b-7db5-4a9f-8a07-3534dd48a6d8",
+    "blob_path": "/data/media/e68f617b-7db5-4a9f-8a07-3534dd48a6d8",
+    "confirmed_absent": true
+  },
+  "limitations": [
+    "This was direct API E2E; mobile UI multipart upload was not exercised in this run.",
+    "Offline outbox/reconnect synchronization remains unverified.",
+    "Checkpoint remains PARTIAL."
+  ]
+}

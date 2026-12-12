@@ -1,0 +1,37 @@
+{
+  "checkpoint": "CP-148",
+  "date": "2026-12-09",
+  "migration": "database/migrations/00021_business_amount_constraints.sql",
+  "constraints": [
+    "fee tier minimum and rate are nonnegative",
+    "fee tier upper bound is null or greater than its lower bound",
+    "daily fee result amount is nonnegative",
+    "fee payout amount is positive",
+    "BIOP expense and reimbursement amounts are positive",
+    "financial movement amount is nonnegative",
+    "sales and branch remittance amounts are positive"
+  ],
+  "primaryDev": {
+    "preflightAtSchemaVersion": 20,
+    "preflightViolations": 0,
+    "migrationResult": "Goose applied migration 21",
+    "postflightSchemaVersion": 21,
+    "constraintsPresent": 10,
+    "healthz": 200,
+    "readyz": 200,
+    "businessRowsChanged": false
+  },
+  "isolatedClone": {
+    "database": "nka_imp010_continue_20261208",
+    "preflightViolations": 0,
+    "invalidInsertChecks": 10,
+    "rejectedByCheckViolation": 10,
+    "transactionResult": "ROLLBACK; fixture rows not retained",
+    "schemaVersion": 21
+  },
+  "basis": "The source handlers already reject these invalid amounts/ranges; the database constraints enforce the same canonical invariants for other write paths.",
+  "remaining": [
+    "Exhaustive constraints and concurrency tests for sales, inventory movement, distribution, manifest, correction, fee payout, BIOP, remittance, return, sync conflict and price-version operations remain incomplete."
+  ],
+  "status": "PARTIAL"
+}

@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-07 Asia/Jakarta",
+  "scope": "Current-source iOS Release simulator Central dashboard retained-session visual check",
+  "environment": {
+    "simulator": "iPhone 17 Pro iOS 26.5 x86_64",
+    "udid": "FA929BE3-3453-492E-8634-B5C2FF6A7288",
+    "api": "NKA DMS DEV",
+    "role": "CENTRAL",
+    "accountLabel": "Superadmin Uji"
+  },
+  "artifact": {
+    "path": "apps/mobile/ios/build/DerivedData/Build/Products/Release-iphonesimulator/NKADMS.app/NKADMS",
+    "sha256": "724b03101e65e8334b3e427d60ed6e57c136cdf275888fb6f9bd97b60f91401f",
+    "installed": true,
+    "launched": true
+  },
+  "observations": [
+    "Existing DEV Central session survived app installation and the dashboard rendered API-backed summary values: 2 branches, 1 active Sales, and zero finalized sales in the shown period.",
+    "Light screenshot shows the branded Central header, green/gold hero, four colored KPI cards, trend empty state, branch ranking, and beginning of the distribution map section.",
+    "Dark system appearance screenshot shows the corresponding dark dashboard surfaces and retained KPI colors.",
+    "No business mutation was performed. The current dashboard screenshot does not include the map viewport itself, so it is not new map-style acceptance evidence."
+  ],
+  "screenshots": {
+    "light": {"path": "ios-central-dashboard-current-source-light-20261207.png", "sha256": "b90e8d2c681fb13b2333af569151ad8a38fe120b394cae56b14948e8815090f2"},
+    "dark": {"path": "ios-central-dashboard-current-source-dark-20261207.png", "sha256": "e9e2b3968c97927cd50c6b512e15bb9f1e5f074559872d4e81746049a802bea8"}
+  },
+  "result": "Current-source Central dashboard launch and scoped Light/Dark rendering verified. CP-137, CP-135/136 and overall iOS role/UI acceptance remain PARTIAL."
+}

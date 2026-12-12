@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-136",
+  "scope": "Current-source native iOS Simulator Release build only",
+  "device": "iPhone 17 Pro / iOS 26.5 secondary simulator",
+  "build": {
+    "command": "xcodebuild -workspace apps/mobile/ios/NKADMS.xcworkspace -scheme nkadms -configuration Release -destination platform=iOS Simulator,id=FA929BE3-3453-492E-8634-B5C2FF6A7288 -derivedDataPath /tmp/nka-cp136-ios-derived CODE_SIGNING_ALLOWED=NO build",
+    "result": "BUILD SUCCEEDED",
+    "binarySha256": "0941554f5bd1fcb2c4a31e9356dcc1d1231139a8d078eb823f01a1ad40ff45ea",
+    "bundleId": "com.niaga.kitaabadi.dms"
+  },
+  "runtime": "NOT VERIFIED: Simulator launched to login, but desktop input automation did not reliably target the intended simulator. No login was submitted and no business data was mutated. Secondary simulator was shut down.",
+  "businessMutations": 0,
+  "status": "Build evidence only; CP-136 remains PARTIAL."
+}

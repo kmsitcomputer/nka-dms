@@ -1,0 +1,37 @@
+{
+  "checkpoint": "CP-125",
+  "status": "PARTIAL",
+  "date": "2026-12-09",
+  "source": {
+    "expo_sdk": "52.0.0",
+    "background_fetch": "expo-background-fetch 13.0.6",
+    "task_manager": "expo-task-manager 12.0.6",
+    "task_name": "nka-offline-sync"
+  },
+  "implementation": [
+    "Task is defined at module scope before Expo Router loads routes.",
+    "Registration occurs after a successful login and is idempotent; foreground synchronization remains in place.",
+    "Background task checks the secure auth token, calls the canonical synchronizeOfflineData path, and maps sent/failed/no-work outcomes to Expo BackgroundFetchResult values.",
+    "Android uses minimumInterval 15 minutes, stopOnTerminate=false and startOnBoot=true.",
+    "iOS Background Fetch plugin and UIBackgroundModes=fetch are configured."
+  ],
+  "verification": {
+    "android_release_build": "PASS: Gradle assembleRelease succeeded with current source.",
+    "apk_sha256": "29e43d121d54cb8ef7532d685e42578677bcc622f57b03d269b87a23dec63ada",
+    "android_emulator": "Medium_Phone_API_37.0, emulator-5556, started read-only on port 5556; user's emulator-5554 was not modified.",
+    "install_and_launch": "PASS: release app installed and launched on emulator-5556.",
+    "native_permissions": "PASS: merged APK package includes granted android.permission.RECEIVE_BOOT_COMPLETED and android.permission.WAKE_LOCK.",
+    "registration": "PASS: Android logcat recorded TaskService: Registered task with name 'nka-offline-sync' for app scope 'com.niaga.kitaabadi.dms' after authenticated Sales login against cloned DEV API.",
+    "read_only_simulator": true,
+    "ios_release_simulator_build": "PASS: current-source xcodebuild Release iphonesimulator succeeded; isolated EFC290EC-1B47-4F46-8F71-2106F7A048AE app installed and launched.",
+    "ios_bundle_background_modes": ["fetch"],
+    "ios_simulator_binary_sha256": "f9306ca9a14182c7356ba72d63454f92575fb1a3d775890d85c6f5d90cf3f488",
+    "ios_simulator_info_plist_sha256": "034dc50b6d34c3d61f5107c263a301681fbb67045392374f79537e1c9b9b64f0"
+  },
+  "not_verified": [
+    "Headless task invocation after Android app termination was not observed.",
+    "OS-triggered Android and iOS background retry remain unverified; registration/build evidence is not execution evidence.",
+    "End-to-end lifecycle coverage for all supported outbox entities (customer, sale, manifest, visit, BIOP, return, photo) remains incomplete."
+  ],
+  "data_scope": "Clone DEV API only; no production or primary DEV business writes. The authenticated bootstrap/device registration was performed against the disposable DEV clone."
+}

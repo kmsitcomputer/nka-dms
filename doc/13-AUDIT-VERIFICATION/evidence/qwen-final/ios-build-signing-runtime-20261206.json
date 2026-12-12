@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-06T15:33:00+07:00",
+  "scope": "iOS build, signing and runtime evidence",
+  "build": {
+    "releaseSimulator": "PASS",
+    "xcodebuildLog": "/tmp/nka-ios-versatiles-style-build-20261206.log",
+    "bundleId": "com.niaga.kitaabadi.dms",
+    "signatureVerificationDeepStrict": true,
+    "signatureType": "ad-hoc simulator signature; no distribution identity embedded",
+    "binaryHashes": {
+      "app": {
+        "sha256": "6c200a80549e969e4c48074026b0fc42e96a4d4cf6aeec9073557147a472e32c",
+        "bytes": 35011872
+      },
+      "mapLibre": {
+        "sha256": "e718db2b898a617d8909f666d57a9a31e941ee5db156251e00a9739b537568e2",
+        "bytes": 16195600
+      }
+    },
+    "mapLibreNativeVersion": "6.31.0",
+    "packageLock": "apps/mobile/ios/NKADMS.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+  },
+  "runtime": {
+    "authMe": 200,
+    "dashboardCentral": 200,
+    "syncBootstrap": 200,
+    "tokenPersistedAcrossProcessRestart": true,
+    "mapRuntime": "FAIL: MapLibre simulator process exits SIGSEGV while loading style/tile resources; see ios-maplibre-crash-remediation-20261206.json",
+    "screenshots": [
+      "ios-maplibre-simulator-terminated-20261206.png"
+    ]
+  },
+  "distributionSigning": {
+    "validSigningIdentityCount": 0,
+    "physicalDeviceOrAppStoreSigning": "BLOCKED: no Apple signing identity installed in this Mac keychain",
+    "securityCommandOutput": "0 valid identities found"
+  },
+  "result": "PARTIAL: simulator Release build/sign/install and session persistence verified; map crash and distribution signing remain open"
+}

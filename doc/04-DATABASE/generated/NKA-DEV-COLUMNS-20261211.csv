@@ -1,0 +1,552 @@
+table_name,column_name,data_type,is_nullable,column_default
+announcements,id,uuid,NO,gen_random_uuid()
+announcements,title,text,NO,
+announcements,body,text,NO,
+announcements,target_roles,ARRAY,YES,
+announcements,published_at,timestamp with time zone,NO,now()
+announcements,published_by,uuid,YES,
+announcements,branch_id,uuid,YES,
+audit_logs,id,uuid,NO,gen_random_uuid()
+audit_logs,actor_user_id,uuid,YES,
+audit_logs,branch_id,uuid,YES,
+audit_logs,action,text,NO,
+audit_logs,entity_type,text,NO,
+audit_logs,entity_id,uuid,YES,
+audit_logs,metadata,jsonb,NO,'{}'::jsonb
+audit_logs,created_at,timestamp with time zone,NO,now()
+backup_records,id,uuid,NO,gen_random_uuid()
+backup_records,backup_type,text,NO,
+backup_records,storage_path,text,NO,
+backup_records,checksum_sha256,text,YES,
+backup_records,verified_at,timestamp with time zone,YES,
+backup_records,created_at,timestamp with time zone,NO,now()
+biop_expenses,id,uuid,NO,gen_random_uuid()
+biop_expenses,branch_id,uuid,NO,
+biop_expenses,category_id,uuid,NO,
+biop_expenses,amount_idr,bigint,NO,
+biop_expenses,description,text,YES,
+biop_expenses,expense_date,date,NO,
+biop_expenses,photo_file_id,uuid,YES,
+biop_expenses,status,text,NO,'recorded'::text
+biop_expenses,verified_by,uuid,YES,
+biop_expenses,verified_at,timestamp with time zone,YES,
+biop_expenses,recorded_by,uuid,YES,
+biop_expenses,created_at,timestamp with time zone,NO,now()
+biop_reimbursements,id,uuid,NO,gen_random_uuid()
+biop_reimbursements,expense_id,uuid,NO,
+biop_reimbursements,amount_idr,bigint,NO,
+biop_reimbursements,reimbursed_at,timestamp with time zone,NO,now()
+biop_reimbursements,reimbursed_by,uuid,YES,
+biop_reimbursements,idempotency_key,text,YES,
+biop_reimbursements,financial_account_id,uuid,YES,
+biop_sales_liabilities,id,uuid,NO,gen_random_uuid()
+biop_sales_liabilities,expense_id,uuid,NO,
+biop_sales_liabilities,sales_employee_id,uuid,NO,
+biop_sales_liabilities,branch_id,uuid,NO,
+biop_sales_liabilities,amount_idr,bigint,NO,
+biop_sales_liabilities,recorded_by,uuid,NO,
+biop_sales_liabilities,idempotency_key,text,NO,
+biop_sales_liabilities,created_at,timestamp with time zone,NO,now()
+branch_bank_accounts,id,uuid,NO,gen_random_uuid()
+branch_bank_accounts,branch_id,uuid,NO,
+branch_bank_accounts,bank_name,text,NO,
+branch_bank_accounts,account_number,text,NO,
+branch_bank_accounts,account_holder,text,NO,
+branch_bank_accounts,is_active,boolean,NO,true
+branch_bank_accounts,created_at,timestamp with time zone,NO,now()
+branch_fee_payouts,id,uuid,NO,gen_random_uuid()
+branch_fee_payouts,branch_id,uuid,NO,
+branch_fee_payouts,fee_date,date,NO,
+branch_fee_payouts,amount_idr,bigint,NO,
+branch_fee_payouts,paid_at,timestamp with time zone,NO,now()
+branch_fee_payouts,paid_by,uuid,YES,
+branch_fee_payouts,idempotency_key,text,NO,
+branch_fee_payouts,financial_account_id,uuid,YES,
+branch_goods_receipts,id,uuid,NO,gen_random_uuid()
+branch_goods_receipts,shipment_id,uuid,NO,
+branch_goods_receipts,branch_id,uuid,NO,
+branch_goods_receipts,received_at,timestamp with time zone,YES,
+branch_goods_receipts,status,text,NO,'pending'::text
+branch_goods_receipts,received_by,uuid,YES,
+branch_profiles,branch_id,uuid,NO,
+branch_profiles,display_name,text,YES,
+branch_profiles,logo_file_id,uuid,YES,
+branch_profiles,primary_color,text,YES,
+branch_profiles,settings,jsonb,NO,'{}'::jsonb
+branch_profiles,updated_at,timestamp with time zone,NO,now()
+branch_remittances,id,uuid,NO,gen_random_uuid()
+branch_remittances,branch_id,uuid,NO,
+branch_remittances,amount_idr,bigint,NO,
+branch_remittances,remitted_at,timestamp with time zone,NO,now()
+branch_remittances,status,text,NO,'pending'::text
+branch_remittances,verified_by,uuid,YES,
+branch_remittances,idempotency_key,text,YES,
+branch_remittances,financial_account_id,uuid,YES,
+branches,id,uuid,NO,gen_random_uuid()
+branches,company_id,uuid,NO,
+branches,code,text,NO,
+branches,name,text,NO,
+branches,address,text,YES,
+branches,phone,text,YES,
+branches,is_active,boolean,NO,true
+branches,location,USER-DEFINED,YES,
+branches,created_at,timestamp with time zone,NO,now()
+branches,updated_at,timestamp with time zone,NO,now()
+brands,id,uuid,NO,gen_random_uuid()
+brands,name,text,NO,
+brands,is_active,boolean,NO,true
+categories,id,uuid,NO,gen_random_uuid()
+categories,name,text,NO,
+categories,parent_id,uuid,YES,
+categories,is_active,boolean,NO,true
+companies,id,uuid,NO,gen_random_uuid()
+companies,legal_name,text,NO,
+companies,trade_name,text,NO,'NIAGA KITA ABADI'::text
+companies,tagline,text,NO,'DISTRIBUSI & PERDAGANGAN'::text
+companies,motto,text,NO,"'Dari Kita, Oleh Kita dan Untuk Kita'::text"
+companies,npwp,text,YES,
+companies,address,text,YES,
+companies,phone,text,YES,
+companies,email,text,YES,
+companies,created_at,timestamp with time zone,NO,now()
+companies,updated_at,timestamp with time zone,NO,now()
+customer_branch_history,id,uuid,NO,gen_random_uuid()
+customer_branch_history,customer_id,uuid,NO,
+customer_branch_history,from_branch_id,uuid,YES,
+customer_branch_history,to_branch_id,uuid,NO,
+customer_branch_history,moved_at,timestamp with time zone,NO,now()
+customer_branch_history,moved_by,uuid,YES,
+customers,id,uuid,NO,gen_random_uuid()
+customers,branch_id,uuid,NO,
+customers,name,text,NO,
+customers,address,text,NO,
+customers,phone,text,NO,
+customers,location,USER-DEFINED,YES,
+customers,photo_file_id,uuid,YES,
+customers,is_active,boolean,NO,true
+customers,created_at,timestamp with time zone,NO,now()
+customers,updated_at,timestamp with time zone,NO,now()
+daily_closings,id,uuid,NO,gen_random_uuid()
+daily_closings,branch_id,uuid,NO,
+daily_closings,closing_date,date,NO,
+daily_closings,status,text,NO,'open'::text
+daily_closings,finalized_at,timestamp with time zone,YES,
+daily_closings,finalized_by,uuid,YES,
+daily_fee_results,id,uuid,NO,gen_random_uuid()
+daily_fee_results,branch_id,uuid,NO,
+daily_fee_results,employee_id,uuid,YES,
+daily_fee_results,fee_date,date,NO,
+daily_fee_results,scope,text,NO,
+daily_fee_results,amount_idr,bigint,NO,
+daily_fee_results,finalized,boolean,NO,false
+daily_fee_results,payout_id,uuid,YES,
+device_push_tokens,id,uuid,NO,gen_random_uuid()
+device_push_tokens,user_id,uuid,NO,
+device_push_tokens,platform,text,NO,
+device_push_tokens,token,text,NO,
+device_push_tokens,updated_at,timestamp with time zone,NO,now()
+distribution_request_items,id,uuid,NO,gen_random_uuid()
+distribution_request_items,request_id,uuid,NO,
+distribution_request_items,product_id,uuid,NO,
+distribution_request_items,qty_pcs,integer,NO,
+distribution_requests,id,uuid,NO,gen_random_uuid()
+distribution_requests,request_number,text,NO,
+distribution_requests,branch_id,uuid,NO,
+distribution_requests,status,text,NO,'pending'::text
+distribution_requests,created_by,uuid,YES,
+distribution_requests,created_at,timestamp with time zone,NO,now()
+distribution_shipment_items,id,uuid,NO,gen_random_uuid()
+distribution_shipment_items,shipment_id,uuid,NO,
+distribution_shipment_items,product_id,uuid,NO,
+distribution_shipment_items,qty_pcs,integer,NO,
+distribution_shipments,id,uuid,NO,gen_random_uuid()
+distribution_shipments,shipment_number,text,NO,
+distribution_shipments,request_id,uuid,YES,
+distribution_shipments,status,text,NO,'draft'::text
+distribution_shipments,dispatched_at,timestamp with time zone,YES,
+distribution_shipments,created_by,uuid,YES,
+employee_branch_history,id,uuid,NO,gen_random_uuid()
+employee_branch_history,employee_id,uuid,NO,
+employee_branch_history,from_branch_id,uuid,YES,
+employee_branch_history,to_branch_id,uuid,NO,
+employee_branch_history,moved_by,uuid,NO,
+employee_branch_history,moved_at,timestamp with time zone,NO,now()
+employees,id,uuid,NO,gen_random_uuid()
+employees,user_id,uuid,NO,
+employees,employee_code,text,NO,
+employees,branch_id,uuid,YES,
+employees,hired_at,date,YES,
+employees,is_active,boolean,NO,true
+employees,created_at,timestamp with time zone,NO,now()
+expense_categories,id,uuid,NO,gen_random_uuid()
+expense_categories,code,text,NO,
+expense_categories,name,text,NO,
+expense_categories,is_active,boolean,NO,true
+fee_correction_adjustments,id,uuid,NO,gen_random_uuid()
+fee_correction_adjustments,correction_id,uuid,NO,
+fee_correction_adjustments,branch_id,uuid,NO,
+fee_correction_adjustments,employee_id,uuid,YES,
+fee_correction_adjustments,fee_date,date,NO,
+fee_correction_adjustments,scope,text,NO,
+fee_correction_adjustments,policy_version_id,uuid,YES,
+fee_correction_adjustments,before_fee_idr,bigint,NO,
+fee_correction_adjustments,corrected_fee_idr,bigint,NO,
+fee_correction_adjustments,delta_idr,bigint,NO,
+fee_correction_adjustments,created_at,timestamp with time zone,NO,now()
+fee_payouts,id,uuid,NO,gen_random_uuid()
+fee_payouts,employee_id,uuid,NO,
+fee_payouts,amount_idr,bigint,NO,
+fee_payouts,paid_at,timestamp with time zone,NO,now()
+fee_payouts,paid_by,uuid,YES,
+fee_payouts,idempotency_key,text,YES,
+fee_payouts,financial_account_id,uuid,YES,
+fee_payouts,fee_date,date,YES,
+fee_payouts,scope,text,NO,'SALES'::text
+fee_policies,id,uuid,NO,gen_random_uuid()
+fee_policies,scope,text,NO,
+fee_policies,branch_id,uuid,YES,
+fee_policies,name,text,NO,
+fee_policies,is_active,boolean,NO,true
+fee_policy_versions,id,uuid,NO,gen_random_uuid()
+fee_policy_versions,policy_id,uuid,NO,
+fee_policy_versions,effective_at,timestamp with time zone,NO,
+fee_policy_versions,created_at,timestamp with time zone,NO,now()
+fee_tiers,id,uuid,NO,gen_random_uuid()
+fee_tiers,version_id,uuid,NO,
+fee_tiers,min_carton_equivalent,numeric,NO,
+fee_tiers,max_carton_equivalent,numeric,YES,
+fee_tiers,rate_idr,bigint,NO,
+files,id,uuid,NO,gen_random_uuid()
+files,storage_path,text,NO,
+files,mime_type,text,NO,
+files,size_bytes,bigint,NO,
+files,uploaded_by,uuid,YES,
+files,created_at,timestamp with time zone,NO,now()
+files,sha256,text,YES,
+financial_accounts,id,uuid,NO,gen_random_uuid()
+financial_accounts,branch_id,uuid,YES,
+financial_accounts,account_type,text,NO,
+financial_accounts,name,text,NO,
+financial_accounts,is_active,boolean,NO,true
+financial_movements,id,uuid,NO,gen_random_uuid()
+financial_movements,account_id,uuid,NO,
+financial_movements,amount_idr,bigint,NO,
+financial_movements,movement_type,text,NO,
+financial_movements,reference_type,text,YES,
+financial_movements,reference_id,uuid,YES,
+financial_movements,movement_at,timestamp with time zone,NO,now()
+financial_movements,created_by,uuid,YES,
+financial_movements,idempotency_key,text,YES,
+geography_columns,f_table_catalog,name,YES,
+geography_columns,f_table_schema,name,YES,
+geography_columns,f_table_name,name,YES,
+geography_columns,f_geography_column,name,YES,
+geography_columns,coord_dimension,integer,YES,
+geography_columns,srid,integer,YES,
+geography_columns,type,text,YES,
+geometry_columns,f_table_catalog,character varying,YES,
+geometry_columns,f_table_schema,name,YES,
+geometry_columns,f_table_name,name,YES,
+geometry_columns,f_geometry_column,name,YES,
+geometry_columns,coord_dimension,integer,YES,
+geometry_columns,srid,integer,YES,
+geometry_columns,type,character varying,YES,
+goods_receipt_items,id,uuid,NO,gen_random_uuid()
+goods_receipt_items,goods_receipt_id,uuid,NO,
+goods_receipt_items,product_id,uuid,NO,
+goods_receipt_items,qty_pcs,integer,NO,
+goods_receipts,id,uuid,NO,gen_random_uuid()
+goods_receipts,receipt_number,text,NO,
+goods_receipts,supplier_id,uuid,NO,
+goods_receipts,branch_id,uuid,YES,
+goods_receipts,received_at,timestamp with time zone,NO,now()
+goods_receipts,status,text,NO,'draft'::text
+goods_receipts,created_by,uuid,YES,
+goods_receipts,confirmed_at,timestamp with time zone,YES,
+goose_db_version,id,integer,NO,
+goose_db_version,version_id,bigint,NO,
+goose_db_version,is_applied,boolean,NO,
+goose_db_version,tstamp,timestamp without time zone,NO,now()
+idempotency_keys,key,text,NO,
+idempotency_keys,response_status,integer,YES,
+idempotency_keys,response_body,jsonb,YES,
+idempotency_keys,created_at,timestamp with time zone,NO,now()
+idempotency_keys,expires_at,timestamp with time zone,NO,
+inventory_balances,branch_id,uuid,NO,
+inventory_balances,product_id,uuid,NO,
+inventory_balances,qty_pcs,integer,NO,0
+inventory_balances,updated_at,timestamp with time zone,NO,now()
+notifications,id,uuid,NO,gen_random_uuid()
+notifications,user_id,uuid,NO,
+notifications,title,text,NO,
+notifications,body,text,NO,
+notifications,deep_link,text,YES,
+notifications,read_at,timestamp with time zone,YES,
+notifications,created_at,timestamp with time zone,NO,now()
+partner_accounts,id,uuid,NO,gen_random_uuid()
+partner_accounts,customer_id,uuid,NO,
+partner_accounts,user_id,uuid,NO,
+partner_accounts,activated_at,timestamp with time zone,NO,now()
+partner_order_items,id,uuid,NO,gen_random_uuid()
+partner_order_items,order_id,uuid,NO,
+partner_order_items,product_id,uuid,NO,
+partner_order_items,qty_pcs,integer,NO,
+partner_order_items,qty_cartons,integer,NO,0
+partner_order_items,price_pcs,bigint,NO,0
+partner_order_items,price_carton,bigint,NO,0
+partner_order_items,line_total,bigint,NO,0
+partner_orders,id,uuid,NO,gen_random_uuid()
+partner_orders,order_number,text,NO,
+partner_orders,customer_id,uuid,NO,
+partner_orders,branch_id,uuid,NO,
+partner_orders,status,text,NO,'submitted'::text
+partner_orders,assigned_to,uuid,YES,
+partner_orders,claimed_by,uuid,YES,
+partner_orders,submitted_at,timestamp with time zone,NO,now()
+partner_orders,realized_transaction_id,uuid,YES,
+permissions,id,uuid,NO,gen_random_uuid()
+permissions,code,text,NO,
+permissions,domain,text,NO,
+permissions,action,text,NO,
+price_versions,id,uuid,NO,gen_random_uuid()
+price_versions,version_code,text,NO,
+price_versions,effective_at,timestamp with time zone,NO,
+price_versions,created_by,uuid,YES,
+price_versions,created_at,timestamp with time zone,NO,now()
+product_photos,id,uuid,NO,gen_random_uuid()
+product_photos,product_id,uuid,NO,
+product_photos,file_id,uuid,NO,
+product_photos,sort_order,integer,NO,0
+product_prices,id,uuid,NO,gen_random_uuid()
+product_prices,product_id,uuid,NO,
+product_prices,price_version_id,uuid,NO,
+product_prices,price_pcs,bigint,NO,
+product_prices,price_carton,bigint,NO,
+products,id,uuid,NO,gen_random_uuid()
+products,sku,text,NO,
+products,name,text,NO,
+products,brand_id,uuid,YES,
+products,category_id,uuid,YES,
+products,barcode,text,YES,
+products,pcs_per_carton,integer,NO,
+products,is_active,boolean,NO,true
+products,created_at,timestamp with time zone,NO,now()
+products,updated_at,timestamp with time zone,NO,now()
+return_request_items,id,uuid,NO,gen_random_uuid()
+return_request_items,return_id,uuid,NO,
+return_request_items,product_id,uuid,NO,
+return_request_items,qty_pcs,integer,NO,
+return_request_items,exchange_product_id,uuid,YES,
+return_request_items,exchange_qty_pcs,integer,YES,
+return_requests,id,uuid,NO,gen_random_uuid()
+return_requests,branch_id,uuid,NO,
+return_requests,customer_id,uuid,NO,
+return_requests,status,text,NO,'requested'::text
+return_requests,requested_at,timestamp with time zone,NO,now()
+return_requests,verified_at,timestamp with time zone,YES,
+return_requests,verified_by,uuid,YES,
+role_permissions,role_id,uuid,NO,
+role_permissions,permission_id,uuid,NO,
+roles,id,uuid,NO,gen_random_uuid()
+roles,code,text,NO,
+roles,name,text,NO,
+sales_manifest_items,id,uuid,NO,gen_random_uuid()
+sales_manifest_items,manifest_id,uuid,NO,
+sales_manifest_items,product_id,uuid,NO,
+sales_manifest_items,carry_qty_pcs,integer,NO,0
+sales_manifest_items,return_qty_pcs,integer,NO,0
+sales_manifest_items,addition_qty_pcs,integer,NO,0
+sales_manifest_items,sold_qty_pcs,integer,NO,0
+sales_manifest_items,remaining_qty_pcs,integer,NO,0
+sales_manifest_items,difference_qty_pcs,integer,NO,0
+sales_manifest_items,returned_qty_pcs,integer,YES,
+sales_manifest_items,return_confirmed_at,timestamp with time zone,YES,
+sales_manifest_items,return_confirmed_by,uuid,YES,
+sales_manifests,id,uuid,NO,gen_random_uuid()
+sales_manifests,manifest_number,text,NO,
+sales_manifests,branch_id,uuid,NO,
+sales_manifests,sales_employee_id,uuid,NO,
+sales_manifests,manifest_date,date,NO,
+sales_manifests,status,text,NO,'open'::text
+sales_manifests,verified_at,timestamp with time zone,YES,
+sales_manifests,closed_at,timestamp with time zone,YES,
+sales_manifests,verified_by,uuid,YES,
+sales_manifests,closed_by,uuid,YES,
+sales_remittances,id,uuid,NO,gen_random_uuid()
+sales_remittances,branch_id,uuid,NO,
+sales_remittances,sales_employee_id,uuid,NO,
+sales_remittances,remittance_date,date,NO,
+sales_remittances,amount_idr,bigint,NO,
+sales_remittances,status,text,NO,'pending'::text
+sales_remittances,verified_by,uuid,YES,
+sales_remittances,verified_at,timestamp with time zone,YES,
+sales_remittances,idempotency_key,text,YES,
+sales_remittances,financial_account_id,uuid,YES,
+sales_route_stops,id,uuid,NO,gen_random_uuid()
+sales_route_stops,route_id,uuid,NO,
+sales_route_stops,customer_id,uuid,NO,
+sales_route_stops,stop_order,integer,NO,
+sales_route_stops,planned_at,timestamp with time zone,YES,
+sales_route_template_days,template_id,uuid,NO,
+sales_route_template_days,day_of_week,smallint,NO,
+sales_route_template_stops,id,uuid,NO,gen_random_uuid()
+sales_route_template_stops,template_id,uuid,NO,
+sales_route_template_stops,customer_id,uuid,NO,
+sales_route_template_stops,stop_order,integer,NO,
+sales_route_templates,id,uuid,NO,gen_random_uuid()
+sales_route_templates,branch_id,uuid,NO,
+sales_route_templates,sales_employee_id,uuid,NO,
+sales_route_templates,name,text,NO,
+sales_route_templates,is_active,boolean,NO,true
+sales_route_templates,created_by,uuid,YES,
+sales_route_templates,created_at,timestamp with time zone,NO,now()
+sales_route_templates,updated_at,timestamp with time zone,NO,now()
+sales_routes,id,uuid,NO,gen_random_uuid()
+sales_routes,branch_id,uuid,NO,
+sales_routes,sales_employee_id,uuid,NO,
+sales_routes,route_date,date,NO,
+sales_routes,status,text,NO,'planned'::text
+sales_routes,started_at,timestamp with time zone,YES,
+sales_routes,completed_at,timestamp with time zone,YES,
+sales_routes,source_template_id,uuid,YES,
+sales_transaction_items,id,uuid,NO,gen_random_uuid()
+sales_transaction_items,transaction_id,uuid,NO,
+sales_transaction_items,product_id,uuid,NO,
+sales_transaction_items,qty_pcs,integer,NO,
+sales_transaction_items,unit_price_pcs,bigint,NO,
+sales_transaction_items,line_total,bigint,NO,
+sales_transaction_payments,id,uuid,NO,gen_random_uuid()
+sales_transaction_payments,transaction_id,uuid,NO,
+sales_transaction_payments,payment_method,text,NO,
+sales_transaction_payments,amount,bigint,NO,
+sales_transaction_payments,attachment_file_id,uuid,YES,
+sales_transaction_payments,paid_at,timestamp with time zone,NO,now()
+sales_transactions,id,uuid,NO,gen_random_uuid()
+sales_transactions,transaction_number,text,NO,
+sales_transactions,branch_id,uuid,NO,
+sales_transactions,customer_id,uuid,YES,
+sales_transactions,sales_employee_id,uuid,NO,
+sales_transactions,transaction_type,text,NO,
+sales_transactions,status,text,NO,'draft'::text
+sales_transactions,transaction_at,timestamp with time zone,NO,now()
+sales_transactions,subtotal,bigint,NO,0
+sales_transactions,verified_at,timestamp with time zone,YES,
+sales_transactions,verified_by,uuid,YES,
+sales_transactions,finalized_at,timestamp with time zone,YES,
+sales_transactions,price_version_id,uuid,YES,
+sales_transactions,idempotency_key,text,YES,
+sales_transactions,version,integer,NO,1
+sales_transactions,created_at,timestamp with time zone,NO,now()
+sales_transactions,updated_at,timestamp with time zone,NO,now()
+sales_transactions,sales_manifest_id,uuid,YES,
+sales_transactions,sales_source,text,NO,'store'::text
+sessions,id,uuid,NO,gen_random_uuid()
+sessions,user_id,uuid,NO,
+sessions,token_hash,text,NO,
+sessions,refresh_hash,text,YES,
+sessions,user_agent,text,YES,
+sessions,ip_address,inet,YES,
+sessions,expires_at,timestamp with time zone,NO,
+sessions,revoked_at,timestamp with time zone,YES,
+sessions,created_at,timestamp with time zone,NO,now()
+spatial_ref_sys,srid,integer,NO,
+spatial_ref_sys,auth_name,character varying,YES,
+spatial_ref_sys,auth_srid,integer,YES,
+spatial_ref_sys,srtext,character varying,YES,
+spatial_ref_sys,proj4text,character varying,YES,
+stock_adjustments,id,uuid,NO,gen_random_uuid()
+stock_adjustments,branch_id,uuid,NO,
+stock_adjustments,product_id,uuid,NO,
+stock_adjustments,qty_pcs,integer,NO,
+stock_adjustments,reason,text,NO,
+stock_adjustments,adjustment_type,text,NO,
+stock_adjustments,status,text,NO,'pending'::text
+stock_adjustments,confirmed_by,uuid,YES,
+stock_adjustments,confirmed_at,timestamp with time zone,YES,
+stock_adjustments,created_at,timestamp with time zone,NO,now()
+stock_movements,id,uuid,NO,gen_random_uuid()
+stock_movements,branch_id,uuid,NO,
+stock_movements,product_id,uuid,NO,
+stock_movements,qty_pcs,integer,NO,
+stock_movements,movement_type,text,NO,
+stock_movements,reference_type,text,YES,
+stock_movements,reference_id,uuid,YES,
+stock_movements,created_by,uuid,YES,
+stock_movements,created_at,timestamp with time zone,NO,now()
+stock_opname_items,id,uuid,NO,gen_random_uuid()
+stock_opname_items,opname_id,uuid,NO,
+stock_opname_items,product_id,uuid,NO,
+stock_opname_items,system_qty_pcs,integer,NO,
+stock_opname_items,physical_qty_pcs,integer,NO,
+stock_opname_items,manifest_carry_qty_pcs,integer,NO,0
+stock_opnames,id,uuid,NO,gen_random_uuid()
+stock_opnames,branch_id,uuid,NO,
+stock_opnames,status,text,NO,'draft'::text
+stock_opnames,opname_date,date,NO,
+stock_opnames,submitted_at,timestamp with time zone,YES,
+stock_opnames,confirmed_at,timestamp with time zone,YES,
+stock_opnames,created_by,uuid,YES,
+suppliers,id,uuid,NO,gen_random_uuid()
+suppliers,code,text,NO,
+suppliers,name,text,NO,
+suppliers,phone,text,YES,
+suppliers,address,text,YES,
+suppliers,is_active,boolean,NO,true
+sync_conflicts,id,uuid,NO,gen_random_uuid()
+sync_conflicts,device_id,uuid,NO,
+sync_conflicts,entity_type,text,NO,
+sync_conflicts,client_payload,jsonb,NO,
+sync_conflicts,server_payload,jsonb,NO,
+sync_conflicts,status,text,NO,'open'::text
+sync_conflicts,resolved_at,timestamp with time zone,YES,
+sync_conflicts,resolved_by,uuid,YES,
+sync_conflicts,sync_outbox_id,uuid,YES,
+sync_devices,id,uuid,NO,gen_random_uuid()
+sync_devices,user_id,uuid,NO,
+sync_devices,device_key,text,NO,
+sync_devices,last_sync_at,timestamp with time zone,YES,
+sync_devices,registered_at,timestamp with time zone,NO,now()
+sync_outbox,id,uuid,NO,gen_random_uuid()
+sync_outbox,device_id,uuid,NO,
+sync_outbox,entity_type,text,NO,
+sync_outbox,payload,jsonb,NO,
+sync_outbox,idempotency_key,text,NO,
+sync_outbox,status,text,NO,'pending'::text
+sync_outbox,attempts,integer,NO,0
+sync_outbox,created_at,timestamp with time zone,NO,now()
+sync_outbox,updated_at,timestamp with time zone,NO,clock_timestamp()
+system_settings,key,text,NO,
+system_settings,value,jsonb,NO,
+system_settings,updated_at,timestamp with time zone,NO,now()
+transaction_corrections,id,uuid,NO,gen_random_uuid()
+transaction_corrections,transaction_id,uuid,NO,
+transaction_corrections,corrected_by,uuid,NO,
+transaction_corrections,reason,text,NO,
+transaction_corrections,before_snapshot,jsonb,NO,
+transaction_corrections,after_snapshot,jsonb,NO,
+transaction_corrections,created_at,timestamp with time zone,NO,now()
+user_roles,id,uuid,NO,gen_random_uuid()
+user_roles,user_id,uuid,NO,
+user_roles,role_id,uuid,NO,
+user_roles,branch_id,uuid,YES,
+user_roles,is_primary,boolean,NO,false
+users,id,uuid,NO,gen_random_uuid()
+users,username,text,NO,
+users,email,text,YES,
+users,phone,text,YES,
+users,password_hash,text,NO,
+users,full_name,text,NO,
+users,is_active,boolean,NO,true
+users,must_change_password,boolean,NO,false
+users,created_at,timestamp with time zone,NO,now()
+users,updated_at,timestamp with time zone,NO,now()
+visits,id,uuid,NO,gen_random_uuid()
+visits,customer_id,uuid,NO,
+visits,sales_employee_id,uuid,NO,
+visits,branch_id,uuid,NO,
+visits,check_in_at,timestamp with time zone,YES,
+visits,check_out_at,timestamp with time zone,YES,
+visits,check_in_location,USER-DEFINED,YES,
+visits,gps_warning_reason,text,YES,
+visits,created_at,timestamp with time zone,NO,now()
+visits,no_order_reason,text,YES,

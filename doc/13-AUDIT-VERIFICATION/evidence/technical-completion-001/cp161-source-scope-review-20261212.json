@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-161",
+  "imp": "IMP-012",
+  "scope": "Static role/action/source scope review; no runtime, functional, API workflow, or UI tests.",
+  "currentGeneratedTrace": {
+    "menuRows": 191,
+    "eventControlRows": 2652,
+    "controlLinkedCanonicalApiRows": 634,
+    "allLinkedApiRowsResolveToGoHandler": true,
+    "noSeededGrantRoleActionRows": 51,
+    "allNoGrantRowsStaticallyHidden": true
+  },
+  "screenCallsiteTrace": {
+    "rows": 1239,
+    "handlerSpecificRoleCallsiteRows": 196,
+    "handlerSpecificFamilies": [
+      "notifications",
+      "announcements",
+      "sales manifests",
+      "files",
+      "Central-only customer reassignment",
+      "authenticated auth/me and logout"
+    ]
+  },
+  "sourceReviewed": [
+    {
+      "family": "notifications",
+      "source": "apps/api/internal/server/handlers_platform.go:1515-1627",
+      "scope": "List/read/read-all and push-token rows are user_id filtered; cannot read or mutate other users notifications/tokens."
+    },
+    {
+      "family": "announcements",
+      "source": "apps/api/internal/server/handlers_platform.go:1630-1760",
+      "scope": "Read filters target role and branch; publisher is Central or Branch Admin; Branch Admin branch is forced from session; recipient fan-out uses the same role/branch predicates."
+    },
+    {
+      "family": "files",
+      "source": "apps/api/internal/server/handlers_platform.go:1785-1855",
+      "scope": "Uploads persist actor as uploader; download permits Central, uploader, active product photo with product.read, or same-branch reader; Partner has no same-branch fallback."
+    },
+    {
+      "family": "customer reassignment",
+      "source": "apps/api/internal/server/handlers_sales.go:618-665",
+      "scope": "Central role plus customer.write only; target must be active; reassignment/history commit transactionally."
+    },
+    {
+      "family": "sales manifests",
+      "source": "apps/api/internal/server/handlers_operations.go:780-1248",
+      "scope": "Read/create/edit enforce branch and Sales ownership where applicable; additions require open state and item membership; only Warehouse confirms actual returned items; verify/open and close/verified state transitions are checked."
+    },
+    {
+      "family": "BIOP authorization",
+      "source": "apps/api/internal/server/server.go:83,176-199; apps/api/internal/server/handlers_finance.go:1037-1061; Web/Mobile BiopPage role guards",
+      "scope": "Expense create remains biop.write. Verification now requires existing verify.transactions through action-aware API middleware; handler keeps Central/global and non-Central same-branch scope. Sales UI no longer renders Verify; Central, Branch Owner and Branch Admin retain it."
+    },
+    {
+      "family": "branches",
+      "source": "apps/api/internal/server/org_handlers.go:154-300",
+      "scope": "Branch creation is protected by branch.write (seeded Central); reads and branch profile changes use BranchScope for non-Central callers; coordinate pairs are validated; branch activate/deactivate is separately routed and audited."
+    },
+    {
+      "family": "employees and role assignment",
+      "source": "apps/api/internal/server/org_handlers.go:404-624,815-870",
+      "scope": "Creation and role assignment use explicit actor-to-target role allow-lists; non-Central creation forces own branch; targetEmployee enforces branch scope; profile/status/password actions validate target role; deactivation revokes sessions in the same transaction."
+    },
+    {
+      "family": "product, pricing, taxonomy",
+      "source": "apps/api/internal/server/handlers_catalog.go:114-514 and server.go:58-59",
+      "scope": "Product writes are gated by product.write (seeded Central); price writes use pricing.write; carton and PCS prices are validated together; SKU uniqueness errors return conflict; activation requires a linked photo; deactivation checks the product row lock; taxonomy cannot be deactivated while used by an active product."
+    },
+    {
+      "family": "customers",
+      "source": "apps/api/internal/server/handlers_sales.go:400-665",
+      "scope": "Non-Central lists/search/detail/update and active-state mutations are branch scoped; registration takes actor branch and requires valid coordinates plus actor-owned photo; Sales may update branch customers under the locked business decision; Central reassignment is separately role-gated and history-backed."
+    },
+    {
+      "family": "stock opname",
+      "source": "apps/api/internal/server/handlers_extended.go:165-265 and handlers_operations.go:55-68",
+      "scope": "Create requires authenticated branch and rejects duplicate/invalid SKU quantities; submit is draft-only and branch-bound; confirm requires submitted state and matching branch unless Central; canonical inventory posting is performed in the transaction."
+    },
+    {
+      "family": "sales transactions and correction",
+      "source": "apps/api/internal/server/handlers_sales.go:764-1120; apps/api/internal/server/handlers_extended.go:288-533",
+      "scope": "Sales edits are limited to own draft/pending rows and same branch; verify requires existing verify.transactions and pending state; finalized corrections require Central/Branch Admin and correction.write, capture reason/snapshots, preserve payments, reconcile totals and apply stock/fee/audit changes transactionally."
+    },
+    {
+      "family": "partner orders",
+      "source": "apps/api/internal/server/handlers_sales.go:278-389,1125-1350",
+      "scope": "Partner access is customer/branch scoped; assignment only accepts eligible active same-branch Sales and submitted/unassigned state; Sales claim/realize are bound to assigned employee/branch and state."
+    },
+    {
+      "family": "returns",
+      "source": "apps/api/internal/server/handlers_finance.go:1640+; apps/api/internal/server/handlers_returns_finance.go:17-109",
+      "scope": "Return records bind to original sale/customer/branch and validate returned/replacement quantities; verify/exchange check actor role/scope and state before transactional postings."
+    },
+    {
+      "family": "fees and remittances",
+      "source": "apps/api/internal/server/handlers_finance.go:450-710,1398-1575",
+      "scope": "Fee reads and payouts preserve employee/branch scope and ledger adjustments; Sales and branch remittances are distinct, verification requires verifier role/permission and branch/account scope, and state/idempotency constraints prevent duplicate posting."
+    },
+    {
+      "family": "routes and visits",
+      "source": "apps/api/internal/server/handlers_sales.go:179-255,400-763",
+      "scope": "Route plans and customers are branch-bound; visit check-in/out validates customer, actor, GPS/radius and requires persisted reason when no submitted sale is associated."
+    },
+    {
+      "family": "reports and dashboard",
+      "source": "apps/api/internal/server/handlers_extended.go and handlers_platform.go report/dashboard query handlers",
+      "scope": "Report/dashboard routes apply authenticated role and branch scope in query predicates; Central filters are explicit and validated; scoped date/branch data is computed from canonical records."
+    },
+    {
+      "family": "offline sync entity authorization and partner bootstrap",
+      "source": "apps/api/internal/server/handlers_platform.go:1028-1083; apps/api/internal/server/handlers_extended.go:615-714",
+      "scope": "Sync push now checks each existing entity type against its existing role/permission before queuing, even for late data. Partner bootstrap is restricted to the account-linked customer instead of the branch customer directory. Sync changes remain scoped by registered device user."
+    }
+  ],
+  "finding": {
+    "id": "CP161-SYNC-ENTITY-SCOPE",
+    "severity": "implementation gap corrected",
+    "detail": "Source inspection found the broad /sync mount allowed queue submission of entity kinds outside role capabilities and sync bootstrap returned every active branch customer to PARTNER. Added source-side per-entity role/permission checks and changed Partner bootstrap to its own linked customer. No new grant, policy, feature or schema was introduced."
+  },
+  "status": "DONE",
+  "remaining": "No remaining technical source-action mapping; Owner functional and visual acceptance is separate.",
+  "sourceSha256": {
+    "apps/api/internal/server/org_handlers.go": "f3ccdbdb46412ee9f3622fb3aea65c2e4d9e721947dde7ab12538a592663458c",
+    "apps/api/internal/server/handlers_catalog.go": "4c323f318cac2a34bc9186932029a401cabba39e1980d717fa2aeaf150567d0d",
+    "apps/api/internal/server/handlers_sales.go": "9cb302ddc6b568ebb121bf55620f7ad7e113460808c7045b6be01710139fab10",
+    "apps/api/internal/server/handlers_extended.go": "c8ee3df66e2c3c427923fdb328c3e793149463e5d22c27530ea7f72920f165b0",
+    "apps/api/internal/server/handlers_operations.go": "542bfaf3e12f3741a04346c95405ff94a8af2f86c4390d20dff9d02bbd4ad135",
+    "apps/api/internal/server/server.go": "d7348bcc717567b2f439182d4c1be94c16a2e8889da19cb0b4fadaf0315e8289",
+    "apps/api/internal/server/handlers_finance.go": "3aedb6356f798bd4dd98b3760262c065a4037d325aa2c350d6d0e66f23b99385",
+    "apps/api/internal/server/handlers_platform.go": "771972a48cb2a1eba2df0f49e5866f5d04dd07e7280c08e30414984d8c2f1e88",
+    "apps/web/src/pages/BiopPage.tsx": "6ab33072f0ee339181847e90217f897abc004c478fa5d4c769390f9535afea50",
+    "apps/mobile/app/biop.tsx": "90fb13f1365970736d577830a3449129b7e8987f867b3e11d4f3e78fcdc5c7a1",
+    "contracts/openapi/nka-api-v1.yaml": "046628a96e7ca61f4e920cf18453b340ce370650269bd95e92c5bc818804289a",
+    "scripts/audit/generate-ui-control-action-trace.cjs": "07b278bd6e3943013c36b030587e8ecf5cd01fa8e34df359a411d5bde88e802b",
+    "doc/13-AUDIT-VERIFICATION/UI-CONTROL-ACTION-TRACE.csv": "f313b1dbdf7bd7e30a8917ec149680e59bf724182bc8f522088c31e3cedf6a1e",
+    "doc/13-AUDIT-VERIFICATION/FUNCTIONAL-UI-ACTION-TRACE.csv": "9e95f6358e47459cdf92c47c6d2f2a99f081e468ee3455fa4d256b6fb3506fc8"
+  },
+  "validation": {
+    "GoBuild": "PASS: go build ./... and go vet ./... (apps/api)",
+    "WebTypeScriptBuild": "PASS: tsc -b apps/web/tsconfig.json",
+    "OpenApiYamlParse": "PASS after announcement request/error contract update",
+    "OpenApiRouteCoverage": "PASS: 194 source route-method pairs covered by 196 operations",
+    "functionalTestRun": false,
+    "RedoclyLint": "not rerun: Redocly CLI is not installed locally; previous lint evidence applies to the previous contract hash only",
+    "MobileTypeScriptBuild": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "WebProductionBuild": "PASS: Vite production build",
+    "ExpoInstallCheck": "PASS: dependencies up to date"
+  },
+  "findings": [
+    {
+      "id": "CP161-ANNOUNCEMENT-SALES-RETAIL-TARGET",
+      "severity": "implementation gap corrected",
+      "detail": "Both Web target selector and API allow-list omitted the official SALES_RETAIL role. Added SALES_RETAIL to Web options and API allow-list. OpenAPI POST /announcements request schema now documents title/body, optional branchId, deepLink, and all seven target-role values."
+    },
+    {
+      "id": "CP161-BIOP-VERIFY-PERMISSION",
+      "severity": "implementation gap corrected",
+      "detail": "Sales had an enabled verify button without verify.transactions. API action middleware now requires that existing permission; Web/mobile visibility follows seeded verifier grants. No new permission or workflow was introduced."
+    }
+  ],
+  "dynamicEndpointExpansion": {
+    "templates": 7,
+    "concreteOperations": 15,
+    "evidence": "evidence/technical-completion-001/cp161-dynamic-endpoint-expansion-20261212.json"
+  },
+  "reviewedFamilyCount": 18,
+  "actionScopeMatrix": "evidence/technical-completion-001/cp161-source-action-scope-matrix-20261212.json",
+  "matrixCounts": {
+    "finance": 61,
+    "partner-order": 41,
+    "report": 12,
+    "manifest": 54,
+    "sales-transaction": 22,
+    "organization": 30,
+    "auth": 7,
+    "inventory": 68,
+    "catalog": 54,
+    "biop": 16,
+    "return": 43,
+    "file": 13,
+    "notification": 26,
+    "customer": 23,
+    "partner-account": 2,
+    "system": 2,
+    "sync": 10,
+    "announcement": 7
+  }
+}

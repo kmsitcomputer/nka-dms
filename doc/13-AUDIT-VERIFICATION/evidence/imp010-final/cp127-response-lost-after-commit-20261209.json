@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-09T00:40:43+07:00",
+  "checkpoint": "CP-127",
+  "environment": "isolated nka_imp010_continue_20261208 cloned DEV database through temporary local response-dropping proxy; production and primary DEV untouched",
+  "idempotencyKey": "cp127-response-lost-afe07bbe1b004327b73aad23e808954f",
+  "entityType": "visit",
+  "request": {
+    "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca",
+    "latitude": -6.94674491,
+    "longitude": 107.67376708,
+    "accuracy": 5,
+    "visitedAt": "2026-12-08T17:40:42.307Z"
+  },
+  "firstAttempt": {
+    "upstreamHttpStatusCommitted": 202,
+    "clientObservation": "connection closed without an HTTP response after upstream completed and response body was consumed"
+  },
+  "replay": {
+    "httpStatus": 202,
+    "status": "already_queued",
+    "changesFeedStatus": "applied"
+  },
+  "cloneDbCounts": {
+    "matchingSyncOutboxRows": 1,
+    "matchingCanonicalVisits": 1
+  },
+  "cleanup": "Deleted the exact QA visit, audit record, sync outbox row, and temporary sync devices from the disposable clone; post-cleanup counts were all zero.",
+  "result": "Server commit followed by lost response and same-key replay is verified: one outbox row, one canonical visit, replay recognized as already_queued and changes feed reported applied. CP-127 remains partial for the separate Admin conflict-resolution/device refresh and broader lifecycle coverage."
+}

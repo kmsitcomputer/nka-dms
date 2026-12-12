@@ -1,0 +1,43 @@
+{
+  "checkpoint": "CP-132",
+  "scope": "IMP-011 Web Central company profile form",
+  "timestamp": "2026-12-10T11:15:00+07:00",
+  "source": {
+    "route": "/company",
+    "menu": "Profil Perusahaan (Central only)",
+    "api": [
+      "GET /api/v1/company/profile (company.read)",
+      "PUT /api/v1/company/profile (company.write)"
+    ],
+    "form_fields": [
+      "legalName",
+      "tradeName",
+      "tagline",
+      "motto",
+      "npwp",
+      "address",
+      "phone",
+      "email"
+    ],
+    "ui_behaviors": [
+      "save enabled only when edited",
+      "loading",
+      "retry/error",
+      "success state"
+    ]
+  },
+  "checks": {
+    "typescript_build": "PASS (prior check for current source)",
+    "vite_build": "PASS; emitted index-Dq2pabtv.js and index-B3FRDX46.css after cleared-field serialization fix",
+    "dev_web_image_rebuilt": "PASS; sha256:0d0696f83edcd8a307b437adff93b18576d4477de2d23d598b9e9d74c346bb0b",
+    "dev_web_container_matches_image": true,
+    "local_vhost_http": 200,
+    "served_bundle": "/assets/index-Dq2pabtv.js",
+    "served_bundle_contains_company_route_and_form": true,
+    "source_map_updated": true,
+    "browser_interaction": "NOT VERIFIED in this continuation",
+    "live_company_profile_mutation": "NOT RUN; preserve DEV company data",
+    "optional_fields_can_be_cleared": "Source inspection: form sends empty strings because existing API uses COALESCE; runtime persistence not yet tested"
+  },
+  "acceptance": "CP-132 remains PARTIAL; this does not establish full Web six-role/platform acceptance or close remaining FS-UI actions."
+}

@@ -1,0 +1,21 @@
+{
+  "checkpoint": "CP-119",
+  "imp": "IMP-010",
+  "date": "2026-12-06",
+  "environment": "Android Emulator emulator-5556 secondary profile user 10; DEV API/container only",
+  "results": {
+    "map": "PASS: Registrasi Warung rendered MapLibre raster streets and place labels with © OpenStreetMap/OpenFreeMap/MapLibre attribution.",
+    "gps": "PASS: device location permission granted and form showed coordinates -6.94674, 107.67377 (reported accuracy varied during session).",
+    "photo_picker": "PASS: DocumentsUI listed QA image nka-qa-photo.png; after selection, app accessibility tree exposed an ImageView preview.",
+    "form_validation": "PASS: required fields and selected location/photo reached Save flow.",
+    "offline_outbox": "NOT_VERIFIED: disabling emulator Wi-Fi and cellular did not reliably isolate API reachability; one submit was accepted online and displayed success, so this is not evidence for offline queuing or reconnect sync.",
+    "online_side_effect": "Temporary test customer id 0a67ad93-3292-46f7-9d05-9dedc7081ed1 and uploaded file id 72fea265-9334-4022-9b3b-97083bcec449 were deleted after verifying all customer FK references were zero; DB absence verified; exact media blob removed.",
+    "cleanup": "Secondary Android user 10 removed; emulator returned to user 0; Wi-Fi/mobile data enabled and stay-awake disabled."
+  },
+  "evidence_files": [
+    "/tmp/nka-registration-photo.png",
+    "/tmp/nka-offline-save.png",
+    "/tmp/nka-save-result.png"
+  ],
+  "acceptance": "CP-119 remains PARTIAL. Existing API E2E and current-source APK evidence remain valid. Mobile offline outbox persistence and reconnect photo sync are still unverified."
+}

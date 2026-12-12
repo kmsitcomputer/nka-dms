@@ -1,0 +1,24 @@
+{
+  "base": "https://nkadms.kmsit.localhost",
+  "writes": 0,
+  "checks": [
+    {
+      "name": "price_history_panel",
+      "pass": true
+    },
+    {
+      "name": "edit_price_and_scheduled_effective_controls",
+      "pass": true
+    }
+  ],
+  "historyText": "RIWAYAT VERSI HARGA\n\nSari Asem Jawa 250 ml\n\nUJ-SAJ-250\n\nINIT-UJ-SAJ-250\nHarga berlaku\n\nRp 5.125 / PCS · Rp 123.000 / karton\n\nBerlaku 5/12/2026, 12.15.38 · 24 PCS/karton",
+  "scheduleVisible": true,
+  "qtyPerCarton": "24",
+  "pricePcs": "5125",
+  "priceCarton": "123000",
+  "errors": [],
+  "currentCatalogRows": 26,
+  "scheduleInput": "2027-01-01T10:00",
+  "noSubmit": true,
+  "pass": true
+}

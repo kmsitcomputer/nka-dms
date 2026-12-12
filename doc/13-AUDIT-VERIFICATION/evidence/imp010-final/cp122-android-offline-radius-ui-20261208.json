@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-08T21:15:00+07:00",
+  "checkpoint": "CP-122",
+  "platform": "Android API 37 AVD, source-current Debug APK",
+  "build": {
+    "apkSha256": "44954d9b6140ac497190789c1ea0b3743219e35b1622574a1129f5b6308c0c2e",
+    "package": "com.niaga.kitaabadi.dms",
+    "apiBinarySha256": "3155c99ea6e33f01f270178e4bf2409dca0ca2e55dff68b667bd53ed074677b6"
+  },
+  "environment": "Authenticated Sales app using isolated Android AVD local SQLite. Network disabled; no sync request or server business write was made in this scenario.",
+  "configuration": {
+    "sqliteKey": "gps_validation_radius_meters",
+    "radiusMeters": 100,
+    "serverTimestampKey": "gps_validation_radius_server_time",
+    "serverTimestamp": "2026-12-08T13:59:31.421968219Z",
+    "customer": "Toko KMS",
+    "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca"
+  },
+  "outsideRadius": {
+    "deviceMockLocation": { "latitude": 0.0002, "longitude": 0.0002, "accuracyMeters": 5 },
+    "withoutReason": "Native form returned the outside-radius validation message requiring an explanation; no additional outbox row was created.",
+    "message": "Lokasi sekitar 11957869 m dari pelanggan, di luar radius 100 m. Isi alasan agar kunjungan dapat dicatat."
+  },
+  "offlineQueue": {
+    "network": "Active default network: none",
+    "reasonEntered": "Jalan dialihkan uji radius",
+    "sqliteTable": "sync_outbox",
+    "rowCount": 1,
+    "entityType": "visit",
+    "status": "pending",
+    "attempts": 0,
+    "payload": {
+      "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca",
+      "latitude": 0.0002,
+      "longitude": 0.0002,
+      "accuracy": 5,
+      "gpsWarningReason": "Jalan dialihkan uji radius",
+      "visitedAt": "2026-12-08T14:06:52.833Z"
+    }
+  },
+  "freshness": "Server timestamp is persisted with cached policy. No freshness threshold is defined by locked policy, so no threshold was imposed.",
+  "result": "Verified Android offline cached-radius policy, mandatory reason prompt outside 100 m, and local reason-bearing visit enqueue. Existing radius is observed DEV configuration, not a newly selected business value."
+}

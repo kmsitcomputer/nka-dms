@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "environment": "NKA-DMS DEV PostgreSQL docker-postgres-1 / nka_dms",
+  "userAuthorization": "Owner instructed hard-delete of QA SKU and its related test data in DEV.",
+  "found": {
+    "qaProducts": 0,
+    "qaBrands": [
+      { "id": "533ff445-2445-4eab-81df-8dc220bf9592", "name": "QA Codex correction 20261204164256", "productReferences": 0 }
+    ],
+    "qaCategories": [
+      { "id": "4265f2ef-6aec-497e-8a18-156aebe1c091", "name": "QA Codex 20261204164256", "productReferences": 0, "childReferences": 0 }
+    ]
+  },
+  "action": "Deleted only these exact synthetic QA taxonomy rows after asserting their identity and zero foreign-key references.",
+  "after": { "qaProducts": 0, "qaBrands": 0, "qaCategories": 0 },
+  "scopeLimit": "This records QA-named product/brand/category rows; test accounts explicitly requested by Owner were retained."
+}

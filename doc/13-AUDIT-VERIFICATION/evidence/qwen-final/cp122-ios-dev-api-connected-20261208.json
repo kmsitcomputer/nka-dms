@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "environment": "iOS 26.5 iPhone 17 Pro simulator; NKA DEV API only; local KMSITRouting SSH forwards remain read-only",
+  "change": "scripts/mobile/build-ios-simulator.sh default EXPO_PUBLIC_API_URL changed from http://127.0.0.1:19080 to http://localhost:19080. The former loopback addressed the simulator itself.",
+  "build": "Release simulator build succeeded; bundle URL inspection confirms localhost:19080 present and 127.0.0.1:19080 / localhost:19081 absent.",
+  "artifact": {
+    "appExecutableSha256": "8fcb9387afbd8fc1972d8289972595a652f61f18a93057651f4c016e039b681b",
+    "mainJsBundleSha256": "c6a2416808614c1c72b293633fd554efb4e2bf881390773a684d2563cb50474a"
+  },
+  "runtimeEvidence": {
+    "apiReadyz": 200,
+    "appLaunched": true,
+    "devApiRequests": {
+      "authMe": 200,
+      "salesDashboard": 200,
+      "customersMap": 200,
+      "syncBootstrap": 200
+    },
+    "screenshot": "cp122-ios-dev-api-connected-20261208.png"
+  },
+  "routing": "Previously verified current DEV routing API returns OSRM GeoJSON LineString via KMSITRouting. This build verifies native simulator to DEV API connectivity only; route planning and native visit capture were not exercised in this run.",
+  "businessDataMutation": false,
+  "testData": {
+    "offlineOutboxRows": 0,
+    "customerFormSubmitted": false
+  }
+}

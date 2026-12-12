@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-05",
+  "scope": "Android DEV registration gallery picker and map runtime probe",
+  "device": "Android Emulator API 37 (emulator-5556)",
+  "application": "com.niaga.kitaabadi.dms",
+  "apkSha256": "0d3861469fed46f2b6e32ac5c3f7c3f039e30bf985d757a605352ace27f84a2b",
+  "installedBaseApkMatchesBuild": true,
+  "actions": {
+    "openRegistration": "PASS; Sales > Menu > Registrasi warung",
+    "map": "MapLibre/OpenFreeMap rendered map tiles and location marker; screenshot captured. Full visual/product acceptance not claimed.",
+    "galleryPicker": "PASS; Android system document picker opened and displayed QA product image",
+    "photoSelectionPreview": "PASS; selected official UJ-SKH-250 QA asset and native form showed image preview",
+    "customerSave": "NOT_RUN; intentionally not submitted; no customer or media API record created",
+    "offlineOutboxReconnect": "NOT_RUN"
+  },
+  "tileStyleHttpStatus": 200,
+  "evidenceScreenshots": [
+    "android-customer-registration-map-runtime-20261205.png",
+    "android-customer-registration-gallery-preview-20261205.png"
+  ],
+  "fixture": "doc/08-IMPLEMENTATION/master-data/NKA-PRODUCT-MASTER-001/official-photos/UJ-SKH-250.png copied to emulator DCIM for picker QA only",
+  "limitations": [
+    "The registration image upload/save path, offline outbox sync and reconnect remain unverified. This does not close CP-119."
+  ]
+}

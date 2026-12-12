@@ -1,0 +1,60 @@
+{
+  "checkpoint": "CP-125",
+  "date": "2026-12-09",
+  "scope": "Android OS JobScheduler headless synchronization for one offline BIOP record on isolated cloned DEV",
+  "remediation": {
+    "rootCause": "On headless cold start, Expo BackgroundTaskConsumer re-registered the task while its WorkManager job was RUNNING; registration unconditionally replaced the unique worker and canceled its own execution.",
+    "change": "Backported Expo's live WorkInfo selection fix and added a registration guard: keep the existing RUNNING/ENQUEUED unique worker instead of replacing it. Added non-sensitive stage diagnostics (task start, SecureStore read start/completion, sync start/completion).",
+    "reference": "Expo PR #51442: https://github.com/expo/expo/pull/51442",
+    "patch": "scripts/patch-expo-background-task-self-cancel.py"
+  },
+  "unitTests": {
+    "command": "ANDROID_HOME=/Volumes/Data/Developer/Android/Sdk ANDROID_SDK_ROOT=/Volumes/Data/Developer/Android/Sdk PATH=/tmp/nka-tool-bin:$PATH ./gradlew :expo-background-task:testDebugUnitTest",
+    "result": "BUILD SUCCESSFUL; 7 unit tests, 0 failures, 0 errors",
+    "report": "node_modules/expo-background-task/android/build/test-results/testDebugUnitTest/TEST-expo.modules.backgroundtask.SelectCurrentWorkInfoTest.xml"
+  },
+  "runtime": {
+    "device": "isolated Android API 37 emulator-5558",
+    "network": "Wi-Fi enabled; Android reported active default network before execution; worker required CONNECTIVITY",
+    "apk": {
+      "path": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+      "sha256": "a801fc72e21479b76865a66292e4fb048ab989a802dd87ff1b6fe764f2e80be1",
+      "installedBinarySha256": "a801fc72e21479b76865a66292e4fb048ab989a802dd87ff1b6fe764f2e80be1",
+      "apiBase": "http://10.0.2.2:19081",
+      "target": "disposable cloned DEV"
+    },
+    "trigger": "adb shell cmd jobscheduler run -f -u 0 com.niaga.kitaabadi.dms 11; app was headless before execution",
+    "headlessLog": [
+      "22:24:03 BackgroundTaskWork started; task nka-offline-sync executed without self-cancellation",
+      "22:24:04 [NKA-BG-SYNC] task-start; session read completed; sync started",
+      "22:25:30 [NKA-BG-SYNC] finished sent=1 failed=0 conflicts=0",
+      "22:25:30 BackgroundTaskScheduler: Task successfully finished"
+    ],
+    "api": [
+      "202 accepted POST /api/v1/sync/push",
+      "200 GET /api/v1/sync/changes"
+    ],
+    "canonicalCloneDatabase": {
+      "database": "nka_imp010_continue_20261208",
+      "expense": {
+        "id": "9cff8b42-9a72-4fc6-8e17-199d80f24dbd",
+        "description": "CP125_BG_ONLY_DIAG_2115",
+        "amountIdr": 42000,
+        "status": "pending"
+      },
+      "syncOutbox": {
+        "entityType": "biop",
+        "status": "applied",
+        "idempotencyKey": "biop-1796825650231-ozkimkfox5"
+      },
+      "audit": "biop.offline_applied references the same BIOP expense ID"
+    },
+    "uiEvidence": "The app sync screen displayed BIOP entries as synced/server: applied; screenshot cp125-android-background-biop-applied-20261209.png. The exact new QA marker is independently matched in the cloned DEV database and the headless JS completion reports sent=1.",
+    "productionOrPrimaryDevMutation": false
+  },
+  "remaining": [
+    "Cross-entity dependency lifecycle coverage (remaining sale, customer, manifest, and return cases where existing coverage is incomplete).",
+    "iOS OS-triggered background execution is not evidenced; Owner-confirmed iOS foreground photo/visit sync is retained and was not repeated."
+  ],
+  "status": "PARTIAL"
+}

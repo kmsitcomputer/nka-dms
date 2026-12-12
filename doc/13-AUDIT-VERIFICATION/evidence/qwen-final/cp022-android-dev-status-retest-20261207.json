@@ -1,0 +1,15 @@
+{
+  "checkpoint": "CP-022",
+  "date": "2026-12-07",
+  "environment": "isolated Android AVD NKA-CP022-Isolated-20261206 against canonical DEV API at 127.0.0.1:19080",
+  "actions": [
+    "Installed current Android release APK; SHA-256 ef580a30821425565585e40ecfc0eb8b9b1164112be7813beed6bfa5526a3fab.",
+    "Authenticated Central UI and opened native product management. 26 official SKU cards rendered with photos, PCS/carton prices, edit, activate/deactivate, price history, and photo actions. Screenshot: cp022-android-dev-status-retest-20261207-products.png.",
+    "Created temporary inactive QA-CP022-ANDROID-20261207 in DEV and attached a product packshot to meet the activation prerequisite. The fixture was created by API because UI status navigation could not be completed in this run; no status transition was submitted.",
+    "Android product catalog view rendered Network request failed during the later navigation/session. Screenshot: cp022-android-dev-status-retest-20261207-catalog-error.png. This run therefore does not provide a catalog inclusion/exclusion result or status-transition PASS.",
+    "Direct authenticated DEV checks returned HTTP 200 for GET /api/v1/products and GET /api/v1/pricing/catalog. This confirms backend response, but does not explain the transient client failure.",
+    "Removed the exact temporary QA product, its price row, INIT version, photo link, and the exact temporary media blob after confirming no stock or transaction references. Post-cleanup product, price, version, and photo-link counts are zero. Existing packshot and official products were preserved."
+  ],
+  "result": "PARTIAL retained. Product management UI is present and loads; Android status controls, duplicate rejection, catalog exclusion, and full client permission parity remain unverified. Investigate transient client/session/API failure before recording Android catalog acceptance.",
+  "non_regression": "No official product, price, stock, sale, or owner photo was changed. The isolated AVD and injected gallery file were shut down/removed."
+}

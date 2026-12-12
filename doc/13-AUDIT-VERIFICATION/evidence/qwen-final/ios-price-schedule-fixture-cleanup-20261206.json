@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-06",
+  "environment": "DEV PostgreSQL docker-postgres-1 / nka_dms; iOS Simulator NKA-DMS-CP134-20261206",
+  "fixture": {
+    "sku": "QA-IOS-SCHEDULE-20261206",
+    "productId": "f6b8966f-52e9-4140-a2a3-3bd29ffea3b3",
+    "active": false,
+    "name": "QA%20Scheduled%20Product"
+  },
+  "preflight": "Verified product identity and inactive status. Dynamically checked every FK referencing products, excluding product_prices, and found no referenced rows. Verified no sales_transactions referenced the fixture price version.",
+  "cleanup": [
+    "Deleted the fixture product_prices row",
+    "Deleted the fixture products row",
+    "Deleted INIT-QA-IOS-SCHEDULE-20261206 because no product_prices or sales_transactions referenced it"
+  ],
+  "postcondition": {
+    "productsBySku": 0,
+    "pricesByProductId": 0,
+    "priceVersionsByCode": 0
+  },
+  "uiTest": "No scheduled price submission was performed from iOS. The simulator remained on the catalog list, and this cleanup is not iOS price-scheduling acceptance evidence.",
+  "result": "QA fixture fully removed; no acceptance status inferred."
+}

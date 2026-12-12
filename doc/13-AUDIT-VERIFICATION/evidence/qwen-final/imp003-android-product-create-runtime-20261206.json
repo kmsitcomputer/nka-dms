@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-06",
+  "environment": {"device": "Android emulator-5556", "role": "CENTRAL", "api": "DEV", "route": "/product-management"},
+  "operation": "Created an inactive QA-only product through the native Android create form; selected existing Ultra Jaya and Susu UHT taxonomy; entered 24 PCS/carton and carton price Rp12,000.",
+  "ui": {"pcsPerCarton": 24, "pricePcsPreview": 500, "priceCarton": 12000, "screenshot": "android-central-product-create-preview-20261206.png"},
+  "databaseBeforeCleanup": {"sku": "QA-ANDROID-CREATE-20261206", "productId": "f06d1d80-5169-43da-afb2-3712ca70a5d4", "active": false, "priceVersion": "INIT-QA-ANDROID-CREATE-20261206", "priceRows": 1, "pricePcs": 500, "priceCarton": 12000, "businessTransactionOrStockReferences": 0},
+  "cleanup": {"preflightedBusinessForeignKeys": true, "productRowsAfter": 0, "priceRowsAfter": 0, "versionRowsAfter": 0},
+  "limits": ["Does not establish mobile workflow parity across roles/platforms.", "Create form had no photo selected; this QA product was inactive and removed after verification."]
+}

@@ -1,0 +1,21 @@
+{
+  "checkpoint": "CP-142",
+  "date": "2026-12-09",
+  "change": "Concurrent calls from foreground lifecycle and manual sync now share the same in-flight synchronizeOfflineData promise; the gate clears on either resolve or reject so a later retry can run. An authenticated cold launch while AppState is already active also attempts sync, in addition to foreground transition events.",
+  "verification": {
+    "command": "tsc --noEmit -p apps/mobile/tsconfig.json",
+    "result": "PASS"
+  },
+  "scope": "Source/type verification only. Android network state and app session were not changed; no device lifecycle or reconnect acceptance is claimed.",
+  "remaining": [
+    "Exercise actual background/foreground transitions on Android and iOS.",
+    "Verify offline to online retry, failure recovery, and resulting local/server statuses on each platform."
+  ],
+  "status": "PARTIAL",
+  "owner_followup_2026_12_11": {
+    "evidenceType": "Owner-confirmed test report in conversation; no simulator artifact or backend log is claimed",
+    "platform": "Android",
+    "confirmed": "Connectivity restoration automatically retried synchronization without reopening the app, with data retained across network loss and manual/reopen recovery also verified. See cp133-android-offline-owner-confirmed-20261211.json for the full reported scenario list.",
+    "remaining": "No matching iOS background/foreground and reconnect lifecycle confirmation is available in the current evidence."
+  }
+}

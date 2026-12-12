@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-06",
+  "scope": "Attempt to continue CP-022 native iOS product edit acceptance in isolated iPhone 17 Pro simulator; no owner simulator used",
+  "device": "FA929BE3-3453-492E-8634-B5C2FF6A7288, iOS 26.5, created for isolated testing",
+  "build": {
+    "workspace": "apps/mobile/ios/NKADMS.xcworkspace",
+    "scheme": "nkadms",
+    "result": "Xcode BUILD SUCCEEDED",
+    "configuration": "Debug iphonesimulator; current working source",
+    "signing": "Ad-hoc signed for the simulator with NKADMS.entitlements to allow SecureStore"
+  },
+  "deviceState": "Simulator was erased and booted from a clean isolated state. Boot status finished after iOS first-boot migrations. Simulator Home screen rendered and the NKA DMS app icon was installed.",
+  "observations": [
+    "simctl install completed and get_app_container confirmed the app bundle is installed.",
+    "Launching NKA DMS using simctl and Maestro both failed with FBSOpenApplicationServiceErrorDomain code 1: device denied launch by SBMainWorkspace.",
+    "Launching com.apple.Preferences through simctl succeeded on the same simulator, so this observation isolates launch failure to the NKA DMS app or its registration/signing state, not a global inability to launch apps.",
+    "Home screen screenshot: ios-simulator-product-edit-launch-denied-20261206.png."
+  ],
+  "result": "No iOS product edit UI runtime acceptance is claimed. Native edit submission remains unverified and CP-022 remains PARTIAL.",
+  "limitations": [
+    "No test fixture was present during this iOS attempt.",
+    "No user simulator/device, production system, product or stock data was changed.",
+    "Owner-confirmed iOS taxonomy and photo-upload tests were not repeated."
+  ]
+}

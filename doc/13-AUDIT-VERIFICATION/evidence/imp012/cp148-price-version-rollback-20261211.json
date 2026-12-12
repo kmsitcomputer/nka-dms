@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-148",
+  "test": "TestCreatePriceVersionRollsBackHeaderAndEarlierItemsOnInvalidLaterItem",
+  "scope": "Canonical pricing API transaction atomicity",
+  "database": {
+    "name": "nka_test_cp148_price_rollback_20261211",
+    "source": "isolated disposable clone of DEV",
+    "schema_version": 23,
+    "production_used": false,
+    "tagged_fixture_rows_after_test": 0,
+    "database_dropped": true,
+    "database_absence_verified": true
+  },
+  "request": {
+    "version_header": "new version with unique test code",
+    "first_item": "valid price (12 PCS/carton, PCS price Rp1,000, carton Rp12,000)",
+    "second_item": "invalid PCS price inconsistent with carton price"
+  },
+  "result": {
+    "http_status": 400,
+    "version_headers_after_rollback": 0,
+    "price_rows_after_rollback": 0,
+    "assertion": "The earlier valid item and newly inserted version header were rolled back with the invalid later item."
+  },
+  "scope_limit": "This verifies rollback for invalid later pricing items only; CP-148 remains PARTIAL for other pricing/effective-date races and broader API atomicity/concurrency cases."
+}

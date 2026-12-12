@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-05T08:34:56.531825+00:00",
+  "environment": "DEV only",
+  "role": "SALES",
+  "checks": [
+    {
+      "name": "login",
+      "status": 200
+    },
+    {
+      "name": "auth-me",
+      "status": 200
+    },
+    {
+      "name": "customers-list",
+      "status": 200,
+      "count": 1,
+      "pickerFieldsPresent": true
+    },
+    {
+      "name": "pricing-catalog",
+      "status": 200,
+      "count": 4,
+      "pickerFieldsPresent": true
+    }
+  ],
+  "writes": 0,
+  "transactionsSubmitted": 0
+}

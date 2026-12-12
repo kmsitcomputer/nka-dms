@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-09T12:53:42+07:00",
+  "checkpoint": "CP-127",
+  "environment": "Disposable cloned DEV database nka_imp010_continue_20261208 through current-binary clone API on 127.0.0.1:19081; primary DEV and production untouched",
+  "apiBinarySHA256": "029c7ca5912558a29598eb0873ab32e4fa53dfb725437fa38a0beaf3152c8d04",
+  "entityType": "return",
+  "parallelRequests": 2,
+  "sameIdempotencyKeyAndPayload": true,
+  "responses": [
+    { "httpStatus": 202, "status": "already_queued" },
+    { "httpStatus": 202, "status": "applied" }
+  ],
+  "canonicalResult": {
+    "returnRows": 1,
+    "syncOutboxRows": 1,
+    "changesFeedRows": 1,
+    "changesFeedStatus": "applied"
+  },
+  "cleanup": {
+    "exactQaReturnDeleted": true,
+    "exactOutboxRowDeleted": true,
+    "dedicatedSyncDeviceDeleted": true,
+    "postCleanupCounts": { "syncOutbox": 0, "returnRequests": 0, "syncDevices": 0 }
+  },
+  "result": "PASS for two concurrent same-key offline return requests: one canonical return and one applied outbox entry were committed; the duplicate was recognized as already_queued. This closes the tested concurrent same-payload retry lane only; other entity types and OS background lifecycle remain open."
+}

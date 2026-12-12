@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-133",
+  "scope": "Diagnose current mobile catalog photo visibility without changing product data.",
+  "runtime": {
+    "androidDevice": "emulator-5554 (Android API 37 x86_64)",
+    "build": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "apiBase": "http://10.0.2.2:19080 (canonical DEV API through Android emulator host bridge)",
+    "apkSha256": "99ca5671d320e09d9910bf27d4afef0dbb880bb8cbb29547003fbb9e93a005d6",
+    "installedBaseApkSha256": "99ca5671d320e09d9910bf27d4afef0dbb880bb8cbb29547003fbb9e93a005d6",
+    "roleShown": "WAREHOUSE · TST1",
+    "observed": "Authenticated product catalog rendered actual product photos and canonical PCS/carton prices; no transaction or product mutation was performed.",
+    "screenshot": {
+      "path": "cp133-android-products-photos-main-dev-20261210.png",
+      "sha256": "a200ad312babc45d5faf91dfd0cb990ec1999e8659d69991171c95b9f629d35b"
+    }
+  },
+  "apiComparison": {
+    "canonicalDev": {
+      "base": "http://127.0.0.1:19080",
+      "catalogCount": 26,
+      "catalogItemsWithPhotoFileId": 26,
+      "firstTwoPhotoDownloads": [
+        { "sku": "UJ-SAJ-250", "httpStatus": 200, "contentType": "image/png", "signature": "89504e470d0a1a0a" },
+        { "sku": "UJ-SKH-250", "httpStatus": 200, "contentType": "image/png", "signature": "89504e470d0a1a0a" }
+      ]
+    },
+    "isolatedClone": {
+      "base": "http://127.0.0.1:19081",
+      "catalogCount": 26,
+      "catalogItemsWithPhotoFileId": 26,
+      "firstTwoPhotoDownloads": [
+        { "sku": "UJ-SAJ-250", "httpStatus": 404 },
+        { "sku": "UJ-SKH-250", "httpStatus": 404 }
+      ],
+      "containerMediaMountCount": 0
+    }
+  },
+  "iOS": {
+    "simulator": "iPhone 17 Pro, iOS 26.5",
+    "freshReleaseBuildInstalled": true,
+    "configuredApiBase": "http://localhost:19080",
+    "build": {
+      "configuration": "Release iphonesimulator",
+      "result": "xcodebuild succeeded; installed and launched on FA929BE3-3453-492E-8634-B5C2FF6A7288",
+      "executableSha256": "305f313df6a704cc76c2fdf9100647f3a8a75703a06ba981494ed4ef9d0e16f6",
+      "installedExecutableSha256": "305f313df6a704cc76c2fdf9100647f3a8a75703a06ba981494ed4ef9d0e16f6",
+      "installedBinaryMatchesBuild": true,
+      "podsProjectRepair": "MapLibre SPM package reference UUID collision repaired in Podfile; pod install and xcodebuild -project Pods/Pods.xcodeproj -list succeeded."
+    },
+    "observedSession": "The simulator initially retained a token from isolated clone DEV; after simulator keychain reset the rebuilt app returned to login. Release login screen is visible. Automated credential entry did not complete, so catalog photo runtime was not authenticated.",
+    "screenshot": {
+      "path": "cp133-ios-release-login-current-dev-20261210.png",
+      "sha256": "7bb81162e4ed9c6a8cb729ae8d679fa17905d877168d13229f3fe1f40d5e6aa5"
+    },
+    "priorAuthenticatedPhotoRuntime": {
+      "date": "2026-12-05",
+      "role": "PARTNER · TST1",
+      "observation": "26 active products with product photos and prices rendered in the iPhone 17 Pro simulator before the Expo Image renderer update.",
+      "evidence": "../codex-final/ios-source-current-document-picker-runtime-20261205.json and ../codex-final/ios-source-current-partner-catalog-20261205.png"
+    },
+    "freshAuthenticationBlocker": "No valid Apple code-sign identities are installed on this Mac; Expo SecureStore fresh-login persistence is documented as blocked by missing keychain entitlement in the locally unsigned simulator build (evidence/codex-final/ios-source-current-document-picker-runtime-20261205.json).",
+    "photoRuntime": "NOT_VERIFIED"
+  },
+  "conclusion": "The isolated clone DEV on port 19081 has no media mount: its catalog still references 26 photos but file downloads return 404. Canonical DEV on port 19080 serves the photo files and the current Android Release catalog renders them. Mobile catalog images now use Expo Image 2.0.7 to render transparent RGBA product photos consistently. The current iOS Release build is installed and launches to login, but authenticated iOS photo rendering is still unverified.",
+  "businessDataChanged": false,
+  "checkpointStatus": "PARTIAL; broader six-role and iOS runtime/design acceptance remain open."
+}

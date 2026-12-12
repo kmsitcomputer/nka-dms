@@ -1,0 +1,43 @@
+{
+  "recorded_at_local": "2026-12-11T02:00+0700",
+  "checkpoint": "CP-148",
+  "test": "TestConcurrentShipmentReceiptsApplyBranchStockOnce",
+  "result": "PASS",
+  "database": {
+    "name": "nka_test_cp148_receipt_race_20261211",
+    "schema_version": 23,
+    "isolated_dev_clone": true,
+    "dropped": true,
+    "absence_verified": true
+  },
+  "scenario": {
+    "parallel_receive_requests": 2,
+    "shipment_quantity_pcs": 5,
+    "expected_branch_stock_pcs": 5
+  },
+  "assertions": {
+    "http_statuses": [
+      200,
+      400
+    ],
+    "received_status": "received",
+    "branch_receipt_rows": 1,
+    "receipt_stock_movement_rows": 1,
+    "final_branch_balance_pcs": 5,
+    "fixture_prefix_counts_before_drop": {
+      "companies": 0,
+      "branches": 0,
+      "users": 0,
+      "products": 0,
+      "distribution_requests": 0,
+      "distribution_shipments": 0
+    }
+  },
+  "canonical_dev_business_data_changed": false,
+  "production_changed": false,
+  "remaining_gaps": [
+    "Additional manifest/distribution atomicity edges",
+    "Accepted-client sync conflict resolution and races",
+    "Other pricing/effective-date races; CP-148 remains PARTIAL"
+  ]
+}

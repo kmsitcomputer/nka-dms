@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-06",
+  "environment": "DEV host, npm 11.19.1, node v24.22.2, npm workspaces apps/web apps/mobile packages/*",
+  "action": "Removed unused direct dependency query-string@^7.1.3 from apps/mobile/package.json. Verified no import of query-string/queryString anywhere in apps/web/src, apps/mobile/src or packages. No Expo or other version was changed and npm audit fix --force was NOT run.",
+  "before": {
+    "info": 0,
+    "low": 0,
+    "moderate": 36,
+    "high": 7,
+    "critical": 1,
+    "total": 44
+  },
+  "after": {
+    "info": 0,
+    "low": 0,
+    "moderate": 36,
+    "high": 5,
+    "critical": 1,
+    "total": 42
+  },
+  "removedPackages": [
+    "decode-uri-component",
+    "query-string"
+  ],
+  "addedPackages": [],
+  "criticalHighBefore": {
+    "@expo/cli": {
+      "severity": "high",
+      "range": "<=0.0.0-canary-20231123-1b19f96-4 || 0.0.1-canary-20231125-d600e44 - 56.0.2",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@xmldom/xmldom": {
+      "severity": "high",
+      "range": "<=0.8.14",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "cacache": {
+      "severity": "high",
+      "range": "14.0.0 - 20.0.2",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "decode-uri-component": {
+      "severity": "high",
+      "range": "<=0.5.0",
+      "direct": false,
+      "fix": {
+        "name": "query-string",
+        "version": "10.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "image-size": {
+      "severity": "high",
+      "range": "0.6.3 - 2.0.2",
+      "direct": false,
+      "fix": true
+    },
+    "postcss": {
+      "severity": "high",
+      "range": "<=8.5.22",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "query-string": {
+      "severity": "high",
+      "range": "5.0.0 - 9.4.1",
+      "direct": true,
+      "fix": {
+        "name": "query-string",
+        "version": "10.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "tar": {
+      "severity": "critical",
+      "range": "<=8.0.1",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "criticalHighAfter": {
+    "@expo/cli": {
+      "severity": "high",
+      "range": "<=0.0.0-canary-20231123-1b19f96-4 || 0.0.1-canary-20231125-d600e44 - 56.0.2",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "@xmldom/xmldom": {
+      "severity": "high",
+      "range": "<=0.8.14",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "cacache": {
+      "severity": "high",
+      "range": "14.0.0 - 20.0.2",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "image-size": {
+      "severity": "high",
+      "range": "0.6.3 - 2.0.2",
+      "direct": false,
+      "fix": true
+    },
+    "postcss": {
+      "severity": "high",
+      "range": "<=8.5.22",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "tar": {
+      "severity": "critical",
+      "range": "<=8.0.1",
+      "direct": false,
+      "fix": {
+        "name": "expo",
+        "version": "58.1.1",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "regressionChecks": {
+    "web_tsc_b": "PASS",
+    "web_vite_build": "PASS (single 2.66 MB JS chunk, gzip 792 kB; Vite chunk-size warning noted as an open performance item)",
+    "go_test": "PASS",
+    "go_build_vet": "PASS"
+  },
+  "remainingBlocker": "The single critical (tar <=8.0.1) and 4 of the 5 remaining highs are transitive under expo and only fixable by the Expo 52 to 58 semver-major upgrade, which the mandate forbids without a proven compatibility need. Each needs reachability analysis before Owner decides."
+}

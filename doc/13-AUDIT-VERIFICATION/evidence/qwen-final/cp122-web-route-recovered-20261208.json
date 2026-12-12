@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-08",
+  "environment": "isolated headless Chromium session against NKA DEV vhost https://nkadms.kmsit.localhost; Sales test account; simulated browser geolocation; KMSITRouting over read-only SSH forwards",
+  "beforeRecovery": "DEV API had 502 connect refused because the local SSH forward listeners on 15000-15002 were absent.",
+  "recovery": "Started local SSH forwarding only to the already healthy KMSITRouting gateway and OSRM car/motorcycle containers; no remote service/configuration was modified.",
+  "routingCapabilities": {
+    "http": 200,
+    "status": "configured",
+    "provider": "KMSITRouting"
+  },
+  "webAction": "Sales map → use current GPS → select Toko KMS → Rute berurutan",
+  "directions": {
+    "http": 200,
+    "profile": "motorcycle",
+    "geometryType": "LineString",
+    "coordinateCount": 2,
+    "distanceMeters": 0.8,
+    "durationSeconds": 0.1
+  },
+  "ui": {
+    "routeSummary": [
+      "Rute berurutan",
+      "0.0 km · 0 menit"
+    ],
+    "geometryErrorVisible": false
+  },
+  "limitations": "The current simulated GPS and Toko KMS are almost colocated; OSRM snaps the points to a 0.8 m road segment, so the line visually overlaps markers and the previous summary rounded to 0.0 km. Initial browser tile requests logged transient OpenFreeMap fetch failures; the final current-source screenshot visibly renders Bandung street tiles and labels. Directions and UI result succeeded. This verifies Web route action and KMSITRouting geometry only; visit/check-in and mobile offline acceptance are not covered.",
+  "businessDataMutation": false
+}

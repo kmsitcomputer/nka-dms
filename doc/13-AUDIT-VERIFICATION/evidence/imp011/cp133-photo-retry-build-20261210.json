@@ -1,0 +1,24 @@
+{
+  "checkpoint": "CP-133",
+  "imp": "IMP-011",
+  "date": "2026-12-10",
+  "scope": "Shared native product-photo renderer used in catalog, sales POS, partner orders and dashboard product cards",
+  "implementation": {
+    "source": "apps/mobile/src/ui/ProductImage.tsx",
+    "network_retries": 2,
+    "retry_delays_ms": [350, 900],
+    "cache_key_changes_per_attempt": true,
+    "manual_retry_after_failure": true,
+    "canonical_authenticated_media_url_unchanged": true
+  },
+  "verification": {
+    "mobile_typescript": "PASS",
+    "android_metro_export": "PASS",
+    "android_bundle_sha256": "7c3594e25790ef9a91aa2d21acffa7f2079a8c3a3a014daf691b5e545952839b",
+    "ios_metro_export": "PASS",
+    "ios_bundle_sha256": "10d9a1ae82bdcaff1588c8aa7fc511b2f6ac92f3b7de77901d1c5ccf4260fe5b",
+    "simulator_install_or_navigation": "NOT PERFORMED to preserve active simulator session",
+    "ios_latest_source_photo_page_visual": "NOT VERIFIED"
+  },
+  "acceptance": "Retry behavior is source/bundle verified. This does not prove the latest iOS app displays catalog photos; CP-133 remains PARTIAL."
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-149",
+  "scope": "Handler-derived OpenAPI contract for employee list, create, detail, update, history, activation, deactivation, password reset, role assignment, and branch transfer operations",
+  "source_handlers": "apps/api/internal/server/org_handlers.go: listEmployees, createEmployee, getEmployee, updateEmployee, employeeHistory",
+  "changes": [
+    "Documented employee list fields including nullable branchId and roleCodes.",
+    "Documented create required fields, optional email/phone/branchId, role codes, and {id,userId} result.",
+    "Documented employee detail response for GET and PATCH.",
+    "Documented history branchTransfers and auditEvents, including the nullable empty-array behavior observed in source.",
+    "Documented activation/deactivation state result and deactivation session-revocation behavior.",
+    "Documented temporary-password reset result and next-login password-change requirement.",
+    "Documented role assignment result and Central-only employee transfer result."
+  ],
+  "validation": {
+    "yaml_parser": "PASS",
+    "focused_schema_assertions": "13/13 PASS across employee resource and lifecycle operations",
+    "source_openapi_route_coverage": "195/195; 0 missing",
+    "redocly_cli": "valid, 0 errors, 3 warnings",
+    "warnings": [
+      "OpenAPI info license metadata absent",
+      "Pre-existing ambiguous path overlap: /products/{id}/photos and /products/brands/{id}",
+      "Pre-existing ambiguous path overlap: /products/{id}/photos and /products/categories/{id}"
+    ],
+    "runtime_business_data_changed": false,
+    "api_runtime_changed": false
+  },
+  "remaining": "Other operations still have generic or incomplete success-response schemas; CP-149 remains PARTIAL."
+}

@@ -1,0 +1,97 @@
+{
+  "sku": "TST-MEDIA-BE1A485770",
+  "digest": "badf360f4031d861c1eb97b04903c9e7f7201eba1ccab43971186e31825c11a5",
+  "checks": [
+    {
+      "check": "first upload accepted",
+      "pass": true,
+      "detail": 201
+    },
+    {
+      "check": "second identical upload answered 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "check": "second upload flagged deduplicated",
+      "pass": true,
+      "detail": {
+        "deduplicated": true,
+        "fileId": "3506f978-494f-4fb3-81a6-8f60376d8905",
+        "id": "16a25693-9220-4681-8d79-afb967b601cf",
+        "sortOrder": 0
+      }
+    },
+    {
+      "check": "second upload reused the same file",
+      "pass": true,
+      "detail": {
+        "first": {
+          "fileId": "3506f978-494f-4fb3-81a6-8f60376d8905",
+          "id": "16a25693-9220-4681-8d79-afb967b601cf",
+          "sortOrder": 0
+        },
+        "second": {
+          "deduplicated": true,
+          "fileId": "3506f978-494f-4fb3-81a6-8f60376d8905",
+          "id": "16a25693-9220-4681-8d79-afb967b601cf",
+          "sortOrder": 0
+        }
+      }
+    },
+    {
+      "check": "exactly one photo link",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "photo exposes sha256",
+      "pass": true,
+      "detail": "badf360f4031d861c1eb97b04903c9e7f7201eba1ccab43971186e31825c11a5"
+    },
+    {
+      "check": "db has one link row",
+      "pass": true,
+      "detail": [
+        "1"
+      ]
+    },
+    {
+      "check": "db has one files row for the digest",
+      "pass": true,
+      "detail": [
+        "1"
+      ]
+    },
+    {
+      "check": "one blob on disk",
+      "pass": true,
+      "detail": [
+        "/data/media/3506f978-494f-4fb3-81a6-8f60376d8905"
+      ]
+    },
+    {
+      "check": "different image still accepted as new photo",
+      "pass": true,
+      "detail": 201
+    },
+    {
+      "check": "different image has its own digest",
+      "pass": true,
+      "detail": {
+        "fileId": "175cfbc0-2366-4861-a4cb-139bb096a41d",
+        "id": "bebe6179-1125-4283-93aa-697b7b531ec8",
+        "sortOrder": 0
+      }
+    },
+    {
+      "check": "fixture removed",
+      "pass": true,
+      "detail": [
+        "0"
+      ]
+    }
+  ],
+  "failures": [],
+  "result": "PASS"
+}

@@ -1,0 +1,59 @@
+{
+  "executionId": "NKA-AMENDMENT-SALES-RETAIL-MANIFEST-001",
+  "capturedAt": "2026-12-11",
+  "scope": "Authenticated Sales Retail Manifest page read-only UI inspection; form was opened but never submitted.",
+  "source": {
+    "gitHead": "0145867b8e772cd9d6885e13f7e727a0dc86dea9",
+    "workingTreeDirty": true,
+    "apiAndWeb": "existing DEV deployment; no image rebuild in this focused inspection"
+  },
+  "web": {
+    "platform": "Web Chromium against local DEV HTTPS",
+    "role": "SALES_RETAIL",
+    "login": "PASS",
+    "route": "/manifests",
+    "h1": "Manifest Sales",
+    "apiErrors": [],
+    "browserErrors": [],
+    "activeSkuInputPairs": 26,
+    "quantityInputs": 52,
+    "formOpened": true,
+    "mutationSubmitted": false,
+    "screenshot": "web-retail-manifest-form-readonly-20261211.png",
+    "sha256": "d8f2bb2da156fc6dcd71c1921b63bb7960fb2fdca9d0cd92e0de4037f9d3ff32"
+  },
+  "android": {
+    "platform": "Android Emulator API 37 x86_64, app package com.anonymous.nkadms",
+    "role": "SALES_RETAIL",
+    "session": "already authenticated DEV session",
+    "route": "Menu > Manifest",
+    "screen": "Manifest Sales; active product names, PCS/carton conversion and carton + loose PCS inputs displayed",
+    "mutationSubmitted": false,
+    "screenshot": "android-retail-manifest-readonly-20261211.png",
+    "sha256": "6c2e419492474aa8c8605316c0892ae78a91b0cc4d2bf73403bc8b6e2943b153"
+  },
+  "ios": {
+    "platform": "iPhone 17 Pro Simulator \u00b7 iOS 26.5",
+    "role": "SALES_RETAIL \u00b7 TST1",
+    "login": "PASS after installing freshly signed simulator build; SecureStore token write succeeded with no entitlement alert",
+    "navigation": "Dashboard Retail quick action > Manifest",
+    "manifestPage": "PASS; empty history is consistent with API data; 26 active SKU rows render carton and loose-PCS inputs",
+    "nativeTextFields": 52,
+    "manifestSubmit": "NOT_SUBMITTED; read-only UI acceptance only",
+    "xcodeBuild": "PASS \u00b7 Debug iphonesimulator \u00b7 local ad-hoc signing",
+    "appExecutableSha256": "29d48ad18f44d0149545c7ae640e81512b567026021ffe2ebdd46c9440629ac7",
+    "keychainEntitlement": "Added keychain-access-groups to ios/nkadms/nkadms.entitlements; Xcode simulated entitlement expands to FAKETEAMID.com.anonymous.nkadms; successful login verifies token persistence path.",
+    "screenshot": "ios-retail-manifest-20261211.png",
+    "screenshotSha256": "9bca34ba85306306295aa6ce81fe2551e8004b77b650845e17f66cbf07726417",
+    "secureStorePersistenceAfterColdRelaunch": "PASS; after force-terminating and relaunching the app, SALES_RETAIL \u00b7 TST1 context was restored without showing login; Manifest opened again.",
+    "coldRelaunchScreenshot": "ios-retail-cold-relaunch-20261211.png",
+    "coldRelaunchScreenshotSha256": "b3805eb2202a18dc8431a8ad82150ef034a64b0ba9a0f3fb180542319abe3112"
+  },
+  "limits": [
+    "No manifest or sale was created in canonical DEV.",
+    "UI verification proves authenticated role page and form render, not successful UI submit/sync/reconciliation.",
+    "Manifest mutation and stock invariants have separate isolated QA database evidence in sales-retail-manifest-dev-qa-20261211.json.",
+    "IMP-011 remains PARTIAL; this single workflow does not complete seven-role \u00d7 three-platform acceptance."
+  ],
+  "result": "PARTIAL"
+}

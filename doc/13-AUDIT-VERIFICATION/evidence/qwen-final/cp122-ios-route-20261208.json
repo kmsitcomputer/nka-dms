@@ -1,0 +1,18 @@
+{
+  "checkpoint": "CP-122",
+  "date": "2026-12-08",
+  "platform": "iOS Simulator iPhone 17 Pro (iOS 26.5)",
+  "environment": "Current NKA-DMS simulator Release build, authenticated Sales/TST1, DEV-only local API proxy on port 19081 forwarding to API DEV on port 19080; KMSITRouting SSH forwarding already active",
+  "customer": "Toko KMS (existing DEV customer; no visit or business record created)",
+  "gps": "Simulator location set to the Owner-reported near-coincident customer coordinate; app reported GPS accuracy ±5 m",
+  "checks": [
+    "Mobile field map loaded with 1 geolocated customer, GPS marker, customer list, visit selection form, and route controls.",
+    "Selected Toko KMS from the route list and fetched current GPS as route origin.",
+    "POST /api/v1/routing/directions returned HTTP 200; app rendered 'Rute berurutan · <1 m · <1 menit · GPS hampir sama dengan titik pelanggan'.",
+    "POST /api/v1/routing/optimize returned HTTP 200; app rendered 'Optimasi multi-stop · <1 m · <1 menit · GPS hampir sama dengan titik pelanggan'.",
+    "No geometry or route error appeared. Owner has separately confirmed the route is expected to be nearly invisible when current GPS and customer coordinates coincide.",
+    "No visit was submitted and no business data was changed."
+  ],
+  "screenshots": ["cp122-ios-route-20261208.png", "cp122-ios-route-optimized-20261208.png"],
+  "result": "iOS native current-source routing and optimization runtime pass for the coincident-location scenario. CP-122 remains PARTIAL pending GPS-radius/out-of-radius behavior and full visit capture/offline-sync lifecycle acceptance across platforms."
+}

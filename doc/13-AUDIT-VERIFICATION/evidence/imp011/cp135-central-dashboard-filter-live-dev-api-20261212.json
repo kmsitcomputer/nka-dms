@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-12",
+  "environment": "canonical local DEV API, authenticated read-only",
+  "role": "CENTRAL",
+  "productionTouched": false,
+  "businessMutation": false,
+  "checks": [
+    {
+      "case": "month/all branches",
+      "httpStatus": 200,
+      "period": "2026-12",
+      "branchCode": "",
+      "branches": 2,
+      "branchOptions": 2,
+      "trendPoints": 12,
+      "branchLocations": [
+        "PST",
+        "TST1"
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "month/TST1",
+      "httpStatus": 200,
+      "period": "2026-12",
+      "branchCode": "TST1",
+      "branches": 1,
+      "branchOptions": 2,
+      "trendPoints": 12,
+      "branchLocations": [
+        "TST1"
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "invalid month",
+      "httpStatus": 400,
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "sessionLoggedOut": true
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10",
+  "checkpoints": [
+    "CP-125",
+    "CP-127"
+  ],
+  "scope": "Current-source Android request-timeout verification using isolated QA AVD emulator-5558, cloned DEV API port 19081, and a temporary local blackhole HTTP listener. No business outbox item was created.",
+  "implementation": {
+    "changes": [
+      "Outbox flush precedes optional bootstrap.",
+      "Sync bootstrap, push, changes and conflicts use AbortController plus a rejecting Promise.race timeout.",
+      "Sync device registration and image upload now accept AbortSignal and are wrapped with bounded timeouts.",
+      "Background task transient errors return Success to preserve Expo periodic WorkManager scheduling."
+    ],
+    "typecheck": "TypeScript --noEmit passed.",
+    "androidReleaseBuild": "BUILD SUCCESSFUL; installed on emulator-5558.",
+    "sha256": {
+      "apps/mobile/src/api.ts": "7ea53983533dd8975ef5b56523f506aabfadbc81c84fa1d285d86850a6b61da1",
+      "apps/mobile/src/offline/sync.ts": "2fb1486304df64243b46904925d59d8367003f46c1b16362872a115cab586ce8",
+      "apps/mobile/src/offline/backgroundSyncTask.ts": "6313def8fddab2390a689cbaae1128ab29aea3c88f3398386bcc5c30022db68f",
+      "apps/mobile/android/app/build/outputs/apk/release/app-release.apk": "51ec3e187fae1efb610fb757dcfb50474117da9e1773779cf0cec72809f4da1f",
+      "apps/mobile/android/app/build/generated/assets/createBundleReleaseJsAndAssets/index.android.bundle": "fa4dd9b2cce0369da41b7dbac579e4d282f58587503fbe2c38403d4264186613"
+    }
+  },
+  "verification": {
+    "blackhole": "The temporary QA listener accepted GET /api/v1/sync/bootstrap and held the response without sending bytes. App logged bootstrap-start, then bootstrap-unavailable 12 seconds later and proceeded to changes-start. This proves the bootstrap timeout rejects despite fetch not resolving.",
+    "secondRequest": "The temporary listener accepted GET /api/v1/sync/changes and held the response. The subsequent foreground lifecycle produced a new device-register/bootstrap cycle, demonstrating the previous sync promise settled and released its in-flight lock after the bounded timeout. No changes rows existed in clone DB for this QA device during the test.",
+    "recovery": "Temporary listener stopped; clone API container restarted. /healthz returned HTTP 200; app completed bootstrap, changes count 0 and conflicts count 0.",
+    "network": "AVD Wi-Fi remained connected.",
+    "businessData": "No sale, visit, photo, manifest, return, BIOP or customer QA record was created. No accepted visit/photo flow was retested."
+  },
+  "result": {
+    "CP-125": "PARTIAL. Bounded HTTP request behavior is now proven. A native headless task callback/completion and durable outbox retry after OS-only invocation remain unproven.",
+    "CP-127": "PARTIAL. Timeout release is proven; broad entity retry/dependency lifecycle and OS-triggered retry remain unproven.",
+    "ownerConfirmedFlows": "CP-122 and accepted Android/iOS visit/photo sync remain unchanged and were not retested."
+  },
+  "cleanup": {
+    "temporaryBlackhole": "stopped",
+    "cloneApi": "running; health HTTP 200",
+    "userEmulator5554": "untouched",
+    "production": "not accessed"
+  }
+}

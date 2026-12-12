@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-10",
+  "scope": "Current local DEV Web dashboard read-only runtime, six role accounts, KPI icon and viewport checks",
+  "url": "https://nkadms.kmsit.localhost",
+  "webImage": "sha256:f84a58c61a82b728879bd9eacfbdd62fcd4450db2ded2fb4b489bfb951886942",
+  "bundle": "index-Da0N6NWo.js",
+  "results": [
+    {
+      "expected": "CENTRAL",
+      "actual": "CENTRAL",
+      "branch": "",
+      "authHttp": 200,
+      "desktop": {
+        "width": 1440,
+        "document": 1440,
+        "viewport": 1440,
+        "overflow": false
+      },
+      "mobile": {
+        "width": 390,
+        "document": 390,
+        "overflow": false
+      },
+      "kpiActionIcons": 10,
+      "errors": [],
+      "apiErrors": [],
+      "heading": [
+        "ROLE : PUSAT",
+        "UTAMA",
+        "Dashboard Pusat",
+        "Monitoring Cabang",
+        "Akun Karyawan"
+      ]
+    },
+    {
+      "expected": "BRANCH_OWNER",
+      "actual": "BRANCH_OWNER",
+      "branch": "TST1",
+      "authHttp": 200,
+      "desktop": {
+        "width": 1440,
+        "document": 1440,
+        "viewport": 1440,
+        "overflow": false
+      },
+      "mobile": {
+        "width": 390,
+        "document": 390,
+        "overflow": false
+      },
+      "kpiActionIcons": 8,
+      "errors": [],
+      "apiErrors": [],
+      "heading": [
+        "ROLE : OWNER CABANG",
+        "KINERJA CABANG",
+        "Dashboard Cabang",
+        "Closing Harian",
+        "Kelola Tim Cabang"
+      ]
+    },
+    {
+      "expected": "BRANCH_ADMIN",
+      "actual": "BRANCH_ADMIN",
+      "branch": "TST1",
+      "authHttp": 200,
+      "desktop": {
+        "width": 1440,
+        "document": 1440,
+        "viewport": 1440,
+        "overflow": false
+      },
+      "mobile": {
+        "width": 390,
+        "document": 390,
+        "overflow": false
+      },
+      "kpiActionIcons": 10,
+      "errors": [],
+      "apiErrors": [],
+      "heading": [
+        "ROLE : ADMIN",
+        "OPERASI KEUANGAN",
+        "Dashboard Admin",
+        "Closing Harian",
+        "Admin Gudang & Sales"
+      ]
+    },
+    {
+      "expected": "WAREHOUSE",
+      "actual": "WAREHOUSE",
+      "branch": "TST1",
+      "authHttp": 200,
+      "desktop": {
+        "width": 1440,
+        "document": 1440,
+        "viewport": 1440,
+        "overflow": false
+      },
+      "mobile": {
+        "width": 390,
+        "document": 390,
+        "overflow": false
+      },
+      "kpiActionIcons": 4,
+      "errors": [],
+      "apiErrors": [],
+      "heading": [
+        "ROLE : GUDANG",
+        "SMART INVENTORY",
+        "Dashboard Gudang",
+        "Produk",
+        "Stok"
+      ]
+    },
+    {
+      "expected": "SALES",
+      "actual": "SALES",
+      "branch": "TST1",
+      "authHttp": 200,
+      "desktop": {
+        "width": 1440,
+        "document": 1440,
+        "viewport": 1440,
+        "overflow": false
+      },
+      "mobile": {
+        "width": 390,
+        "document": 390,
+        "overflow": false
+      },
+      "kpiActionIcons": 8,
+      "errors": [],
+      "apiErrors": [],
+      "heading": [
+        "ROLE : SALES",
+        "LAPANGAN",
+        "Dashboard Sales",
+        "Pelanggan",
+        "Peta & Navigasi"
+      ]
+    },
+    {
+      "expected": "PARTNER",
+      "actual": "PARTNER",
+      "branch": "TST1",
+      "authHttp": 200,
+      "desktop": {
+        "width": 1440,
+        "document": 1440,
+        "viewport": 1440,
+        "overflow": false
+      },
+      "mobile": {
+        "width": 390,
+        "document": 390,
+        "overflow": false
+      },
+      "kpiActionIcons": 6,
+      "errors": [],
+      "apiErrors": [],
+      "heading": [
+        "ROLE : MITRA",
+        "BELANJA B2B",
+        "Beranda Mitra",
+        "Katalog Produk",
+        "Pesanan Saya"
+      ]
+    }
+  ],
+  "limitations": [
+    "Dashboard landing only; not all screens/actions/platforms.",
+    "Light mode only; no direct locked mockup acceptance.",
+    "No business mutation; authenticated sessions logged out."
+  ]
+}

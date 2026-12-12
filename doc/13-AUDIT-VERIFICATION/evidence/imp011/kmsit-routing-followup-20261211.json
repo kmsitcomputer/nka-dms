@@ -1,0 +1,56 @@
+{
+  "evidence_id": "KMSIT-ROUTING-FOLLOWUP-20261211",
+  "observed_at_utc": "2026-12-10T17:28:24Z",
+  "environment": "Local NKA-DMS DEV Docker API container; remote KMSITRouting inspected read-only over SSH",
+  "reported_failure": {
+    "target": "http://host.docker.internal:15002/api/v1/routes",
+    "resolved_host_at_failure": "192.168.65.254",
+    "error": "connect: connection refused",
+    "interpretation": "TCP connection was refused before HTTP authentication or routing was reached; the API container could not reach a listening host forward at that moment."
+  },
+  "configured_provider": "KMSITRouting",
+  "configured_dev_targets": {
+    "gateway": "http://host.docker.internal:15002",
+    "osrm_car": "http://host.docker.internal:15000",
+    "osrm_motorcycle": "http://host.docker.internal:15001"
+  },
+  "read_only_remote_status": {
+    "gateway": "healthy",
+    "osrm_car": "healthy",
+    "osrm_motorcycle": "healthy",
+    "remote_configuration_changed": false,
+    "production_changed": false
+  },
+  "local_tunnel": {
+    "listener_ports": [15000, 15001, 15002],
+    "bind": "0.0.0.0",
+    "ssh_keepalive": "ServerAliveInterval=30; ServerAliveCountMax=3",
+    "active_during_followup": true,
+    "note": "The SSH forward is a local process and is not automatically supervised/restarted by the DEV API container."
+  },
+  "container_probes": {
+    "gateway_without_key": {
+      "http_status": 401,
+      "meaning": "TCP and gateway HTTP are reachable; authentication is required."
+    },
+    "gateway_with_existing_container_environment_key": {
+      "http_status": 200,
+      "profile": "motorcycle",
+      "distance_m": 0.8,
+      "duration_s": 0.1,
+      "geometry_type": "LineString",
+      "geometry_points": 2,
+      "key_recorded": false
+    },
+    "osrm_motorcycle_forward": {
+      "http_success": true,
+      "geometry_format": "GeoJSON"
+    }
+  },
+  "conclusion": "The latest refusal is consistent with the local SSH forward being unavailable or unreachable from Docker at request time, not a changed routing provider or a rejected key. At follow-up time the exact KMSITRouting gateway and motorcycle route path succeeded from the API container.",
+  "scope_limitations": [
+    "This verifies gateway and OSRM network reachability plus a direct gateway route response from the API container.",
+    "It does not claim a fresh authenticated NKA application directions request or broad routing coverage acceptance."
+  ],
+  "secrets_or_business_data_changed": false
+}

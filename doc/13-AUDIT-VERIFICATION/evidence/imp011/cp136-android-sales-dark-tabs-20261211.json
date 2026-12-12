@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "platform": "Android API 37 emulator, current open authenticated SALES Uji/TST1 session",
+  "theme": "dark",
+  "scope": "Beranda, Produk/Katalog, Retur item picker with product photos, Menu, Akun & Sinkronisasi",
+  "result": "All captured views use dark backgrounds with readable foregrounds; product catalog and returns picker show actual product images. No business writes. Sales dashboard map tiles and customer marker were verified after load.",
+  "screenshots": [
+    {
+      "screen": "sales-home",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-dark-sales-home-20261211.png",
+      "sha256": "f16cf3ae42960313597c59b4212fa5f0648cc63a3a5b979c7772c8dd8aa4065c",
+      "verified_detail": "Authenticated current Sales dashboard; dark MapLibre tiles and Toko KMS marker visibly rendered after map finished loading."
+    },
+    {
+      "screen": "sales-catalog",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-dark-sales-catalog-20261211.png",
+      "sha256": "922eb45d2fe86bb4af169c91b615f1f1614ecec0bf19d88971dc4052a418d965"
+    },
+    {
+      "screen": "sales-menu",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-dark-sales-menu-20261211.png",
+      "sha256": "fe5606073f68e173d93a4e521fb218187a3e086d6128714461331e9cb6900997"
+    },
+    {
+      "screen": "sales-account",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-dark-sales-account-20261211.png",
+      "sha256": "316c957e367c2886ec2e6f067c9c9439e3c4dff5bab6eba60e99b83b31d38ea2"
+    },
+    {
+      "screen": "sales-returns-picker",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-dark-sales-returns-picker-20261211.png",
+      "sha256": "d578400cbe219660e823b34c8c2a4d93a5cf1cc5e5ad906f8e8560ed1ccdaceb"
+    }
+  ],
+  "limit": "Representative Sales bottom-tab coverage only. This does not prove every nested page or other role/platform; locked mockup acceptance and full role/page inventory remain open."
+}

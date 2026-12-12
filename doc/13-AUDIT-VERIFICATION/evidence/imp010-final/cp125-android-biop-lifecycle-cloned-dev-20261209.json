@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-12-09T16:07:00+07:00",
+  "checkpoint": "CP-125",
+  "environment": "Disposable cloned DEV database nka_imp010_continue_20261208 via current API on 127.0.0.1:19081; isolated Android 37 Google Play AVD NKA-CP125-Offline-QA-20261209C (emulator-5558), package com.niaga.kitaabadi.dms. User's emulator-5554, primary DEV and production untouched.",
+  "apiBinarySHA256": "029c7ca5912558a29598eb0873ab32e4fa53dfb725437fa38a0beaf3152c8d04",
+  "androidReleaseApkSHA256": "80dd103e8e7bbedd8cc397ddf76eda40a41673091d99b0d41623f514172321f9",
+  "entityType": "biop",
+  "role": "SALES",
+  "offlineLifecycle": {
+    "disposableExpenseCategory": "CP125-ANDROID-QA-20261209C",
+    "amountIdr": 42000,
+    "saveActionMessage": "BIOP tersimpan di perangkat. Saat tersinkron, statusnya mengikuti verifikasi normal.",
+    "accountScreenBeforeReconnect": {
+      "waitingCount": 1,
+      "serverQueueCount": 0,
+      "failedCount": 0,
+      "conflictCount": 0,
+      "localRecordStatus": "biop · pending",
+      "screenshot": "cp125-android-biop-queue-one-pending-20261209.png"
+    },
+    "networkDisabledOnQaEmulator": true,
+    "appForceStoppedAndReopened": true,
+    "reopenedWhileNetworkDisabled": "Network request failed; login required to establish session again",
+    "localPendingPayloadSurvivedAppProcessTermination": true,
+    "persistenceEvidence": "After Force-stop and reopen with networking disabled, the app showed network request failed/login required; after networking was restored and Sales reauthenticated, the durable local BIOP automatically synced and appeared as server applied. The exact idempotency key is retained in the canonical clone DB evidence.",
+    "foregroundReauthenticationAndReconnect": {
+      "cloneApiHealthy": true,
+      "serverStatus": "applied",
+      "localUiStatus": "biop · synced",
+      "attemptsShownInUi": 1,
+      "screenshot": "cp125-android-biop-reconnect-applied-20261209.png"
+    }
+  },
+  "canonicalCloneDbEvidence": {
+    "expenseId": "e4940147-7575-49ca-8969-ad8d0e00a887",
+    "expenseStatus": "pending",
+    "expenseAmountIdr": 42000,
+    "recordedBy": "sales@niagakitaabadi.com",
+    "outboxId": "3b5e3d45-0fbf-4fda-852d-ada69f167080",
+    "idempotencyKey": "biop-1796807061840-snm2r737uf",
+    "outboxStatus": "applied",
+    "auditId": "cc49a8d5-3eaf-4f01-80ed-485a965d5a72",
+    "auditAction": "biop.offline_applied",
+    "auditEntityIdMatchesExpense": true,
+    "auditIdempotencyKeyMatchesOutbox": true,
+    "syncDeviceId": "e2e8542a-7031-43b5-84ac-0d5df6bbc91c"
+  },
+  "cleanup": {
+    "exactExpenseDeleted": true,
+    "exactOutboxDeleted": true,
+    "matchingAuditDeleted": true,
+    "dedicatedSyncDeviceDeleted": true,
+    "disposableCategoryDeleted": true,
+    "postCleanupCounts": {
+      "matchingExpenses": 0,
+      "matchingOutbox": 0,
+      "matchingAudit": 0,
+      "dedicatedSyncDevices": 0,
+      "disposableCategories": 0
+    }
+  },
+  "result": "PASS for Android native BIOP offline save to local queue, pending UI state, payload persistence through force-stop, foreground authentication/reconnect, server canonical pending-review application, outbox applied status and matching audit on cloned DEV. Does not prove OS-triggered background execution, dependency ordering or other entity lifecycles."
+}

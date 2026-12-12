@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-05T22:29:12+07:00",
+  "environment": "Android API 37 x86_64 emulator-5556; DEV API docker-api-1; latest installed Release APK",
+  "installedBaseApkSha256": "a09f21b9f885a7d8a0f14cf9e0b1cc84128ce3589e59dcaf65e448888e655c6d",
+  "login": "Sales DEV account accepted; API /auth/login and /auth/me HTTP 200",
+  "dashboard": "GET /dashboard/sales, /sync/bootstrap, /customers/map, /visits and /sync/changes returned 200; map tiles and one geocoded customer rendered",
+  "customerRegistration": "Menu > Registrasi warung opened; OpenFreeMap/MapLibre tiles rendered in form; Android location permission granted while using app; emulator GPS set to Bandung coordinates -6.91750,107.61910; form displayed accuracy ±5 m",
+  "mutation": "No customer save, photo upload, or business data mutation was performed",
+  "screenshots": {
+    "android-sales-dashboard-after-dev-restart-20261205.png": "53369e464105c8fe6e1a2ee7da595a4fd35267a37a72135957701b3829198448",
+    "android-customer-registration-map-gps-current-20261205.png": "2b42902f07c48eeb2f67c51ba6198c1792553abc457eb3366fabc3455118a159"
+  },
+  "limits": "This confirms screen, map, location permission and GPS only. A selectable photo fixture was unavailable in the emulator; required photo preview, save, offline outbox and reconnect-to-canonical acceptance remain open.",
+  "photoPathProbe": {
+    "gallery": "Android system Photo Picker opened successfully; emulator gallery contained no selectable images",
+    "camera": "Camera permission prompt was shown and accepted; no image was returned by this emulator camera run",
+    "effects": "No local customer was saved; no media was uploaded; no DEV data changed"
+  }
+}

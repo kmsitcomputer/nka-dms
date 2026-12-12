@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-07T20:50:00+07:00",
+  "environment": "DEV Android current-source Release APK on isolated NKA-CP022-Isolated-20261206 AVD; read-only UI role navigation",
+  "apkPath": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+  "apkSha256": "9b4d9b473dcc0b634f55d4c6435dec4a752e9645d148f97dfe1eb01b9a6a79fa",
+  "apiEvidence": "cp022-028-six-role-product-api-20261206.json",
+  "roles": [
+    {"role":"CENTRAL","login":"PASS","screen":"Master Produk","visibleCatalog":"26 SKU; photo cards visible","screenshot":"android-cp022-role-catalog-20261207/central.png"},
+    {"role":"BRANCH_OWNER","login":"PASS","screen":"Produk & Harga","visibleCatalog":"active items with official PCS/carton prices","screenshot":"android-cp022-role-catalog-20261207/branch_owner.png"},
+    {"role":"BRANCH_ADMIN","login":"PASS","screen":"Produk & Harga","visibleCatalog":"active items with official PCS/carton prices","screenshot":"android-cp022-role-catalog-20261207/branch_admin.png"},
+    {"role":"WAREHOUSE","login":"PASS","screen":"Produk & Harga","visibleCatalog":"active items with official PCS/carton prices","screenshot":"android-cp022-role-catalog-20261207/warehouse.png"},
+    {"role":"SALES","login":"PASS","screen":"Produk & Harga","visibleCatalog":"active items with official PCS/carton prices","screenshot":"android-cp022-role-catalog-20261207/sales.png"},
+    {"role":"PARTNER","login":"PASS","screen":"MITRA · KATALOG RESMI","visibleCatalog":"26 SKU available; PCS/carton prices, search and add-to-order actions","screenshot":"android-cp022-role-catalog-20261207/partner.png"}
+  ],
+  "result": "PARTIAL",
+  "limitations": [
+    "UI verification covers login, role-aware route and rendered catalog, not complete create/edit/photo/status/checkout workflows for all roles.",
+    "Central screenshot shows the current catalog; separate Central product create/photo/pricing UI tests are cited in existing evidence.",
+    "API six-role catalog/download authorization is independently evidenced; this record does not imply full Web/Android/iOS feature parity or CP acceptance."
+  ]
+}

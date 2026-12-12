@@ -1,0 +1,9 @@
+{
+  "salesLogin": 200,
+  "role": "SALES",
+  "catalogProductRead": 27,
+  "activeCatalogPhotoDownloadHttp": 200,
+  "photoBytes": 24163,
+  "photoSha256": "4ac3c70116c5ccd6adc67a0c127b7f659b21237fd68f165f22307b0c5a1cacfe",
+  "salesPhotoUploadDeniedHttp": 403
+}

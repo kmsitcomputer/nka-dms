@@ -1,0 +1,18 @@
+{
+  "checkpoint": "CP-122",
+  "date": "2026-12-08",
+  "environment": "NKA-DMS API DEV; authenticated Sales user; read-only no-reason validation probe",
+  "customer": "Toko KMS, existing DEV record 5fda9a03-bd34-49a1-afdb-1806bf3065ca",
+  "configured_radius_meters": 100,
+  "probe": "POST /api/v1/visits/check-in from latitude approximately 553 m north of the customer's stored coordinate, with no gpsWarningReason",
+  "result": {
+    "http_status": 400,
+    "code": "GPS_REASON_REQUIRED",
+    "distance_meters": 552.9525418,
+    "radius_meters": 100,
+    "warning": true,
+    "message": "alasan wajib diisi untuk check-in di luar radius; kunjungan tetap dapat dilanjutkan"
+  },
+  "data_integrity": "Visit count for this customer was 1 before and remains 1 after the probe; the existing visit was not modified. No new business record was created.",
+  "result_scope": "Out-of-radius reason-required validation and configured radius are verified in current DEV API. This is not a native mobile or successful out-of-radius-with-reason acceptance test."
+}

@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-161",
+  "imp": "IMP-012",
+  "scope": "Static JSX event trace through local/imported functions and React Query mutation callbacks to API mount middleware, seeded role grants, supported literal/component render guards, role-selected literal conditional branches, query enabled guards, and methods propagated through the shared fetch wrapper. Source-only mapping, not runtime acceptance.",
+  "generator": "scripts/audit/generate-ui-control-action-trace.cjs",
+  "sourceSha256": "07b278bd6e3943013c36b030587e8ecf5cd01fa8e34df359a411d5bde88e802b",
+  "menuMapSha256": "6abd0d15c64b24f3cbe4f3a349f55b4af9ca2e88839fb3810a261e6b44dcb988",
+  "permissionTraceSha256": "9ba5cb5dca62d5071269a06e09ec9f2f10295d653b98fc83e57a23f68d3eea30",
+  "controlTraceSha256": "be4216a7db204f4a6b9cc90199a80038382c768803620c2abfd45d45ced12de5",
+  "counts": {
+    "menuRows": 191,
+    "controlEventRows": 2652,
+    "controlsWithCanonicalApi": 634,
+    "controlsWithoutResolvedApiInStaticCallGraph": 2018,
+    "crossFileControlApiRows": 250,
+    "apiMountsUnresolved": 0,
+    "noSeededGrantActionRoleRows": 51,
+    "noGrantHidden": 51,
+    "noGrantVisible": 0,
+    "noGrantVisibilityUnresolved": 0,
+    "apiRowsVisible": 184,
+    "apiRowsHidden": 226,
+    "apiRowsVisibilityUnresolved": 224,
+    "handlerSpecificActionRoleRows": 102,
+    "handlerScopedStateActions": 86,
+    "selfScopedNotificationActions": 26,
+    "fileUploadActions": 23,
+    "announcementDeniedActions": 5,
+    "manifestReturnHandlerDenyRows": 9,
+    "roleSelectedManifestVerifyCloseRows": 10,
+    "canonicalApiHandlerMapped": 634,
+    "canonicalApiHandlerUnresolved": 0,
+    "sourceGoRouteMethodPairs": 194
+  },
+  "validation": {
+    "nodeSyntaxCheck": "PASS",
+    "generatorDeterministic": "PASS; generated CSV byte-identical across consecutive runs",
+    "interactiveControlStructureAudit": {
+      "scope": [
+        "apps/web/src",
+        "apps/mobile/app"
+      ],
+      "supportedElements": [
+        "button",
+        "Pressable",
+        "TouchableOpacity",
+        "TouchableHighlight",
+        "Button"
+      ],
+      "totalElements": 443,
+      "withoutExplicitHandler": 17,
+      "structurallyHandled": 17,
+      "unresolved": [],
+      "result": "PASS_STATIC_STRUCTURE_ONLY"
+    },
+    "apiMountResolution": "all linked API callsites resolve to a source API mount"
+  },
+  "interpretation": [
+    "Manifest UI actions resolve role-selected verify/close paths; server middleware requires inventory.write and return-confirm is WAREHOUSE-only.",
+    "Remittance POSTs resolve to the role-selected endpoint and HTTP method. Shared fetch wrappers now inherit path and RequestInit method; duplicate paths are deduplicated per control.",
+    "The Warehouse finalized-correction action is statically hidden because its detail useQuery is disabled for that role. All no-seeded-grant links are statically hidden; none appears visibly enabled.",
+    "Authenticated endpoint source mapping now records self-scoped notifications, announcement role/branch rules, Central-only customer transfer, and file upload/download scope.",
+    "Remaining source-linked mutation handlers still need complete branch/owner resource and state mapping. Static grant matching does not prove that records belong to the acting user or branch.",
+    "Source traces do not prove runtime reachability, request outcome, server authorization or visual acceptance. CP-161 remains PARTIAL.",
+    "Every canonical API control link now maps to a Go Chi handler function and exact route/mount source (0 unresolved)."
+  ],
+  "apiRouteMapSha256": "fad18c93074b29685929fa6387a8594c2832e68792abd384de604aa5b0399b0c",
+  "routeMapGenerator": "scripts/audit/generate-api-route-handler-map.go"
+}

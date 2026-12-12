@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-133",
+  "scope": "Diagnose and verify current Android product-photo visibility after isolated CP-132 test build.",
+  "runtime": {
+    "device": "Android Emulator API 37 x86_64 (emulator-5554)",
+    "role": "BRANCH_ADMIN · TST1",
+    "installedApiBase": "http://10.0.2.2:19080",
+    "installedApkSha256": "d2f0368dc1989db97ff36ec8f8f73c3be9eb12be747a3f3040d5d101bda4d60a",
+    "observed": "After replacing the isolated-clone build, the installed app loaded the canonical DEV catalog and rendered actual product photos for UJ-SAJ-250, UJ-SKH-250, and Ultra UHT 125 ml variants. No product or transaction was changed.",
+    "screenshot": {
+      "path": "cp133-android-products-photos-canonical-after-api-fix-20261210.png",
+      "sha256": "dc38dac97bb8914ab5c67ebed091723b9be31bb5efca283195f6c27e09af60f3"
+    }
+  },
+  "cause": {
+    "previousInstalledApiBase": "http://10.0.2.2:19083",
+    "previousCloneMediaFiles": 0,
+    "previousClonePhotoDownloads": "404 because cloned database rows referenced media files absent from the isolated clone storage.",
+    "canonicalDevPhotoApi": "26/26 active products have photoFileId; representative downloads returned HTTP 200 image/png per same-day CP-133 API evidence."
+  },
+  "ios": {
+    "installedBundleApiBase": "http://localhost:19080",
+    "currentSimulatorState": "Login screen; authenticated product-photo rendering not rechecked in this session.",
+    "status": "NOT_VERIFIED"
+  },
+  "checkpointStatus": "PARTIAL; Android photo visibility verified; authenticated iOS and cross-role/platform acceptance remain open."
+}

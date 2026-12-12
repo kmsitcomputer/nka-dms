@@ -1,0 +1,25 @@
+{
+  "checkpoint": "CP-132",
+  "date": "2026-12-12",
+  "result": "inconclusive_no_acceptance_evidence",
+  "purpose": "Attempt isolated Android native correction verification without mutating canonical DEV",
+  "observations": [
+    "A disposable database cloned from the retained CP-132 test fixture and a temporary source-built API container were created.",
+    "Temporary API health endpoint returned HTTP 200.",
+    "A QA-suffix Android Release APK built and installed under package com.niaga.kitaabadi.dms.cp132qa, without replacing the regular app package.",
+    "APK bundle inspection showed the API endpoint compiled as http://10.0.2.2:19080, not the temporary API port 19082; temporary API logs showed no mobile authentication or business requests.",
+    "The visible dashboard therefore did not establish connection to the isolated clone API and no correction mutation was attempted."
+  ],
+  "cleanup": {
+    "qa_app_uninstalled": true,
+    "temporary_api_container_removed": true,
+    "new_clone_database_dropped": true,
+    "retained_fixture_preserved": true,
+    "canonical_dev_database_mutated": false
+  },
+  "limitations": [
+    "No Android correction workflow was accepted or counted as passed.",
+    "The build configuration must explicitly provide the endpoint to the Expo embed step before another device attempt.",
+    "Disk space at completion was approximately 1.1 GiB free; avoid another full native build without first recovering safe generated build space."
+  ]
+}

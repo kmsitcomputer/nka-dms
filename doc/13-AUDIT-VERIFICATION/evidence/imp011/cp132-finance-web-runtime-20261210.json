@@ -1,0 +1,73 @@
+{
+  "checkpoint": "CP-132",
+  "imp": "IMP-011",
+  "date": "2026-12-10",
+  "scope": "Web FinancePage on local DEV",
+  "checks": {
+    "typescript_project_build": "PASS",
+    "vite_docker_build": "PASS",
+    "web_dev_container_recreated": true,
+    "local_vhost_http_status": 200,
+    "served_bundle": "index-BQbgWv5O.js",
+    "branch_admin_browser_route": "https://nkadms.kmsit.localhost/financial",
+    "browser_visible_sections": [
+      "Kas, Bank & Arus Dana",
+      "Rekening kas & bank",
+      "Ringkasan arus kas & bank",
+      "Mutasi terbaru"
+    ],
+    "currency_and_empty_states_rendered": true,
+    "browser_errors": [],
+    "branch_admin_readonly_api_status": {
+      "financial/accounts": 200,
+      "financial/summary": 200,
+      "financial/movements": 200,
+      "financial/cash-flow": 200
+    },
+    "partner_scope_denial_status": {
+      "financial/accounts": 403,
+      "financial/summary": 403,
+      "financial/movements": 403,
+      "financial/cash-flow": 403
+    },
+    "business_mutations": 0,
+    "screenshot": "cp132-finance-branch-admin-runtime-20261210.png",
+    "export_download_filename": "nka-financial-cash-flow.xlsx",
+    "export_download": "PASS (authenticated headless Admin Cabang click, read-only)",
+    "central_role": {
+      "login": "DEV seed credentials from existing NKA execution documentation; authenticated role CENTRAL",
+      "route": "/financial",
+      "branch_scope_selector": true,
+      "account_create_form": true,
+      "browser_errors": [],
+      "screenshot": "cp132-finance-central-runtime-20261210.png"
+    },
+    "branch_owner_role": {
+      "authenticated_role": "BRANCH_OWNER/TST1",
+      "route": "/financial",
+      "sections_rendered": [
+        "accounts",
+        "cash-flow",
+        "movements"
+      ],
+      "authenticated_export": "nka-financial-cash-flow.xlsx",
+      "browser_errors": [],
+      "screenshot": "cp132-finance-branch-owner-runtime-20261210.png"
+    },
+    "mobile_exports": {
+      "android": "PASS",
+      "android_bundle_sha256": "7c3594e25790ef9a91aa2d21acffa7f2079a8c3a3a014daf691b5e545952839b",
+      "ios": "PASS",
+      "ios_bundle_sha256": "10d9a1ae82bdcaff1588c8aa7fc511b2f6ac92f3b7de77901d1c5ccf4260fe5b",
+      "typescript": "PASS",
+      "native_screen_runtime": "NOT VERIFIED"
+    }
+  },
+  "limitations": [
+    "No account or opening-balance mutation was performed.",
+    "Android/iOS finance screen parity and workflow acceptance remain unverified.",
+    "This is one functional Web slice and does not pass CP-132 or IMP-011.",
+    "Account creation and opening-balance writes were not performed. Android/iOS device UI runtime and complete six-role cross-platform parity remain unverified.",
+    "Account and opening-balance mutations were not performed. Android/iOS native screen runtime and complete six-role platform parity remain unverified."
+  ]
+}

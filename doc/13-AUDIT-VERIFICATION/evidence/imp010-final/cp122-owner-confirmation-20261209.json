@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-09",
+  "checkpoint": "CP-122",
+  "source": "Owner message in this conversation",
+  "ownerStatement": "CP-122 visit sync has already passed; offline radius behavior works. Do not repeat visit sync or radius testing.",
+  "corroboratingEvidence": [
+    "evidence/imp010-final/cp122-android-offline-radius-ui-20261208.json",
+    "evidence/imp010-final/cp122-android-offline-visit-runtime-20261208.json",
+    "evidence/imp010-final/cp122-ios-offline-visit-20261208.json",
+    "evidence/imp010-final/owner-ios-visit-photo-sync-ui-20261209.json",
+    "evidence/imp010-final/cp122-offline-gps-radius-qa-20261209.json"
+  ],
+  "acceptance": "Owner confirms CP-122 offline visit/radius behavior. Existing Android offline radius UI verifies no-reason rejection and reason-bearing local enqueue; Android and iOS visit sync evidence is already retained. No runtime test was repeated in response to this confirmation.",
+  "limits": "This Owner confirmation closes CP-122 as an acceptance decision; it does not claim a new iOS native outside-radius run. Do not impose an undefined GPS radius freshness threshold.",
+  "result": "DONE — Owner-confirmed, existing technical evidence retained"
+}

@@ -130,6 +130,7 @@ Register GAP existing di `02-GAP-REVIEW/GAP-REGISTER.csv` dan `NKA-GAP-001-064.m
 - Navigasi mobil dan motor, jarak/waktu, GPS navigation, check-in/check-out dan histori kunjungan dengan/tanpa penjualan.
 - GPS di luar radius menghasilkan peringatan dan alasan wajib; radius aktual dikonfigurasi Pusat sesuai baseline yang tersedia.
 - KMSITRouting adalah layanan routing dengan cakupan awal Bandung Raya. Cakupan routing tidak membatasi wilayah bisnis.
+- Seluruh routing jalan NKA-DMS menggunakan KMSITRouting untuk mendapatkan rute dan geometri; Web, Android, dan iOS mengaksesnya melalui backend NKA-DMS. Keputusan ini dicatat agar tidak tergantikan oleh endpoint/provider lain saat pemulihan gangguan koneksi.
 - Manual fallback di luar cakupan merupakan rincian yang tercatat pada Business Requirements existing.
 - Tidak mengganti KMSITRouting atau membuat routing engine terpisah untuk NKA.
 
@@ -261,3 +262,46 @@ Seluruh temuan tetap `OPEN` sampai evidence penutupan tersedia. Pengujian yang m
 ## 9. Referensi dan evidence gap
 
 Sumber yang dipakai untuk konsolidasi ini adalah register GAP dan baseline `doc/` yang disebut eksplisit di atas, ditambah isi register NKA-DOC-SOURCE-001 yang disampaikan sebagai konsolidasi. Sumber primer/verbatim persetujuan Owner dan daftar asli 24 gate FAV tidak tersedia dalam workspace. DDL, physical ERD, OpenAPI lengkap, permission per aksi dan spesifikasi UI rinci tidak dibuat dari asumsi; kebutuhan teknis tetap pada CP/FAV yang sudah ada. Status VPS routing dan bukti aktual hanya sebagaimana dicatat pada Technical Finding Register dan laporan audit terkait.
+
+## 10. Keputusan Owner CP-130 — 2026-12-08
+
+Sumber: memo Owner `NKA-DMS — IMP-010 FINAL INTEGRATED REMEDIATION & ACCEPTANCE` yang disampaikan pada sesi implementasi 2026-12-08. Keputusan late sync yang berlaku:
+
+1. Transaksi offline yang diterima setelah closing tetap dipertahankan dan masuk antrean verifikasi Admin.
+2. Tanggal transaksi dan versi harga mengikuti waktu transaksi asli.
+3. Closing yang sudah final tetap tercatat dan tidak dibuka kembali.
+4. Setelah Admin memverifikasi, transaksi diterapkan melalui canonical sale, pergerakan stok, koreksi final dan audit yang sudah tersedia.
+5. Omzet serta fee Sales dan Cabang dikoreksi pada tanggal asal dengan versi fee efektif saat itu; fee progresif dihitung ulang untuk keseluruhan volume harian.
+6. Setoran dan kewajiban historis direkonsiliasi dengan mekanisme pencatatan yang sudah tersedia. Riwayat pembayaran tidak dihapus atau diubah.
+7. Pemrosesan dan pengiriman ulang idempotent: tidak boleh menggandakan transaksi atau efek finansial/stok.
+
+Keputusan ini tidak mengubah kebijakan persetujuan, arsitektur atau scope modul.
+
+## 11. Amendment Owner — Sales Retail dan Manifest — 2026-12-11
+
+Sumber: `NKA-DMS — OWNER DIRECTIVE — Penambahan Role Sales Retail dan Penyempurnaan Manifest Sales`.
+
+1. Role Sales yang telah ada tetap memakai identifier internal `SALES` dan bernama **Sales Toko** pada antarmuka. Role baru memakai identifier `SALES_RETAIL` dan terhubung dengan satu cabang.
+2. Sales Retail mencatat penjualan langsung ke cabang melalui canonical sales engine, tanpa pelanggan toko. Cabang dan identitas Sales diambil dari konteks autentikasi. Harga berasal dari katalog; tidak ada harga atau keuntungan pribadi.
+3. Sales Retail tidak memperoleh pelanggan, rute, kunjungan, fee pribadi, BIOP atau reimbursement. Fee pribadi Retail adalah Rp0; volume Retail tetap masuk perhitungan fee Cabang sesuai kebijakan yang sudah berlaku.
+4. Sales Toko dan Retail berbagi Manifest canonical. Barang bawaan dan tambahan bukan mutasi stok. Barang terjual dihitung dari transaksi canonical yang terkait manifest dan sesuai cabang, Sales serta SKU. Sisa dihitung dari barang bawaan/tambahan dikurangi barang terjual.
+5. Gudang mengonfirmasi jumlah barang kembali aktual per SKU. Selisih dicatat pada Manifest; konfirmasi barang kembali tidak mengubah stok, omzet atau fee dan bukan workflow retur pelanggan.
+6. Perubahan berlaku untuk Web, Android dan iOS dengan menu/hak akses yang sesuai. Keputusan ini tidak menambah role atau fitur lain di luar amendment.
+
+## 12. Amendment Owner — Definition of Done teknis — 2026-12-11
+
+Sumber: [`NKA-TECHNICAL-COMPLETION-001`](../13-AUDIT-VERIFICATION/NKA-TECHNICAL-COMPLETION-001.md). Amendment ini mengatur tata kelola status implementasi; tidak mengubah keputusan bisnis pada GAP/Locked Decision Register.
+
+1. `DONE` pada Implementation/Checkpoint Registry berarti implementasi teknis sesuai scope telah lengkap dan lolos pemeriksaan teknis yang relevan. Tidak adanya pengujian fungsional, platform, E2E, visual atau UAT Owner bukan alasan `PARTIAL`.
+2. Status VG/FAV yang mengukur acceptance fungsional tetap berdasarkan evidence aktual. Build/static check bukan bukti PASS untuk gate fungsional. VG-040 tetap keputusan Owner dan dicatat terpisah dari CP-162.
+3. Codex dapat melakukan source/schema/contract inspection, build, typecheck, lint, static analysis dan validasi konfigurasi yang diizinkan. Codex tidak menjalankan business workflow melalui UI/API/emulator untuk pengujian acceptance.
+4. Checklist Owner disimpan di `doc/13-AUDIT-VERIFICATION/OWNER-ACCEPTANCE-CHECKLIST-001.csv`; hasil diisi oleh Owner.
+
+## 13. Amendment Owner — Nama aplikasi mobile — 2026-12-11
+
+Sumber: Owner directive `NKA — MOBILE APPLICATION NAMING AMENDMENT`.
+
+1. Nama tampilan resmi aplikasi Android dan iOS adalah **Niaga Kita**. Nama ini digunakan pada launcher/home screen, metadata aplikasi, login/loading, permission prompt dan informasi aplikasi yang ditampilkan kepada pengguna.
+2. Nama perusahaan tetap **Niaga Kita Abadi**. Motto tetap **“Dari Kita, Oleh Kita dan Untuk Kita”**. Logo resmi yang disetujui tidak berubah.
+3. `NKA-DMS` tetap menjadi nama teknis proyek/repository. Expo slug, URL scheme, Android application ID, iOS bundle identifier, Expo project identity dan integrasi yang ada tetap dipertahankan.
+4. Tetap satu aplikasi universal untuk seluruh role. Amendment ini hanya mengubah nama tampilan/metadata, bukan desain, fitur, arsitektur atau aturan bisnis.

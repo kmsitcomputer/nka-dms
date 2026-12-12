@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-12",
+  "environment": "isolated headless Chromium against local DEV vhost; dashboard render and local theme toggle; no business mutations",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "results": [
+    {
+      "role": "CENTRAL",
+      "login": "dashboard",
+      "heading": "Executive Command Center",
+      "visibleMenuLinks": 23,
+      "visibleButtons": 10,
+      "lightScreenshot": {
+        "file": "central-light.png",
+        "sha256": "b0f42878374a43fef107d84ab956d4a10a1d757da08bb1d8819722eee6e63fa9"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "central-dark.png",
+        "sha256": "e34865c025eeb89f726097dffbd64ab072b71d708b456c444d5e9f148005a74c"
+      },
+      "pageErrors": [
+        "Respons server tidak valid (HTTP 204). Coba muat ulang halaman."
+      ],
+      "httpErrors": []
+    },
+    {
+      "role": "BRANCH_OWNER",
+      "login": "dashboard",
+      "heading": "Business Performance Center",
+      "visibleMenuLinks": 17,
+      "visibleButtons": 5,
+      "lightScreenshot": {
+        "file": "branch_owner-light.png",
+        "sha256": "f4131e578fec234ca0a8196e631f03130b40673efce17c40b85c006ad46bef2a"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "branch_owner-dark.png",
+        "sha256": "78920a31f5b3fe27387d507035b7ba7841ec4850a4168dcd41979d4c4fec05b7"
+      },
+      "pageErrors": [
+        "Respons server tidak valid (HTTP 204). Coba muat ulang halaman."
+      ],
+      "httpErrors": []
+    },
+    {
+      "role": "BRANCH_ADMIN",
+      "login": "dashboard",
+      "heading": "Financial Operations Workspace",
+      "visibleMenuLinks": 18,
+      "visibleButtons": 5,
+      "lightScreenshot": {
+        "file": "branch_admin-light.png",
+        "sha256": "e8312a18216780d1b6e583b8fc54a3ed01ccd491158afe631511144a57081a87"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "branch_admin-dark.png",
+        "sha256": "6d04555325d03865a02cf34153c632a9c199985e7b0a033b56091a9c4fa6f0f4"
+      },
+      "pageErrors": [
+        "Respons server tidak valid (HTTP 204). Coba muat ulang halaman."
+      ],
+      "httpErrors": []
+    },
+    {
+      "role": "SALES",
+      "login": "dashboard",
+      "heading": "Sales Toko & Navigation",
+      "visibleMenuLinks": 13,
+      "visibleButtons": 8,
+      "lightScreenshot": {
+        "file": "sales-light.png",
+        "sha256": "a1cae35cc8659ef44cfb1e35dd683f3a666e9f1e5e26b644ef4705841d34e028"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "sales-dark.png",
+        "sha256": "7cf3bf1b4a9c423b36ed17dd64eb6da0376b76ee1d4a1ebe74fe1dcc9bbfda5c"
+      },
+      "pageErrors": [
+        "Respons server tidak valid (HTTP 204). Coba muat ulang halaman."
+      ],
+      "httpErrors": []
+    },
+    {
+      "role": "PARTNER",
+      "login": "dashboard",
+      "heading": "Premium B2B Shopping",
+      "visibleMenuLinks": 5,
+      "visibleButtons": 5,
+      "lightScreenshot": {
+        "file": "partner-light.png",
+        "sha256": "a167fce244b215f127ca48bdc610ae2861af1322f0890ccafa027bb4d451b501"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "partner-dark.png",
+        "sha256": "5ed49304a559fd5c2ab4313295f8f8d656b66a88ddddb15d8ef25938f7d7b1d3"
+      },
+      "pageErrors": [
+        "Respons server tidak valid (HTTP 204). Coba muat ulang halaman."
+      ],
+      "httpErrors": []
+    },
+    {
+      "role": "SALES_RETAIL",
+      "login": "dashboard",
+      "heading": "Sales Retail",
+      "visibleMenuLinks": 7,
+      "visibleButtons": 5,
+      "lightScreenshot": {
+        "file": "sales_retail-light.png",
+        "sha256": "17438ccddb77265f138788325e64b3a3e34b99ad1e48249185a0da43f95d4598"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "sales_retail-dark.png",
+        "sha256": "35390e78db4f0bd79d6b51103251bf9162fdc18c9bbca487291a31e19fbe0607"
+      },
+      "pageErrors": [
+        "Respons server tidak valid (HTTP 204). Coba muat ulang halaman."
+      ],
+      "httpErrors": []
+    },
+    {
+      "role": "WAREHOUSE",
+      "login": "dashboard",
+      "heading": "Buat password baru",
+      "visibleMenuLinks": 0,
+      "visibleButtons": 1,
+      "lightScreenshot": {
+        "file": "warehouse-light.png",
+        "sha256": "5976dd0535c2499e28e1d27ee4a17f751bf31b6c8fee0a22cccef2c78670bb04"
+      },
+      "darkTheme": false,
+      "darkScreenshot": {
+        "file": "warehouse-dark.png",
+        "sha256": "5976dd0535c2499e28e1d27ee4a17f751bf31b6c8fee0a22cccef2c78670bb04"
+      },
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "status": 403,
+          "url": "https://nkadms.kmsit.localhost/api/v1/auth/me"
+        }
+      ]
+    }
+  ]
+}

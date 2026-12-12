@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-12-07 Asia/Jakarta",
+  "scope": "Local build/simulator caches only; no source, project files, installed app data, device data or service containers removed.",
+  "removed": [
+    {
+      "path": "~/Library/Developer/Xcode/DerivedData/NKADMS-qwen",
+      "beforeSize": "2.3 GiB",
+      "reason": "No active process referenced this stale NKA Xcode DerivedData directory. Latest current-source Release DerivedData was retained at NKADMS-fiaacpuiqlfbyhgtedzbdodragyb."
+    },
+    {
+      "path": "~/Library/Developer/CoreSimulator/Devices/BB91456D-30F3-4AB1-BBEC-03A43A547498/data/Library/Caches",
+      "beforeSize": "1.3 GiB",
+      "reason": "iPhone 17 simulator was shutdown and not listed as booted. Only its disposable Library/Caches directory was removed; device data and applications were retained."
+    },
+    {
+      "path": "~/.gradle/caches/8.14.3",
+      "beforeSize": "2.9 GiB",
+      "reason": "No Gradle daemon was running. Both this repository's wrapper files specify Gradle 8.10.2, whose 3.5 GiB cache was retained. Gradle 8.14.3 artifacts are regeneratable if another project later needs them."
+    },
+    {
+      "path": "~/Library/Developer/CoreSimulator/Devices/FA929BE3-3453-492E-8634-B5C2FF6A7288/data/Library/Caches",
+      "beforeSize": "563 MiB",
+      "reason": "The isolated CP-025 test simulator was shut down and its Appium session/server stopped. Only the disposable Library/Caches contents were cleared; simulator device data and installed application data were retained."
+    },
+    {
+      "path": "~/Library/Developer/CoreSimulator/Devices/FA929BE3-3453-492E-8634-B5C2FF6A7288/data/Library/Caches (second cleanup after CP-025 scheduled-price E2E)",
+      "beforeSize": "566 MiB",
+      "reason": "Isolated simulator was shut down and Appium stopped after the completed E2E. Only regeneratable Library/Caches removed; simulator app/device data retained."
+    }
+  ],
+  "retained": [
+    "The currently targeted NKA DerivedData Release build and its cache.",
+    "All iOS simulator device data and installed application data; only Library/Caches for shutdown unused simulators were cleared.",
+    "Android AVD images/device data and Gradle 8.10.2 cache. No Android emulator was booted."
+  ],
+  "disk": {
+    "beforeCleanup": "approximately 8.7 GiB free",
+    "afterCleanup": "approximately 50 GiB free",
+    "observedAt": "2026-12-07"
+  },
+  "simulatorCachesRoot": "~/Library/Developer/CoreSimulator/Caches was already empty (0 bytes).",
+  "latestCacheCleanup": "Second CP-025 run generated 566 MiB simulator Library/Caches; cleared after shutdown, now 0 bytes. Host has 48 GiB free; no booted simulators.",
+  "bootedSimulatorsAfterCleanup": 0
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-132",
+  "environment": {
+    "database": "Disposable nka_test_cp132 restored from canonical DEV snapshot (schema 21), dropped after tests.",
+    "api": "Source-built isolated API at 127.0.0.1:19082; binary SHA-256 500163fd297ae289ccfb07cfe5ac9fb5b89e9bc835e93d9652f4b4ee1682c6c3.",
+    "central": "QA Central user created only inside clone using test credential hash; removed with clone.",
+    "productionTouched": false,
+    "canonicalDevRowsMutated": false
+  },
+  "centralGoodsReceipt": {
+    "role": "CENTRAL",
+    "branch": "PST",
+    "supplierCreateHttp": 201,
+    "draftReceiptHttp": 201,
+    "sku": "UJ-SKH-250",
+    "qtyPcs": 2,
+    "stockBefore": 0,
+    "draftStockUnchanged": true,
+    "confirmHttp": 200,
+    "duplicateConfirmHttp": 400,
+    "stockAfter": 2,
+    "movementRows": 1,
+    "movementDeltaPcs": 2,
+    "receiptStatus": "confirmed"
+  },
+  "openingStockImport": {
+    "role": "BRANCH_ADMIN",
+    "branch": "TST1",
+    "file": "Generated XLSX following sku,qty_pcs template.",
+    "sku": "UJ-SAJ-250",
+    "previewHttp": 200,
+    "confirmHttp": 200,
+    "appliedRows": 1,
+    "stockBefore": 239,
+    "stockAfter": 244,
+    "deltaPcs": 5,
+    "ledger": {
+      "type": "opening_stock",
+      "referenceType": "excel_import",
+      "movementRows": 1,
+      "qtyPcs": 5
+    },
+    "invalidMultiRowImport": {
+      "previewHttp": 200,
+      "containsValidRowThenUnknownSku": true,
+      "confirmHttp": 400,
+      "validRowEffectRolledBack": true,
+      "finalStockRemained244": true,
+      "extraMovementRows": 0
+    }
+  },
+  "cleanup": "PASS; clone/API/test identity/DB dump/media and XLSX fixtures removed; both sessions logged out.",
+  "result": "PASS for these focused scenarios; CP-132 remains PARTIAL for other requirements, especially manifest return stock semantics and full UI/platform acceptance."
+}

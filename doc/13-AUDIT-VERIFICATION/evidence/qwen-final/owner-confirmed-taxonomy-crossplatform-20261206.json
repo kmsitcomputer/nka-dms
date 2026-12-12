@@ -1,0 +1,12 @@
+{
+  "checkpoint": "CP-021",
+  "date": "2026-12-06",
+  "source": "Owner confirmation in conversation",
+  "owner_statement": "Owner confirmed they tested both taxonomy (brand/category) management and product-photo upload on iOS, in addition to the previously recorded cross-platform taxonomy scope and Web photo upload.",
+  "coverage": {
+    "ios_brand_category_management": "Owner-confirmed; no retest requested",
+    "ios_product_photo_upload": "Owner-confirmed; no retest requested",
+    "web_product_photo_upload": "Owner-confirmed; uploaded catalog photos are current Owner-provided assets"
+  },
+  "limitations": "This is a record of Owner-reported testing, not an independently captured runtime trace. No broader IMP-003 parity or product CRUD acceptance is inferred."
+}

@@ -1,0 +1,36 @@
+{
+  "checkpoint": "CP-149",
+  "date": "2026-12-09",
+  "scope": "OpenAPI and runtime contract slice for product brand/category read and CRUD operations",
+  "changes": [
+    "Added typed OpenAPI response schemas for brand list, category list, and brand/category updates; create operations reference the existing UUID result envelope.",
+    "Specified the brand and category list item fields, including nullable category parentId.",
+    "Brand and category GET handlers now return an empty JSON array instead of null and report row scan errors rather than returning an incomplete success response."
+  ],
+  "build": {
+    "command": "docker build -f deploy/docker/Dockerfile.api -t nka-cp149-masterdata:qa .",
+    "result": "success",
+    "image_digest": "sha256:5cd2aaa76bfc70d418cb662bb4589f887e76cfdea488cd14d8ea87d69120fc3a"
+  },
+  "checks": {
+    "yaml_parse": "passed",
+    "schema_assertions": "6/6 operation response references and named component schemas passed",
+    "route_coverage": "193/193 route-method pairs; 0 missing",
+    "scoped_go_tests": "go test ./internal/server -run 'TestProductUnitPriceRoundsToNearestRupiahHalfUp|TestMediaDigestHexMatchesSHA256Vectors' -count=1 passed",
+    "qa_database": "nka_cp149_masterdata_qa, cloned from DEV and dropped after verification",
+    "runtime": {
+      "brand_list": "GET 200; JSON data array with id, name, isActive",
+      "brand_create_update": "POST 201 with id; PATCH 200 with id, name, isActive",
+      "category_list": "GET 200; JSON data array with id, name, parentId, isActive",
+      "category_create_update": "POST 201 with id; PATCH 200 with id, name, isActive",
+      "branch_admin_product_write": "POST brand returned 403 FORBIDDEN"
+    },
+    "redocly_lint": "valid; 0 errors and 5 warnings (info license metadata, two existing ambiguous route-template pairs, and health/ready probes without 4XX responses)"
+  },
+  "limits": [
+    "This closes only the brand/category OpenAPI and runtime response slice; remaining response-bearing routes are not all payload-typed.",
+    "Redocly lint advisories and remaining generic response schemas are still open."
+  ],
+  "checkpoint_result": "PARTIAL",
+  "production_or_primary_dev_mutation": false
+}

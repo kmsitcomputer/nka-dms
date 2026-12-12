@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-132",
+  "scenario": "Sales daily remittance; partial Branch remittance; same-branch and Central verification; reconciliation preview; idempotency and duplicate transition rejection.",
+  "environment": {
+    "database": "nka_test_cp132 disposable restore of canonical DEV snapshot, schema version 21; database dropped after test",
+    "api": "Current local API source, isolated listener 127.0.0.1:19081",
+    "apiBinarySha256": "500163fd297ae289ccfb07cfe5ac9fb5b89e9bc835e93d9652f4b4ee1682c6c3",
+    "canonicalDevMutated": false,
+    "productionTouched": false,
+    "testUsers": "Existing Sales/Admin Cabang credentials in clone; QA Central identity created only in clone using test credential hash; all sessions logged out."
+  },
+  "roles": {
+    "sales": {
+      "code": "SALES",
+      "branch": "TST1"
+    },
+    "branchAdmin": {
+      "code": "BRANCH_ADMIN",
+      "branch": "TST1"
+    },
+    "central": {
+      "code": "CENTRAL",
+      "branch": null
+    }
+  },
+  "salesRemittance": {
+    "amountIdr": 1000,
+    "createHttp": 201,
+    "sameIdempotencyKeyReplayHttp": 409,
+    "verifyBySameBranchAdminHttp": 200,
+    "duplicateVerifyHttp": 409,
+    "finalStatus": "verified",
+    "financialMovementCount": 1,
+    "movementAmountIdr": 1000,
+    "branchAccountBalanceIdr": 1000
+  },
+  "partialBranchRemittance": {
+    "amountIdr": 2500,
+    "createByBranchAdminHttp": 201,
+    "sameIdempotencyKeyReplayHttp": 409,
+    "verifyByCentralHttp": 200,
+    "duplicateVerifyHttp": 409,
+    "finalStatus": "verified",
+    "financialMovementCount": 1,
+    "movementAmountIdr": 2500,
+    "centralAccountBalanceIdr": 2500
+  },
+  "reconciliationPreview": {
+    "before": {
+      "omzetIdr": 5125,
+      "biopVerifiedIdr": 0,
+      "feeSalesPaidIdr": 0,
+      "obligationIdr": 5125,
+      "branchRemittanceVerifiedIdr": 0,
+      "branchRemittancePendingIdr": 0,
+      "outstandingIdr": 5125
+    },
+    "afterPendingBranchRemittance": {
+      "omzetIdr": 5125,
+      "biopVerifiedIdr": 0,
+      "feeSalesPaidIdr": 0,
+      "obligationIdr": 5125,
+      "branchRemittanceVerifiedIdr": 0,
+      "branchRemittancePendingIdr": 2500,
+      "outstandingIdr": 5125
+    },
+    "afterCentralVerification": {
+      "omzetIdr": 5125,
+      "biopVerifiedIdr": 0,
+      "feeSalesPaidIdr": 0,
+      "obligationIdr": 5125,
+      "branchRemittanceVerifiedIdr": 2500,
+      "branchRemittancePendingIdr": 0,
+      "outstandingIdr": 2625
+    },
+    "independentArithmetic": "5125 final sales - 0 verified BIOP - 0 paid Sales fee = 5125 branch obligation; 5125 - 2500 verified Branch remittance = 2625 outstanding."
+  },
+  "result": "PASS for isolated DEV remittance/reconciliation scenarios. One immutable financial movement per verified remittance; duplicate requests/transitions rejected without additional effect.",
+  "limitations": "This is a focused API/ledger slice, not all CP-132 business scenarios or Web/Android/iOS UI acceptance. Central supplier receipt, opening-stock import, manifest stock return, other remittance/fee/BIOP interactions, broader role/platform workflow and mockup parity remain open. CP-132 stays PARTIAL.",
+  "cleanup": "PASS; isolated API stopped, nka_test_cp132 dropped, QA Central identity disappeared with clone, temporary dump and isolated media directory removed."
+}

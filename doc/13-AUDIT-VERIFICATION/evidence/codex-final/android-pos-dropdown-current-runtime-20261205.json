@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-05T08:50:33.001255+00:00",
+  "environment": "Android API 37 x86_64 emulator + DEV API",
+  "role": "SALES / TST1",
+  "build": {
+    "gradle": "assembleRelease BUILD SUCCESSFUL",
+    "apkSha256": "4b25f48f208aa2e7879d6d167c6c10171ecad15e767e98b5a4f3fdd6f86ada29",
+    "installedBaseApkSha256": "4b25f48f208aa2e7879d6d167c6c10171ecad15e767e98b5a4f3fdd6f86ada29",
+    "installedMatchesBuild": true,
+    "bundleSha256": "1776ae59b16bce724f00230825a17b896427ab5e599536b137c1bb3d7fd2959a"
+  },
+  "checks": [
+    {
+      "name": "customer-search-picker",
+      "result": "PASS",
+      "evidence": "android-pos-customer-search-current-20261205.png",
+      "query": "Toko",
+      "oneMatchingCustomer": "Toko KMS"
+    },
+    {
+      "name": "customer-selection",
+      "result": "PASS",
+      "evidence": "android-pos-customer-selected-current-20261205.png",
+      "selected": "Toko KMS"
+    },
+    {
+      "name": "product-picker",
+      "result": "PASS",
+      "evidence": "android-pos-product-picker-latest-current-20261205.png",
+      "activePhotoBackedSkus": 4
+    },
+    {
+      "name": "product-selection-and-cart-calculation",
+      "result": "PASS",
+      "evidence": "android-pos-product-selected-latest-current-20261205.png",
+      "selectedSku": "UJ-UM-250-FULL-CREAM",
+      "quantity": "1 PCS",
+      "subtotalIdr": 6042
+    }
+  ],
+  "businessWrites": 0,
+  "salesSubmitted": 0
+}

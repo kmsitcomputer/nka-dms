@@ -1,0 +1,29 @@
+{
+  "checkpoint": "CP-129",
+  "recordedAt": "2026-12-09",
+  "scope": "Source-current iOS device-target build for physical camera remediation",
+  "build": {
+    "command": "xcodebuild -workspace NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /Volumes/Data/Developer/NKA-DMS-CP129-iPhone-Derived CODE_SIGNING_ALLOWED=NO build",
+    "result": "BUILD SUCCEEDED",
+    "artifact": "/Volumes/Data/Developer/NKA-DMS-CP129-iPhone-Derived/Build/Products/Release-iphoneos/NKADMS.app",
+    "size": "43 MiB",
+    "signing": "Disabled; artifact is not installable on a physical iPhone until signed with the authorized Apple development team/profile.",
+    "sha256": {
+      "executable": "ffb230228a2dd79917720a1e8c2da97444040cdbf246d6cb676cee53529d24c8",
+      "mainJsBundle": "5a9e8e0e57bff22e54fd7a7092920e3da5fa022558b75973ab315fd593bfcd5d",
+      "infoPlist": "8b3863bbcde605d0c3c9db2c270dc8a8a1e9666299fbb891e166fd82343ecba7"
+    }
+  },
+  "permissions": {
+    "NSCameraUsageDescription": "NKA-DMS memerlukan kamera untuk mengambil foto bukti kunjungan dan transaksi.",
+    "NSPhotoLibraryUsageDescription": "NKA-DMS memerlukan akses foto untuk memilih bukti kunjungan dan transaksi."
+  },
+  "sourcePath": "apps/mobile/app/(tabs)/field.tsx",
+  "captureFlow": "iOS uses expo-image-picker launchCameraAsync, then persists the returned URI into the app document directory and enqueues it through the existing offline photo queue.",
+  "deviceAvailability": {
+    "command": "xcrun devicectl list devices",
+    "result": "No devices found"
+  },
+  "result": "Current source successfully compiles for generic physical iOS devices and includes camera/photo permission strings. Physical camera presentation, capture, persistence and sync on iPhone remain unverified because no device is connected and the local build is unsigned.",
+  "noPrimaryDevOrProductionWrites": true
+}

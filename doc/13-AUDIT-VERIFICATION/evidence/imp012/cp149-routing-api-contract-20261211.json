@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-149",
+  "scope": "Handler-derived OpenAPI request/success schemas for KMSITRouting directions and OSRM trip optimization",
+  "source_handlers": "apps/api/internal/server/handlers_platform.go and apps/api/internal/routing/{kmsit.go,osrm.go}",
+  "documented_behavior": [
+    "NKA-DMS road routing uses KMSITRouting through the authenticated NKA API; Web/mobile do not receive the gateway credential.",
+    "Profiles are car and motorcycle; requests require 2 to 100 valid longitude/latitude coordinates.",
+    "Directions preserves input order and returns the gateway or KMSITRouting OSRM route shape depending on configured adapter.",
+    "Optimization returns OSRM Trip permutation, route geometry, distances, durations and legs when configured; existing gateway-directions fallback is represented explicitly."
+  ],
+  "validation": {
+    "yaml_parser": "PASS",
+    "focused_schema_assertions": "8/8 PASS",
+    "source_openapi_route_coverage": "195/195; 0 missing",
+    "redocly_cli": "valid, 0 errors, 3 warnings",
+    "warnings": [
+      "OpenAPI info license metadata absent",
+      "Pre-existing ambiguous path overlap: /products/{id}/photos and /products/brands/{id}",
+      "Pre-existing ambiguous path overlap: /products/{id}/photos and /products/categories/{id}"
+    ],
+    "runtime_or_configuration_changed": false
+  },
+  "remaining": "Most remaining generic response schemas belong to other domains; CP-149 remains PARTIAL."
+}

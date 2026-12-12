@@ -1,0 +1,28 @@
+{
+  "checkpoint": "CP-125",
+  "date": "2026-12-09",
+  "scope": "Fresh isolated Android headless BIOP run; observation opened, not yet accepted",
+  "artifact": {
+    "apkSha256": "b84b1439bd5ceae6ea031bfb1117616fa206ebd60d12ab3185831cf5b61ece2a",
+    "package": "com.niaga.kitaabadi.dms"
+  },
+  "device": "emulator-5558, isolated QA AVD; user emulator-5554 untouched",
+  "localEntry": {
+    "entityType": "biop",
+    "amountIdr": 42000,
+    "description": "CP125_BG_ONLY_DIAG_2115",
+    "creation": "Created from the mobile offline BIOP form while Wi-Fi and mobile data were disabled; UI displayed 'BIOP tersimpan di perangkat. Saat tersinkron, statusnya mengikuti verifikasi normal.'",
+    "pendingUiScreenshot": "cp125-android-headless-pending-ui-20261209.png"
+  },
+  "stateAtObservationStart": {
+    "hostTimestamp": "2026-12-09T21:17:04+07:00",
+    "wifiRestored": true,
+    "mobileDataRestored": true,
+    "applicationProcess": "not running after Home and am kill",
+    "scheduledWorkManagerJob": "com.niaga.kitaabadi.dms job ID 6; CONNECTIVITY satisfied; minimum latency +14m59s",
+    "cloneDevCanonicalExpenseBeforeBackgroundRun": 0,
+    "primaryDevOrProductionWrites": false
+  },
+  "result": "Pending natural WorkManager observation. Do not reopen the app before checking API logs and clone DB; a foreground sync would invalidate background-only attribution.",
+  "status": "PARTIAL"
+}

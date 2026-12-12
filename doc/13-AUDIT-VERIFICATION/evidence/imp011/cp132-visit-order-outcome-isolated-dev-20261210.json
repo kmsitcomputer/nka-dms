@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-132",
+  "scenario": "Sales GPS visit; require and persist no-order reason; associate a submitted POS transaction with visit completion.",
+  "environment": {
+    "database": "nka_cp132_visit_20261210, disposable PostgreSQL restore of canonical DEV and dropped after test",
+    "api": "Current-source API image on isolated listener 127.0.0.1:19083",
+    "apiImage": "sha256:46d8e74e60daa21efd887a31d50dece7a589c9cdbcfee89521ad0d2e894d2209",
+    "apiBinarySha256": "12b1014666ded4ad244a0a2e3b31af7cf4c67e0776340796219e269cb566007e",
+    "canonicalDevMutated": false,
+    "productionTouched": false
+  },
+  "actor": "SALES / TST1 test account in the database clone; customer Toko KMS and all test state were clone-local",
+  "noOrderVisit": {
+    "gpsCheckInHttp": 201,
+    "checkoutWithoutReasonHttp": 400,
+    "errorCode": "NO_ORDER_REASON_REQUIRED",
+    "checkoutWithReasonHttp": 200,
+    "result": "checked_out_without_order",
+    "reason": "Toko tidak menerima pesanan hari ini",
+    "reasonVisibleAfterReload": true
+  },
+  "orderedVisit": {
+    "gpsCheckInHttp": 201,
+    "salesTransactionHttp": 201,
+    "salesTransactionStatus": "pending_verification",
+    "checkoutWithoutReasonHttp": 200,
+    "result": "checked_out_with_order",
+    "noOrderReason": null,
+    "visitVisibleAsClosedAfterReload": true
+  },
+  "findingAndFix": "Initial isolated E2E showed the no-order detector accepted only finalized sales, but Sales POS submits a real order as pending_verification. Detector now counts pending_verification, verified, or finalized transactions created since check-in; draft transactions do not count.",
+  "cleanup": "PASS; isolated API stopped, clone database dropped, temporary dump and container copy deleted."
+}

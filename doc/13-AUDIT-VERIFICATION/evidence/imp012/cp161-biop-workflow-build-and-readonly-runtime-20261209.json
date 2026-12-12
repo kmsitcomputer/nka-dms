@@ -1,0 +1,76 @@
+{
+  "checkpoint": "CP-161",
+  "capturedAt": "2026-12-09T04:25:00+07:00",
+  "scope": "BIOP Web/Mobile implementation, primary DEV API role reads, and OpenAPI schema; no expense, category, reimbursement, liability, or financial movement was created.",
+  "implementation": {
+    "web": "BiopPage wired to /biop: Central category creation, Owner/Admin/Sales expense creation with optional image upload, scoped list/search, verification, same-day reimbursement to active same-branch account, and Branch Admin Sales-liability action.",
+    "mobile": "BIOP screen now implements Central category management, Owner/Admin/Sales online expense entry with camera/gallery proof upload, scoped list/search, verification, same-day reimbursement selector, and Branch Admin Sales-liability action. Offline BIOP draft route remains available.",
+    "backend": "Active category endpoint now returns an empty array rather than null and checks row scan/query errors. No category or expense data was seeded.",
+    "openapi": "BIOP category and expense request/response shapes now specify array, photoFileId, status, settlement disposition, and branch scope fields."
+  },
+  "verification": {
+    "mobileTypeScript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "mobileBundles": "PASS: Expo export for Android and iOS",
+    "androidBundleSha256": "66bbbfaeb85f9bc73f6fcce896e79a8d65b38e56faf4f28c920d744ae88b71cb",
+    "iosBundleSha256": "256befc76ce259fce1d2e3c75d35f0d67ee567d3d64760820b74a96be30cbe31",
+    "webBuild": "PASS: Docker Node 22 Vite production build; image sha256:607bfd46874ae10a180c2f3095970d83f45a56a07d656b8c10177ffd5efc4494",
+    "devWebContainerImageMatches": "true",
+    "devVhost": "PASS: https://nkadms.kmsit.localhost returned HTTP 200",
+    "browser": "PASS: headless Chromium authenticated Central, opened /biop, rendered category panel and empty expense state without JavaScript errors; screenshot cp161-web-biop-central-empty-20261209.png",
+    "apiFocusedTests": "PASS: go test ./internal/server",
+    "devApiImage": "sha256:e83bab550bff368a641a62f50b8d97a6336a90d56a12bd00c12004988084f6c4",
+    "devApiBinarySha256": "a2bbb9dcda9c6aab0810519443b2376a37420a036adeecf598b2a8cf78efefd2",
+    "devApiBinaryMatchesImage": "true",
+    "devApiReadiness": "PASS: /readyz returned ready",
+    "roleApiReads": {
+      "CENTRAL": "200, empty expense/category arrays",
+      "BRANCH_OWNER": "200, empty expense/category arrays",
+      "BRANCH_ADMIN": "200, empty expense/category arrays",
+      "SALES": "200, empty expense/category arrays",
+      "WAREHOUSE": "403 as expected",
+      "PARTNER": "403 as expected"
+    },
+    "openapi": "PASS: YAML parsed; BIOP schema assertions passed; route-method coverage 193/193"
+  },
+  "limitations": [
+    "DEV has no active expense categories or BIOP records, so create/verify/settle flows were not runtime-mutated.",
+    "Mobile was typechecked and exported to Android/iOS bundles but not installed/runtime-interacted in this evidence.",
+    "Web evidence covers Central empty state only; other roles and action flows need interactive acceptance."
+  ],
+  "result": "Canonical DEV-clone backend workflows pass and their business fixtures are cleaned. Web Central empty-state UI is runtime-verified; mobile UI has build/bundle evidence only, and Web action mutations plus Android/iOS interactive acceptance remain partial.",
+  "isolatedCloneWorkflow": {
+    "apiImage": "sha256:e83bab550bff368a641a62f50b8d97a6336a90d56a12bd00c12004988084f6c4",
+    "database": "nka_imp010_continue_20261208 clone; primary DEV database untouched",
+    "reimbursementPath": {
+      "centralCategoryCreate": "201",
+      "salesProofUpload": "201",
+      "salesExpenseCreatePending": "201",
+      "branchAdminVerify": "200",
+      "sameDayBranchReimburse": "201",
+      "financialMovement": "one exact +1234 IDR movement",
+      "postState": "verified / reimbursed"
+    },
+    "salesLiabilityPath": {
+      "salesExpenseCreate": "201",
+      "branchAdminVerify": "200",
+      "nonAdminLiabilityDenied": "403",
+      "branchAdminLiability": "201",
+      "duplicateLiability": "409",
+      "reimbursementAfterLiability": "409",
+      "postState": "sales_liability / 4321 IDR"
+    },
+    "exactFixtureCleanup": "PASS: category, expense, file, temporary financial account, reimbursement, liability, and financial movement fixture counts returned to zero in clone DB; temporary API container stopped. Append-only QA audit events remain in clone DB as test trace.",
+    "reimbursementFixtureIds": {
+      "category": "6b9dc2b5-5255-4320-bc13-eebbfa16fe7a",
+      "account": "51b0ae4d-c06d-4a6f-8b85-7585853df1e1",
+      "file": "3707f620-29ff-48b8-8e45-0a0dd24ee352",
+      "expense": "6231993c-241b-4ac8-93ee-88d9654e4c83",
+      "reimbursement": "b3223d14-ccbd-4c3c-834c-3d63c50b278d"
+    },
+    "liabilityFixtureIds": {
+      "category": "5dc54660-bd84-441c-a212-5c559d7b8b92",
+      "expense": "66404f5d-5429-48c0-b4a1-54243335d8a4",
+      "liability": "3c5e00eb-1989-4bd7-997b-ef9a859bc1b2"
+    }
+  }
+}

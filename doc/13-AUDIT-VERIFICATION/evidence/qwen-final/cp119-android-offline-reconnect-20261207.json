@@ -1,0 +1,35 @@
+{
+  "checkpoint": "CP-119",
+  "timestamp": "2026-12-07T21:13:05+07:00",
+  "environment": "NKA DEV only; isolated Android 37 x86_64 AVD; current-source Release APK 9b4d9b473dcc0b634f55d4c6435dec4a752e9645d148f97dfe1eb01b9a6a79fa; Sales/TST1 session",
+  "scenario": {
+    "record": "QA-CP119-OFFLINE-RETRY-20261207",
+    "location": {"latitude": -6.9175, "longitude": 107.6191, "accuracyMeters": 5},
+    "photo": {"sha256": "5c45c16c9c64d6aa8de86a61a1fa6091eda35475db6f5a158fd2ae2c0cda9698", "source": "temporary isolated AVD gallery image; deleted after test"},
+    "offlineProof": "Android status showed airplane mode, Wi-Fi and data disabled; adb ping to DEV gateway 10.0.2.2 returned Network is unreachable before Save.",
+    "offlineSave": "PASS; app displayed 'Disimpan ke outbox lokal — akan disinkronkan saat online.'; UI showed 1 customer waiting, 0 failed.",
+    "reconnect": "PASS; Wi-Fi restored, manual synchronization completed; UI reported 1 sent, 0 failed, 1 customer updated; local customer status synced / server applied.",
+    "serverEvidence": {
+      "POST /api/v1/files/upload": 201,
+      "POST /api/v1/sync/push_first_device_attempt": 403,
+      "POST /api/v1/sync/devices/register": 200,
+      "POST /api/v1/sync/push_retry": 202,
+      "GET /api/v1/sync/changes": 200,
+      "syncOutboxId": "b511be71-b1d3-4e71-bde6-cf9a457f5812",
+      "syncOutboxFinalStatus": "applied",
+      "customerId": "c5160cd8-fc9c-49ef-9214-72ae15defef9",
+      "photoFileId": "dd41ba37-c118-4c5f-9a26-6fe5d6e404ad"
+    }
+  },
+  "cleanup": {
+    "preflight": "No foreign-key references to the exact customer/photo; broad customer_id/file_id/photo_file_id/attachment_file_id scan found only the customer's own photo link; no sync_conflicts row referenced the exact outbox ID.",
+    "deleted": ["exact QA customer", "exact photo files row", "exact media blob", "exact applied QA sync_outbox row", "isolated AVD app data and temporary gallery image"],
+    "postcondition": {"customerRows": 0, "fileRows": 0, "mediaBlobPresent": false, "qaSyncOutboxRows": 0}
+  },
+  "screenshots": [
+    "cp119-android-offline-reconnect-20261207/offline-queued.png",
+    "cp119-android-offline-reconnect-20261207/outbox-pending.png",
+    "cp119-android-offline-reconnect-20261207/reconnected-applied.png"
+  ],
+  "result": "PASS for Android offline customer photo Save and reconnect path only; CP-119 remains PARTIAL pending broader platform/lifecycle coverage."
+}

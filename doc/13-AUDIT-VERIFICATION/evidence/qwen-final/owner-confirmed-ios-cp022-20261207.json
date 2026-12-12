@@ -1,0 +1,17 @@
+{
+  "checkpoint": "CP-022",
+  "platform": "iOS",
+  "status": "PASS",
+  "evidence_type": "OWNER_CONFIRMED",
+  "date": "2026-12-07",
+  "attestation": "Owner states: 'di ios cp-22 sudah saya uji juga dan sudah bisa'. Recorded as Owner-confirmed iOS acceptance; no independent retest is implied by this record.",
+  "acceptance_scope": [
+    "Tambah produk",
+    "Edit produk",
+    "Nonaktifkan produk",
+    "Aktifkan kembali produk",
+    "Penolakan SKU duplikat",
+    "Produk nonaktif tidak muncul di katalog",
+    "Pembatasan pengelolaan hanya oleh Pusat"
+  ]
+}

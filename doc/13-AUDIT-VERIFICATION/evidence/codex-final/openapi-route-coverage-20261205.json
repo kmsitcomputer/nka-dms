@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05",
+  "scope": "OpenAPI Go-handler route/method coverage",
+  "source_route_method_pairs": 174,
+  "openapi_route_method_pairs": 179,
+  "unmatched_source_route_method_pairs": 0,
+  "contract_paths": 146,
+  "unique_generated_operation_ids": 98,
+  "checker": "scripts/check-openapi-route-coverage.py",
+  "checker_sha256": "941a09a09f4284e6ea532fc7aac8c368ce1c18e7afd9f0449e2faa66130fc1d7",
+  "openapi_sha256": "663e8581f895c825b5afa69fabab0273b77ca44b94e6692625988666c23a3c7d",
+  "validation": {
+    "route_coverage": "PASS: 174 source method/path pairs, zero missing",
+    "yaml_parse": "PASS (Ruby Psych)",
+    "operation_id_uniqueness": "PASS: 179 unique operationIds",
+    "redocly_cli": "PASS: valid OpenAPI 3.1 description; one info-license advisory remains because license policy is not specified in locked sources."
+  },
+  "limitation": "Request JSON property names/types are source-derived for 30 handlers; body required property lists and response payload schemas are not exhaustive. DB constraint/concurrency coverage and exhaustive action permission mapping also remain incomplete. CP-149/FAV-T10 stays PARTIAL.",
+  "production_touched": false,
+  "unique_operation_ids": 179,
+  "request_contracts": {
+    "go_source_typed_json_bodies": 30,
+    "bodyless_actions_without_request_body": 21,
+    "multipart_upload_contracts": 1,
+    "remaining_entity_payload_extension": "/sync/push payload is intentionally entity-specific JSON; exact per-entity schemas are still open"
+  },
+  "response_contracts": {
+    "handler_status_sets_updated": 96,
+    "response_body_schemas": "not exhaustively defined; operation responses retain status descriptions without complete response payload schemas"
+  }
+}

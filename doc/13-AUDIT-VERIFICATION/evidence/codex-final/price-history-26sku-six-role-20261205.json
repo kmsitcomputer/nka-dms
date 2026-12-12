@@ -1,0 +1,58 @@
+{
+  "verified_at": "2026-12-05 Asia/Jakarta",
+  "environment": "Local DEV API; GET only; six authorized roles; no price writes",
+  "api_image_id": "sha256:4c3c9b4feeb759123f74958753f547c67acac85aefcfd1584ed231c4c8ba537e",
+  "sku_count": 26,
+  "roles": {
+    "CENTRAL": {
+      "product_list_http": 200,
+      "products": 26,
+      "history_http": 200,
+      "history_rows": 26,
+      "skus_with_history": 26
+    },
+    "BRANCH_OWNER": {
+      "product_list_http": 200,
+      "products": 26,
+      "history_http": 200,
+      "history_rows": 26,
+      "skus_with_history": 26
+    },
+    "BRANCH_ADMIN": {
+      "product_list_http": 200,
+      "products": 26,
+      "history_http": 200,
+      "history_rows": 26,
+      "skus_with_history": 26
+    },
+    "WAREHOUSE": {
+      "product_list_http": 200,
+      "products": 26,
+      "history_http": 200,
+      "history_rows": 26,
+      "skus_with_history": 26
+    },
+    "SALES": {
+      "product_list_http": 200,
+      "products": 26,
+      "history_http": 200,
+      "history_rows": 26,
+      "skus_with_history": 26
+    },
+    "PARTNER": {
+      "product_list_http": 200,
+      "products": 26,
+      "history_http": 200,
+      "history_rows": 26,
+      "skus_with_history": 26
+    }
+  },
+  "assertions": [
+    "all 26 SKU have at least one stored history row",
+    "history order is descending effectiveAt",
+    "all stored price values and conversions are positive",
+    "same history payload across six roles",
+    "stable product IDs across roles",
+    "no mutation endpoints called"
+  ]
+}

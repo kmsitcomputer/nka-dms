@@ -1,0 +1,31 @@
+{
+  "checkpoint_ids": ["CP-009"],
+  "timestamp_local": "2026-12-06 Asia/Jakarta",
+  "environment": "NKA-DMS DEV only",
+  "build": {
+    "command": "docker compose -f deploy/docker/docker-compose.dev.yml build --no-cache api",
+    "result": "PASS",
+    "image_id": "sha256:3d8e4d288e80444f4da6fc972b84b3ec4018ad957939649dfc4bed1786d6f2ee"
+  },
+  "runtime": {
+    "container_id": "ca71a730e78be10d4db1dcb9621adfc790bd8feb3362f5d59937866ae5254ec1",
+    "running_image_id": "sha256:3d8e4d288e80444f4da6fc972b84b3ec4018ad957939649dfc4bed1786d6f2ee",
+    "embedded_binary": "/app/nka-api",
+    "embedded_binary_sha256": "417e49e22983d278da6588afb54ebc614497a48dc8de70532e59463f02940725",
+    "healthz_http": 200,
+    "local_https_vhost_http": 200,
+    "database_migration": 20,
+    "redis": "PONG",
+    "postgres": "healthy"
+  },
+  "scoped_source_checks": {
+    "commands": [
+      "go test ./internal/server ./internal/routing ./internal/business ./internal/inventory",
+      "go vet ./internal/server ./internal/routing ./internal/business ./internal/inventory",
+      "go build ./cmd/api"
+    ],
+    "result": "PASS",
+    "exit_code": 0
+  },
+  "limits": "No production service was modified. API health and targeted Go package verification do not constitute full business acceptance."
+}

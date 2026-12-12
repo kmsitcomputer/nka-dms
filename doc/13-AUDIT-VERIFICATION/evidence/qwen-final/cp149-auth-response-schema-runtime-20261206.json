@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-06T17:45:50.459258+07:00",
+  "environment": "DEV API 127.0.0.1:19080; read-only auth response validation",
+  "spec": "contracts/openapi/nka-api-v1.yaml",
+  "checks": {
+    "yamlParsed": true,
+    "localSchemaRefs": 40,
+    "unresolvedLocalRefs": 0,
+    "sourceRouteMethodPairs": 193,
+    "documentedRouteMethodPairs": 193,
+    "missingRouteMethodPairs": 0,
+    "operationsWithJsonSuccessSchema": 43,
+    "operationsWithoutJsonSuccessSchema": 150
+  },
+  "routeCoverageOutput": "Source route-method pairs: 193\nOpenAPI route-method pairs: 193\nMissing route-method pairs: 0",
+  "runtime": {
+    "timestamp": "2026-12-06T17:45:50.459258+07:00",
+    "loginStatus": 200,
+    "loginDataKeys": [
+      "accessToken",
+      "expiresAt",
+      "refreshToken"
+    ],
+    "meStatus": 200,
+    "meDataKeys": [
+      "branchCode",
+      "fullName",
+      "mustChangePassword",
+      "permissions",
+      "roleCode",
+      "roleId",
+      "userId",
+      "username"
+    ],
+    "permissionsValueType": "boolean",
+    "roleCode": "CENTRAL"
+  },
+  "schemaValidation": "Observed login envelope keys exactly match AuthSessionEnvelope; observed auth/me keys, UUID/string/boolean values and boolean permissions match UserContextEnvelope; access and refresh tokens were not recorded.",
+  "note": "Added response schemas for POST /auth/login and GET /auth/me based on auth_handlers.go, httpx envelope and auth.UserContext. No API source/runtime changes."
+}

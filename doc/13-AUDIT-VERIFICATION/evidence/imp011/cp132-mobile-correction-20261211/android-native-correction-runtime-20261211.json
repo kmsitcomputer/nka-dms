@@ -1,0 +1,39 @@
+{
+  "checkpoint": "CP-132",
+  "platform": "Android Emulator",
+  "environment": "Source-current Expo development bundle connected to isolated DEV snapshot API at localhost port 19082; isolated database nka_test_cp132_mobile_20261211. Canonical DEV database was not used for mutation.",
+  "identity": "BRANCH_ADMIN / TST1 authenticated with the Owner-provided test account; credentials omitted.",
+  "transaction": "TX-1796854418127556055",
+  "steps": [
+    "Opened the Android Penjualan screen and located the finalized transaction in history.",
+    "Opened its Koreksi transaksi final form; current transaction detail loaded through the API with HTTP 200.",
+    "The correction form displayed product, PCS quantity, PCS price, payment method and amount, correction total, and required reason input.",
+    "No correction was submitted; the transaction and all downstream state in this Android session remain unchanged."
+  ],
+  "screenshot": {
+    "path": "android-native-correction-loaded-20261211.png",
+    "sha256": "1c7b8e5b45d43ea92121cf72a24925fdb602f4b5b9e2af52c3fb984181bc6cb3"
+  },
+  "result": "Android correction form load is verified from prior evidence only. This recheck did not verify native correction form loading or submission against the clone; CP-132 remains PARTIAL.",
+  "isolated_clone_recheck_2026_12_11": {
+    "result": "incomplete_no_business_mutation",
+    "database": "nka_test_cp132_native_20261211",
+    "api_port": 19082,
+    "api_binary": "/tmp/nka-api-cp132-native",
+    "test_android_serial": "emulator-5556",
+    "debug_apk_sha256": "4cadbd12bea4268a94021bea2af39710d9ada83631baa05ef61d786d3dfffba6",
+    "dev_bundle_url": "http://10.0.2.2:8083",
+    "ui_result": "Development Client loaded current Metro app and showed login; unreliable emulator text injection corrupted username, so authenticated mutation was not submitted.",
+    "safety": "Canonical DEV database and primary emulator were not used for any mutation. Clone was disposable.",
+    "cleanup": "Disposable clone database, API process, APK emulator and Metro were stopped/removed after failed UI input.",
+    "status": "CP-132 remains PARTIAL; Android native correction write not proven."
+  },
+  "isolated_clone_recheck_2026_12_12": {
+    "database": "nka_test_cp132_native_20261211 restored from retained DEV snapshot; exactly one finalized transaction verified.",
+    "api": "Source-current API started on port 19082 against the clone. Direct Branch Admin auth POST returned HTTP 200.",
+    "android": "Existing isolated AVD NKA-CP022-Isolated-20261206 successfully booted on emulator-5556; the current-source Metro bundle on port 8083 bundled and the app displayed a Branch Admin screen with the test transaction number.",
+    "verification_limit": "API access log showed no Android login or detail request during this UI pass, and tapping Koreksi transaksi final did not produce a request or open the correction form. The displayed session cannot therefore be proven to have used the clone API. No transaction correction was submitted.",
+    "safety": "Primary emulator emulator-5554 was not touched. Clone database, API process, Metro and test AVD were stopped/removed after the pass.",
+    "result": "Native Android correction mutation remains unverified; CP-132 remains PARTIAL."
+  }
+}

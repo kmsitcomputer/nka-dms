@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "checkpoint": "CP-021",
+  "scope": "Central brand/category manager remediation",
+  "api": {
+    "dev_image": "sha256:e2922de631d42fcf36ac48af3458145bae721683728f2be13ab7b9e20bb970d9",
+    "binary_sha256": "d99a43a12fecb913611a47e921f5882e143d93830930620f351945a566ebea29",
+    "health": 200,
+    "openapi_coverage": "193 source operations / 193 documented / 0 missing"
+  },
+  "web": {
+    "dev_vhost": "https://nkadms.kmsit.localhost",
+    "result": "PASS",
+    "flows": [
+      "Pusat created, renamed, deactivated and reactivated a QA brand",
+      "Pusat created, renamed, deactivated and reactivated a QA category",
+      "Admin Cabang list read returned 200; taxonomy PATCH was denied 403",
+      "deactivation of taxonomy referenced by active products was rejected 409"
+    ],
+    "cleanup": "Only the exact QA brand/category rows created by this verification were removed after confirming no product references; no product, price, stock, sale or transaction data was changed.",
+    "screenshot": "web-product-taxonomy-manager-20261206.png"
+  },
+  "mobile": {
+    "android_release_build": "PASS; prior current-source Android Release build completed and updated the existing emulator",
+    "ios_release_build": "PASS; expo-router entry bundled 1163 modules, Xcode Release build succeeded, app installed and launched on iPhone 17 Pro simulator",
+    "ios_executable_sha256": "6a64c44138129990495b7fb811cd883ff35c4e9c91e6daa4378bcf4e9b15b9aa",
+    "ios_launch_screenshot": "ios-current-taxonomy-release-launch-20261206.png",
+    "taxonomy_runtime_flow": "NOT VERIFIED",
+    "note": "Build/launch is not treated as acceptance of the manager workflow. Android simulator login field automation did not submit valid credentials; iOS was left at the rendered login screen. Existing local offline visit queue was preserved."
+  },
+  "checkpoint_status": "PARTIAL; Web manager behavior and role protection pass, but native taxonomy create/edit/status workflows remain unverified."
+}

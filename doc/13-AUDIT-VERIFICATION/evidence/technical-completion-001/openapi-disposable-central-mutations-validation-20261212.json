@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "disposable clone of local DEV canonical database with isolated API container",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "Central login in disposable clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central creates branch",
+      "status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "Central updates branch profile fields",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central deactivates branch",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central reactivates branch",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central creates brand",
+      "status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "Central edits brand",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central creates category",
+      "status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "Central edits category",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central creates warehouse employee",
+      "status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "Central edits employee profile",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central deactivates employee",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central reactivates employee",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin login in disposable clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin cannot create Central brand",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin cannot create branch",
+      "status": 403,
+      "result": "PASS"
+    }
+  ],
+  "passed": 16,
+  "failed": 0,
+  "result": "PASS"
+}

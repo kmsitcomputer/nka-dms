@@ -1,0 +1,29 @@
+{
+  "recorded_at_local": "2026-12-11T01:46+0700",
+  "checkpoint": "CP-149",
+  "scope": "Inventory balance read response conforms to the documented array shape and reports database scan/iteration failures rather than silently returning incomplete rows.",
+  "source_change": {
+    "file": "apps/api/internal/server/handlers_operations.go",
+    "handler": "listBalances",
+    "details": [
+      "Initialize result as a non-nil empty slice so empty result serializes as [] rather than null.",
+      "Return HTTP 500 when a row scan fails instead of ignoring the scan error.",
+      "Return HTTP 500 on rows.Err() after iteration."
+    ]
+  },
+  "verification": {
+    "go_test": "PASS: go test ./internal/server -count=1",
+    "dev_api_image_rebuilt_from_current_source": true,
+    "running_container_image_matches_built_image": true,
+    "healthz": "HTTP 200 {\"data\":{\"status\":\"ok\"}}",
+    "local_dev_vhost": "HTTP 200",
+    "git_diff_check": "PASS"
+  },
+  "runtime_read_probe": {
+    "status": "not_verified",
+    "reason": "the provided test account returned HTTP 401 during login; no authenticated balance payload claim is made"
+  },
+  "business_data_changed": false,
+  "production_changed": false,
+  "cp149_status": "PARTIAL"
+}

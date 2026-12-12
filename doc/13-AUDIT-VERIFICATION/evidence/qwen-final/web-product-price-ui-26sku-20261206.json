@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-06",
+  "role": "CENTRAL",
+  "surface": "Web",
+  "catalogRows": 26,
+  "historyPass": 26,
+  "editPriceAndSchedulePass": 26,
+  "apiErrors": [],
+  "results": [
+    {
+      "sku": "UJ-SAJ-250",
+      "name": "Sari Asem Jawa 250 ml",
+      "qty": "24 PCS",
+      "pcs": "Rp 5.125",
+      "carton": "Rp 123.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSari Asem Jawa 250 ml\n\nUJ-SAJ-250\n\nINIT-UJ-SAJ-250\nHarga berlaku\n\nRp 5.125 / PCS · Rp 123.000 / karton\n\nBerlaku 5/12/2026, 12.15.38 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-SKH-250",
+      "name": "Sari Kacang Hijau 250 ml",
+      "qty": "24 PCS",
+      "pcs": "Rp 4.104",
+      "carton": "Rp 98.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSari Kacang Hijau 250 ml\n\nUJ-SKH-250\n\nINIT-UJ-SKH-250\nHarga berlaku\n\nRp 4.104 / PCS · Rp 98.500 / karton\n\nBerlaku 5/12/2026, 12.15.38 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-125-COKLAT",
+      "name": "Susu Ultra UHT 125 ml — Coklat",
+      "qty": "40 PCS",
+      "pcs": "Rp 2.938",
+      "carton": "Rp 117.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 125 ml — Coklat\n\nUJ-UM-125-COKLAT\n\nINIT-UJ-UM-125-COKLAT\nHarga berlaku\n\nRp 2.938 / PCS · Rp 117.500 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 40 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-125-FULL-CREAM",
+      "name": "Susu Ultra UHT 125 ml — Full Cream",
+      "qty": "40 PCS",
+      "pcs": "Rp 2.938",
+      "carton": "Rp 117.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 125 ml — Full Cream\n\nUJ-UM-125-FULL-CREAM\n\nINIT-UJ-UM-125-FULL-CREAM\nHarga berlaku\n\nRp 2.938 / PCS · Rp 117.500 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 40 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-125-STROBERI",
+      "name": "Susu Ultra UHT 125 ml — Stroberi",
+      "qty": "40 PCS",
+      "pcs": "Rp 2.938",
+      "carton": "Rp 117.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 125 ml — Stroberi\n\nUJ-UM-125-STROBERI\n\nINIT-UJ-UM-125-STROBERI\nHarga berlaku\n\nRp 2.938 / PCS · Rp 117.500 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 40 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-1000-COKLAT",
+      "name": "Susu Ultra UHT 1 Liter — Coklat",
+      "qty": "12 PCS",
+      "pcs": "Rp 18.125",
+      "carton": "Rp 217.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 1 Liter — Coklat\n\nUJ-UM-1000-COKLAT\n\nINIT-UJ-UM-1000-COKLAT\nHarga berlaku\n\nRp 18.125 / PCS · Rp 217.500 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 12 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-1000-FULL-CREAM",
+      "name": "Susu Ultra UHT 1 Liter — Full Cream",
+      "qty": "12 PCS",
+      "pcs": "Rp 18.125",
+      "carton": "Rp 217.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 1 Liter — Full Cream\n\nUJ-UM-1000-FULL-CREAM\n\nINIT-UJ-UM-1000-FULL-CREAM\nHarga berlaku\n\nRp 18.125 / PCS · Rp 217.500 / karton\n\nBerlaku 5/12/2026, 12.15.35 · 12 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-200-BLUEBERRY",
+      "name": "Susu Ultra UHT 200 ml — Blueberry",
+      "qty": "24 PCS",
+      "pcs": "Rp 4.688",
+      "carton": "Rp 112.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 200 ml — Blueberry\n\nUJ-UM-200-BLUEBERRY\n\nINIT-UJ-UM-200-BLUEBERRY\nHarga berlaku\n\nRp 4.688 / PCS · Rp 112.500 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-200-BUTTERSCOTCH",
+      "name": "Susu Ultra UHT 200 ml — Butterscotch",
+      "qty": "24 PCS",
+      "pcs": "Rp 4.688",
+      "carton": "Rp 112.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 200 ml — Butterscotch\n\nUJ-UM-200-BUTTERSCOTCH\n\nINIT-UJ-UM-200-BUTTERSCOTCH\nHarga berlaku\n\nRp 4.688 / PCS · Rp 112.500 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-200-CARAMEL",
+      "name": "Susu Ultra UHT 200 ml — Caramel",
+      "qty": "24 PCS",
+      "pcs": "Rp 4.688",
+      "carton": "Rp 112.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 200 ml — Caramel\n\nUJ-UM-200-CARAMEL\n\nINIT-UJ-UM-200-CARAMEL\nHarga berlaku\n\nRp 4.688 / PCS · Rp 112.500 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-200-COKLAT",
+      "name": "Susu Ultra UHT 200 ml — Coklat",
+      "qty": "24 PCS",
+      "pcs": "Rp 4.688",
+      "carton": "Rp 112.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 200 ml — Coklat\n\nUJ-UM-200-COKLAT\n\nINIT-UJ-UM-200-COKLAT\nHarga berlaku\n\nRp 4.688 / PCS · Rp 112.500 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-200-FULL-CREAM",
+      "name": "Susu Ultra UHT 200 ml — Full Cream",
+      "qty": "24 PCS",
+      "pcs": "Rp 4.688",
+      "carton": "Rp 112.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 200 ml — Full Cream\n\nUJ-UM-200-FULL-CREAM\n\nINIT-UJ-UM-200-FULL-CREAM\nHarga berlaku\n\nRp 4.688 / PCS · Rp 112.500 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-200-STROBERI",
+      "name": "Susu Ultra UHT 200 ml — Stroberi",
+      "qty": "24 PCS",
+      "pcs": "Rp 4.688",
+      "carton": "Rp 112.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 200 ml — Stroberi\n\nUJ-UM-200-STROBERI\n\nINIT-UJ-UM-200-STROBERI\nHarga berlaku\n\nRp 4.688 / PCS · Rp 112.500 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-200-TARO",
+      "name": "Susu Ultra UHT 200 ml — Taro",
+      "qty": "24 PCS",
+      "pcs": "Rp 4.688",
+      "carton": "Rp 112.500",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 200 ml — Taro\n\nUJ-UM-200-TARO\n\nINIT-UJ-UM-200-TARO\nHarga berlaku\n\nRp 4.688 / PCS · Rp 112.500 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-250-COKLAT",
+      "name": "Susu Ultra UHT 250 ml — Coklat",
+      "qty": "24 PCS",
+      "pcs": "Rp 6.042",
+      "carton": "Rp 145.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 250 ml — Coklat\n\nUJ-UM-250-COKLAT\n\nINIT-UJ-UM-250-COKLAT\nHarga berlaku\n\nRp 6.042 / PCS · Rp 145.000 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-250-FULL-CREAM",
+      "name": "Susu Ultra UHT 250 ml — Full Cream",
+      "qty": "24 PCS",
+      "pcs": "Rp 6.042",
+      "carton": "Rp 145.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 250 ml — Full Cream\n\nUJ-UM-250-FULL-CREAM\n\nINIT-UJ-UM-250-FULL-CREAM\nHarga berlaku\n\nRp 6.042 / PCS · Rp 145.000 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-UM-250-STROBERI",
+      "name": "Susu Ultra UHT 250 ml — Stroberi",
+      "qty": "24 PCS",
+      "pcs": "Rp 6.042",
+      "carton": "Rp 145.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nSusu Ultra UHT 250 ml — Stroberi\n\nUJ-UM-250-STROBERI\n\nINIT-UJ-UM-250-STROBERI\nHarga berlaku\n\nRp 6.042 / PCS · Rp 145.000 / karton\n\nBerlaku 5/12/2026, 12.15.36 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-TK-300-APEL",
+      "name": "Teh Kotak UHT 300 ml — Apel",
+      "qty": "24 PCS",
+      "pcs": "Rp 3.250",
+      "carton": "Rp 78.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nTeh Kotak UHT 300 ml — Apel\n\nUJ-TK-300-APEL\n\nINIT-UJ-TK-300-APEL\nHarga berlaku\n\nRp 3.250 / PCS · Rp 78.000 / karton\n\nBerlaku 5/12/2026, 12.15.38 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-TK-300-BLACKCURRANT",
+      "name": "Teh Kotak UHT 300 ml — Blackcurrant",
+      "qty": "24 PCS",
+      "pcs": "Rp 3.250",
+      "carton": "Rp 78.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nTeh Kotak UHT 300 ml — Blackcurrant\n\nUJ-TK-300-BLACKCURRANT\n\nINIT-UJ-TK-300-BLACKCURRANT\nHarga berlaku\n\nRp 3.250 / PCS · Rp 78.000 / karton\n\nBerlaku 5/12/2026, 12.15.38 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-TK-300-JASMINE",
+      "name": "Teh Kotak UHT 300 ml — Jasmine",
+      "qty": "24 PCS",
+      "pcs": "Rp 3.250",
+      "carton": "Rp 78.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nTeh Kotak UHT 300 ml — Jasmine\n\nUJ-TK-300-JASMINE\n\nINIT-UJ-TK-300-JASMINE\nHarga berlaku\n\nRp 3.250 / PCS · Rp 78.000 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-TK-300-LECI",
+      "name": "Teh Kotak UHT 300 ml — Leci",
+      "qty": "24 PCS",
+      "pcs": "Rp 3.250",
+      "carton": "Rp 78.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nTeh Kotak UHT 300 ml — Leci\n\nUJ-TK-300-LECI\n\nINIT-UJ-TK-300-LECI\nHarga berlaku\n\nRp 3.250 / PCS · Rp 78.000 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-TK-300-LEMON",
+      "name": "Teh Kotak UHT 300 ml — Lemon",
+      "qty": "24 PCS",
+      "pcs": "Rp 3.250",
+      "carton": "Rp 78.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nTeh Kotak UHT 300 ml — Lemon\n\nUJ-TK-300-LEMON\n\nINIT-UJ-TK-300-LEMON\nHarga berlaku\n\nRp 3.250 / PCS · Rp 78.000 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-TK-300-MANGGA",
+      "name": "Teh Kotak UHT 300 ml — Mangga",
+      "qty": "24 PCS",
+      "pcs": "Rp 3.250",
+      "carton": "Rp 78.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nTeh Kotak UHT 300 ml — Mangga\n\nUJ-TK-300-MANGGA\n\nINIT-UJ-TK-300-MANGGA\nHarga berlaku\n\nRp 3.250 / PCS · Rp 78.000 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 24 PCS/karton"
+    },
+    {
+      "sku": "UJ-MIMI-125-COKLAT",
+      "name": "Ultra Mimi UHT 125 ml — Coklat",
+      "qty": "40 PCS",
+      "pcs": "Rp 2.975",
+      "carton": "Rp 119.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nUltra Mimi UHT 125 ml — Coklat\n\nUJ-MIMI-125-COKLAT\n\nINIT-UJ-MIMI-125-COKLAT\nHarga berlaku\n\nRp 2.975 / PCS · Rp 119.000 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 40 PCS/karton"
+    },
+    {
+      "sku": "UJ-MIMI-125-FULL-CREAM",
+      "name": "Ultra Mimi UHT 125 ml — Full Cream",
+      "qty": "40 PCS",
+      "pcs": "Rp 2.975",
+      "carton": "Rp 119.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nUltra Mimi UHT 125 ml — Full Cream\n\nUJ-MIMI-125-FULL-CREAM\n\nINIT-UJ-MIMI-125-FULL-CREAM\nHarga berlaku\n\nRp 2.975 / PCS · Rp 119.000 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 40 PCS/karton"
+    },
+    {
+      "sku": "UJ-MIMI-125-STROBERI",
+      "name": "Ultra Mimi UHT 125 ml — Stroberi",
+      "qty": "40 PCS",
+      "pcs": "Rp 2.975",
+      "carton": "Rp 119.000",
+      "historyPass": true,
+      "editPass": true,
+      "history": "RIWAYAT VERSI HARGA\n\nUltra Mimi UHT 125 ml — Stroberi\n\nUJ-MIMI-125-STROBERI\n\nINIT-UJ-MIMI-125-STROBERI\nHarga berlaku\n\nRp 2.975 / PCS · Rp 119.000 / karton\n\nBerlaku 5/12/2026, 12.15.37 · 40 PCS/karton"
+    }
+  ],
+  "writeRequests": 0,
+  "pass": true
+}

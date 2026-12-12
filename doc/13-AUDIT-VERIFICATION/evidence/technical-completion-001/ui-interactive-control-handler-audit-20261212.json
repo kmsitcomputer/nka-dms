@@ -1,0 +1,18 @@
+{
+  "scope": [
+    "apps/web/src",
+    "apps/mobile/app"
+  ],
+  "supportedElements": [
+    "button",
+    "Pressable",
+    "TouchableOpacity",
+    "TouchableHighlight",
+    "Button"
+  ],
+  "totalElements": 443,
+  "withoutExplicitHandler": 17,
+  "structurallyHandled": 17,
+  "unresolved": [],
+  "result": "PASS_STATIC_STRUCTURE_ONLY"
+}

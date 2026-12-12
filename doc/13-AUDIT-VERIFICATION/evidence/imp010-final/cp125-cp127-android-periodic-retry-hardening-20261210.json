@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-10",
+  "checkpoints": [
+    "CP-125",
+    "CP-127"
+  ],
+  "scope": "Android periodic offline sync retry hardening, current-source typecheck and release build; isolated QA AVD emulator-5558 and cloned DEV API only.",
+  "implementation": {
+    "source": "apps/mobile/src/offline/backgroundSyncTask.ts",
+    "change": "Background sync task now returns Expo BackgroundTaskResult.Success after transient sync errors and per-item failures so Android WorkManager does not terminate the periodic request with Result.failure(); durable outbox retains failure state for the next scheduled run.",
+    "sdkContract": "expo-background-task 0.1.5 Android BackgroundTaskWork.kt maps thrown exceptions to WorkManager Result.failure() and normal JS task completion to Result.success().",
+    "typecheck": "PATH=/tmp/node-v22.24.0-darwin-x64/bin:$PATH ./node_modules/.bin/tsc --noEmit -p apps/mobile/tsconfig.json: PASS",
+    "releaseBuild": "./android/gradlew -p android :app:assembleRelease from apps/mobile: BUILD SUCCESSFUL",
+    "apkSha256": "6568d5af947b0d629c7fbf320a67ac47f3cdab9dc8f428280a8891f743c8901a",
+    "sourceSha256": {
+      "apps/mobile/src/offline/backgroundSyncTask.ts": "6313def8fddab2390a689cbaae1128ab29aea3c88f3398386bcc5c30022db68f",
+      "apps/mobile/src/offline/sync.ts": "c496b20f06afe5e11619bbaf9faf5ae1083635c7ee486dffbcf1049517da2a80",
+      "apps/mobile/src/api.ts": "a1c63b8872991e8ec1b091385dc6b24f771ce08605ea968d92de721dee072e58"
+    }
+  },
+  "runtime": {
+    "device": "isolated Android API 37 emulator-5558; user emulator-5554 untouched",
+    "installedApk": "confirmed package lastUpdateTime 2026-12-10 01:55:40",
+    "taskRegistration": "WorkManager SystemJobService periodic job observed, 15 minute minimum and network constraint",
+    "forcedHeadlessAttempt": "inconclusive: Android JobScheduler logged job cancelled while waiting for bind after app process termination; JavaScript task markers were not emitted, so this does not prove background retry behavior.",
+    "noBusinessMutation": "no QA transaction or user business record was created during this follow-up"
+  },
+  "cleanup": {
+    "cloneApi": "nka-imp010-clone-api-current restarted; Docker state running (clone only)",
+    "emulatorNetwork": "not disabled; Android emulator network retained/restored",
+    "userEmulator": "emulator-5554 untouched",
+    "production": "not accessed"
+  },
+  "result": {
+    "CP-125": "PARTIAL: source hardening verified; headless-only retry and broader lifecycle acceptance still unproven.",
+    "CP-127": "PARTIAL: source hardening verified; response-loss examples remain accepted, but background retry/dependency lifecycle remains unproven.",
+    "acceptedOwnerFlows": "CP-122 offline radius/visit sync and accepted Android/iOS photo and visit sync evidence were not retested."
+  }
+}

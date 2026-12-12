@@ -1,0 +1,12 @@
+iOS simulator: iPhone 17 Pro, iOS 26.5, current Sales / TST1 session.
+Read-only map recovery check. No visit or order was created.
+
+Before retry (Appium accessibility tree):
+CUIElementTypeOther\" name=\" OPERASIONAL LAPANGAN Peta & Kunjungan MEMUAT PETA Pilih pelanggan, susun rute, lalu catat kunjungan dengan lokasi GPS. Peta pelanggan 1 lokasi tersedia · ketuk pin untuk memilih Gunakan GPS sebagai titik awal Map  Peta belum selesai dimuat. Anda tetap dapat menggeser peta atau mencoba lagi.  Coba lagi Pelanggan Tujuan rute Posisi Anda © OpenStreetMap · © OpenMapTiles · OpenFreeMap · MapLibre Rencana perjalanan Pilih tujuan dari peta atau daftar  Tidak ada rute terjadwal untuk hari ini.  Motor  Mobil  Tok
+
+Action: Appium XCUITest mobile: tap at logical point (200, 520), center of visible “Coba lagi” control. Response: {"value":null}.
+
+After retry (Appium accessibility tree):
+ther\" enabled=\"true\" visible=\"true\" accessible=\"false\" x=\"0\" y=\"0\" width=\"402\" height=\"874\" index=\"0\" traits=\"\">\n              <XCUIElementTypeOther type=\"XCUIElementTypeOther\" name=\" OPERASIONAL LAPANGAN Peta & Kunjungan PETA AKTIF Pilih pelanggan, susun rute, lalu catat kunjungan dengan lokasi GPS. Peta pelanggan 1 lokasi tersedia · ketuk pin untuk memilih Gunakan GPS sebagai titik awal Map Pelanggan Tujuan rute Posisi Anda © OpenStreetMap · © OpenMapTiles · OpenFre
+
+Observed: “PETA AKTIF” present; “Peta belum selesai dimuat” and “Coba lagi” absent. Dark map tiles and dark page surfaces visible in ios-sales-map-retry-recovered-dark-20261211.png. Error state dark surface visible in ios-sales-map-error-overlay-dark-20261211.png.

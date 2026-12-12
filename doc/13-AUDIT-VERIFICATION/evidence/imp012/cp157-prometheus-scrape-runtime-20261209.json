@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-09",
+  "checkpoint": "CP-157",
+  "scope": "Authenticated Prometheus exposition endpoint for existing process-local push delivery counters",
+  "image": "nka-cp157-prometheus:qa",
+  "image_id": "sha256:8eed8bf2f0dbf6f18f16d87a9553001f033ac0a2b7fa08fdcf87c3e0d248098e",
+  "changed_source_sha256": {
+    "apps/api/internal/push/metrics.go": "a0d900eefc740b40f8236f0b511441e9737fd42d3269645d84020740a224b01b",
+    "apps/api/internal/push/sender_test.go": "3b8f3ada94d8a10f1a281ccba9c6955e058e646d32a091933de3ecca63dc5510",
+    "apps/api/internal/server/handlers_platform.go": "010556bac802ca22829384f99e6483ff514903dc10c28705cd7bb3fd77568f8e",
+    "contracts/openapi/nka-api-v1.yaml": "ce06aebed8dd7fd0a1b571651c7bbdebe31b15619db9575568a2e6aa84c3f4f8"
+  },
+  "implementation": "GET /api/v1/system/metrics/prometheus emits Prometheus text 0.0.4 for bounded fcm/apns attempts, delivered, failed, and last-attempt timestamp series. Existing system.admin route permission applies. No tokens/payloads are exported.",
+  "unit_verification": {
+    "command": "go test ./internal/push ./internal/server",
+    "result": "pass",
+    "vet": "pass",
+    "build": "go build ./... pass"
+  },
+  "openapi": {
+    "source_routes": 194,
+    "openapi_routes": 194,
+    "missing": 0,
+    "schema_assertions": "4/4 pass",
+    "redocly": "valid, 0 errors, 5 warnings"
+  },
+  "isolated_runtime": {
+    "database": "existing cloned DEV database nka_imp010_continue_20261208; read-only metrics request only",
+    "unauthenticated_http": 401,
+    "central_admin_login_http": 200,
+    "central_admin_scrape_http": 200,
+    "content_type": "text/plain; version=0.0.4; charset=utf-8",
+    "series": "fcm and apns bounded counters rendered",
+    "sales_login_http": 200,
+    "sales_scrape_http": 403,
+    "sessions": "both test sessions logged out",
+    "container": "removed after verification",
+    "image": "removed after evidence capture"
+  },
+  "limits": [
+    "No Prometheus server or external scraper is configured in the existing environment; scrape persistence/alerts were not demonstrated.",
+    "No real FCM/APNs provider request was sent and provider acceptance remains unverified.",
+    "Counters are process-local and reset on API restart.",
+    "CP-157 remains PARTIAL."
+  ]
+}

@@ -1,0 +1,192 @@
+﻿Platform,Role,Menu label,Route,Screen component/source,API/source reference,Permission/action trace
+Web,CENTRAL,Dashboard Pusat,/,DashboardPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Monitoring Cabang,/branches,BranchesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Akun Karyawan,/employees,EmployeeManagementPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Penjualan & Distribusi,/sales,SalesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Fee & Insentif,/fees,FeesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,BIOP & Setoran,/biop,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Rekonsiliasi Setoran,/remittances,RemittancesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,"Kas, Bank & Arus Dana",/financial,FinancePage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Stok & Persediaan,/inventory,InventoryPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Distribusi Stok,/distribution,DistributionPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Supplier & Penerimaan,/suppliers,SupplierReceivingPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Manifest Sales,/manifests,ManifestsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Profil Perusahaan,/company,CompanyProfilePage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Konfigurasi GPS kunjungan,/system-settings,SystemSettingsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Audit & Backup,/audit-backup,AuditBackupPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Produk,/products,ProductsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Pelanggan,/customers,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Transfer Pelanggan,/customers/transfer,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Akun Mitra,/partner-accounts,PartnerAccountsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Peta Pelanggan,/customers/map,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Laporan Penjualan,/reports,ReportsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Notifikasi & Alert,/notifications,NotificationsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,CENTRAL,Retur,/returns,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Dashboard Cabang,/,DashboardPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Closing Harian,/daily-closing,DailyClosingPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Kelola Tim Cabang,/employees,EmployeeManagementPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Penjualan,/sales,SalesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Pelanggan,/customers,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Pesanan Mitra,/orders,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Persediaan,/inventory,InventoryPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Distribusi Stok,/distribution,DistributionPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Supplier & Penerimaan,/suppliers,SupplierReceivingPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Manifest Sales,/manifests,ManifestsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Fee,/fees,FeesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,BIOP,/biop,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Setoran Cabang,/remittances,RemittancesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Kas & Arus Dana,/financial,FinancePage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Laporan,/reports,ReportsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Notifikasi,/notifications,NotificationsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_OWNER,Retur,/returns,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Dashboard Admin,/,DashboardPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Closing Harian,/daily-closing,DailyClosingPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Admin Gudang & Sales,/employees,EmployeeManagementPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Verifikasi Penjualan,/verifications,ResourceListPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Penjualan,/sales,SalesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Pesanan Mitra,/orders,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,BIOP,/biop,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Setoran & Fee,/fees,FeesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Rekonsiliasi Setoran,/remittances,RemittancesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Kas & Arus Dana,/financial,FinancePage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Pelanggan,/customers,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Persediaan,/inventory,InventoryPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Distribusi Stok,/distribution,DistributionPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Supplier & Penerimaan,/suppliers,SupplierReceivingPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Manifest Sales,/manifests,ManifestsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Laporan,/reports,ReportsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Notifikasi,/notifications,NotificationsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,BRANCH_ADMIN,Retur,/returns,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Dashboard Gudang,/,DashboardPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Produk,/products,ProductsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Stok,/inventory,InventoryPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Distribusi Stok,/distribution,DistributionPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Supplier & Penerimaan,/suppliers,SupplierReceivingPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Manifest Sales,/manifests,ManifestsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Penjualan,/sales,SalesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Retur,/returns,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Laporan,/reports,ReportsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,WAREHOUSE,Notifikasi,/notifications,NotificationsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Dashboard Sales,/,DashboardPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Pelanggan,/customers,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Peta & Navigasi,/customers/map,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Rencana rute mingguan,/routes,SalesRoutesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Manifest,/manifests,ManifestsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Registrasi Warung,/customers/register,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Penjualan,/sales,SalesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Pesanan Mitra,/orders,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,BIOP,/biop,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Setoran Sales,/remittances,RemittancesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Laporan Saya,/reports,ReportsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Notifikasi,/notifications,NotificationsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES,Retur,/returns,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES_RETAIL,Dashboard Retail,/,DashboardPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES_RETAIL,Produk & Harga,/products,ProductsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES_RETAIL,Transaksi Retail,/sales,SalesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES_RETAIL,Manifest,/manifests,ManifestsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES_RETAIL,Setoran,/remittances,RemittancesPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES_RETAIL,Laporan Saya,/reports,ReportsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,SALES_RETAIL,Notifikasi,/notifications,NotificationsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,PARTNER,Beranda Mitra,/,DashboardPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,PARTNER,Katalog Produk,/products,ProductsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,PARTNER,Pesanan Saya,/orders,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,PARTNER,Notifikasi,/notifications,NotificationsPage,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Web,PARTNER,Retur,/returns,Navigate,Page component + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Laporan,/(tabs)/reports,apps/mobile/app/(tabs)/reports.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Produk,/(tabs)/catalog,apps/mobile/app/(tabs)/catalog.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Kelola master produk,/product-management,apps/mobile/app/product-management.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Fee & Insentif,/fees,apps/mobile/app/fees.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Kelola cabang,/branches,apps/mobile/app/branches.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Kelola akun karyawan,/employees,apps/mobile/app/employees.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Profil Perusahaan,/company,apps/mobile/app/company.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Audit & Backup,/audit-backup,apps/mobile/app/audit-backup.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Konfigurasi radius GPS,/system-settings,apps/mobile/app/system-settings.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,BIOP,/biop,apps/mobile/app/biop.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Persediaan,/(tabs)/inventory,apps/mobile/app/(tabs)/inventory.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Distribusi stok,/distribution,apps/mobile/app/distribution.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Supplier & penerimaan,/suppliers,apps/mobile/app/suppliers.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Pelanggan,/(tabs)/customers,apps/mobile/app/(tabs)/customers.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Transfer pelanggan,/customers/transfer,apps/mobile/app/customers/transfer.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Akun Mitra,/partner-accounts,apps/mobile/app/partner-accounts.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Penjualan,/(tabs)/sales,apps/mobile/app/(tabs)/sales.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Verifikasi penjualan,/verifications,apps/mobile/app/verifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Setoran & rekonsiliasi,/remittances,apps/mobile/app/remittances.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,"Kas, Bank & Arus Dana",/financial,apps/mobile/app/financial.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Pesanan Mitra,/(tabs)/orders,apps/mobile/app/(tabs)/orders.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Notifikasi,/(tabs)/notifications,apps/mobile/app/(tabs)/notifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Status sinkronisasi,/(tabs)/sync,apps/mobile/app/(tabs)/sync.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Manifest,/(tabs)/manifest,apps/mobile/app/(tabs)/manifest.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,CENTRAL,Retur & penukaran,/(tabs)/returns,apps/mobile/app/(tabs)/returns.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Dashboard Cabang,/(tabs)/home,apps/mobile/app/(tabs)/home.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Closing harian,/daily-closing,apps/mobile/app/daily-closing.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Kelola tim cabang,/employees,apps/mobile/app/employees.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Laporan,/(tabs)/reports,apps/mobile/app/(tabs)/reports.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Riwayat BIOP,/biop,apps/mobile/app/biop.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Pelanggan,/(tabs)/customers,apps/mobile/app/(tabs)/customers.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Persediaan cabang,/(tabs)/inventory,apps/mobile/app/(tabs)/inventory.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Distribusi stok,/distribution,apps/mobile/app/distribution.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Supplier & penerimaan,/suppliers,apps/mobile/app/suppliers.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Penjualan,/(tabs)/sales,apps/mobile/app/(tabs)/sales.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Pesanan Mitra,/(tabs)/orders,apps/mobile/app/(tabs)/orders.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,BIOP,/biop,apps/mobile/app/biop.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Setoran Cabang,/remittances,apps/mobile/app/remittances.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Kas & Arus Dana,/financial,apps/mobile/app/financial.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Fee & Insentif,/fees,apps/mobile/app/fees.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Retur,/(tabs)/returns,apps/mobile/app/(tabs)/returns.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Notifikasi,/(tabs)/notifications,apps/mobile/app/(tabs)/notifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_OWNER,Status sinkronisasi,/(tabs)/sync,apps/mobile/app/(tabs)/sync.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Dashboard Admin,/(tabs)/home,apps/mobile/app/(tabs)/home.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Closing harian,/daily-closing,apps/mobile/app/daily-closing.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Kelola Gudang & Sales,/employees,apps/mobile/app/employees.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Laporan,/(tabs)/reports,apps/mobile/app/(tabs)/reports.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Verifikasi penjualan,/verifications,apps/mobile/app/verifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Riwayat BIOP,/biop,apps/mobile/app/biop.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Persediaan cabang,/(tabs)/inventory,apps/mobile/app/(tabs)/inventory.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Distribusi stok,/distribution,apps/mobile/app/distribution.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Supplier & penerimaan,/suppliers,apps/mobile/app/suppliers.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Penjualan,/(tabs)/sales,apps/mobile/app/(tabs)/sales.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Pesanan Mitra,/(tabs)/orders,apps/mobile/app/(tabs)/orders.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,BIOP,/biop,apps/mobile/app/biop.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Setoran & rekonsiliasi,/remittances,apps/mobile/app/remittances.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Kas & Arus Dana,/financial,apps/mobile/app/financial.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Fee & Insentif,/fees,apps/mobile/app/fees.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Manifest,/(tabs)/manifest,apps/mobile/app/(tabs)/manifest.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Retur,/(tabs)/returns,apps/mobile/app/(tabs)/returns.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Notifikasi,/(tabs)/notifications,apps/mobile/app/(tabs)/notifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,BRANCH_ADMIN,Status sinkronisasi,/(tabs)/sync,apps/mobile/app/(tabs)/sync.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Dashboard Gudang,/(tabs)/home,apps/mobile/app/(tabs)/home.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Laporan,/(tabs)/reports,apps/mobile/app/(tabs)/reports.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Produk,/(tabs)/catalog,apps/mobile/app/(tabs)/catalog.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Persediaan,/(tabs)/inventory,apps/mobile/app/(tabs)/inventory.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Distribusi stok,/distribution,apps/mobile/app/distribution.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Supplier & penerimaan,/suppliers,apps/mobile/app/suppliers.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Manifest,/(tabs)/manifest,apps/mobile/app/(tabs)/manifest.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Retur & penukaran,/(tabs)/returns,apps/mobile/app/(tabs)/returns.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,WAREHOUSE,Status sinkronisasi,/(tabs)/sync,apps/mobile/app/(tabs)/sync.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Rencana rute mingguan,/(tabs)/route-plan,apps/mobile/app/(tabs)/route-plan.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Peta & kunjungan,/(tabs)/field,apps/mobile/app/(tabs)/field.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Pelanggan,/(tabs)/customers,apps/mobile/app/(tabs)/customers.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Registrasi warung,/customers/register,apps/mobile/app/customers/register.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Penjualan,/(tabs)/sales,apps/mobile/app/(tabs)/sales.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Pesanan mitra,/(tabs)/orders,apps/mobile/app/(tabs)/orders.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Manifest,/(tabs)/manifest,apps/mobile/app/(tabs)/manifest.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,BIOP & draft offline,/(tabs)/offline,apps/mobile/app/(tabs)/offline.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Riwayat BIOP,/biop,apps/mobile/app/biop.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Notifikasi,/(tabs)/notifications,apps/mobile/app/(tabs)/notifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Laporan,/(tabs)/reports,apps/mobile/app/(tabs)/reports.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Sinkronisasi offline,/(tabs)/sync,apps/mobile/app/(tabs)/sync.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Setoran Sales,/remittances,apps/mobile/app/remittances.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES,Fee saya,/fees,apps/mobile/app/fees.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Dashboard Retail,/(tabs)/home,apps/mobile/app/(tabs)/home.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Katalog produk,/(tabs)/catalog,apps/mobile/app/(tabs)/catalog.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Penjualan Retail,/(tabs)/sales,apps/mobile/app/(tabs)/sales.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Manifest,/(tabs)/manifest,apps/mobile/app/(tabs)/manifest.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Setoran,/remittances,apps/mobile/app/remittances.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Laporan saya,/(tabs)/reports,apps/mobile/app/(tabs)/reports.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Notifikasi,/(tabs)/notifications,apps/mobile/app/(tabs)/notifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,SALES_RETAIL,Sinkronisasi,/(tabs)/sync,apps/mobile/app/(tabs)/sync.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,PARTNER,Pesanan saya,/(tabs)/orders,apps/mobile/app/(tabs)/orders.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,PARTNER,Retur & penukaran,/(tabs)/returns,apps/mobile/app/(tabs)/returns.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,PARTNER,Draft retur offline,/(tabs)/offline,apps/mobile/app/(tabs)/offline.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,PARTNER,Notifikasi,/(tabs)/notifications,apps/mobile/app/(tabs)/notifications.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md
+Android+iOS,PARTNER,Profil & keluar,/(tabs)/sync,apps/mobile/app/(tabs)/sync.tsx,Screen source + shared API client,See ACTION-LEVEL-PERMISSION-REGISTRY.md

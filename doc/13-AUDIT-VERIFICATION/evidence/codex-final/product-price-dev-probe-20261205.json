@@ -1,0 +1,250 @@
+{
+  "checkedAt": "2026-12-05T06:52:04.374Z",
+  "endpoint": "/api/v1/products",
+  "httpStatus": 200,
+  "apiProductCount": 27,
+  "ultraJaya": {
+    "skuCount": 26,
+    "active": 4,
+    "inactive": 22,
+    "withPhoto": 4,
+    "roundingRule": "nearest integer IDR, half-up",
+    "allPcsPricesMatch": true,
+    "products": [
+      {
+        "sku": "UJ-SAJ-250",
+        "cartonPrice": 123000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 5125,
+        "expectedPcsPrice": 5125,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-SKH-250",
+        "cartonPrice": 98500,
+        "pcsPerCarton": 24,
+        "pcsPrice": 4104,
+        "expectedPcsPrice": 4104,
+        "active": true,
+        "hasPhoto": true
+      },
+      {
+        "sku": "UJ-UM-125-COKLAT",
+        "cartonPrice": 117500,
+        "pcsPerCarton": 40,
+        "pcsPrice": 2938,
+        "expectedPcsPrice": 2938,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-125-FULL-CREAM",
+        "cartonPrice": 117500,
+        "pcsPerCarton": 40,
+        "pcsPrice": 2938,
+        "expectedPcsPrice": 2938,
+        "active": true,
+        "hasPhoto": true
+      },
+      {
+        "sku": "UJ-UM-125-STROBERI",
+        "cartonPrice": 117500,
+        "pcsPerCarton": 40,
+        "pcsPrice": 2938,
+        "expectedPcsPrice": 2938,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-1000-COKLAT",
+        "cartonPrice": 217500,
+        "pcsPerCarton": 12,
+        "pcsPrice": 18125,
+        "expectedPcsPrice": 18125,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-1000-FULL-CREAM",
+        "cartonPrice": 217500,
+        "pcsPerCarton": 12,
+        "pcsPrice": 18125,
+        "expectedPcsPrice": 18125,
+        "active": true,
+        "hasPhoto": true
+      },
+      {
+        "sku": "UJ-UM-200-BLUEBERRY",
+        "cartonPrice": 112500,
+        "pcsPerCarton": 24,
+        "pcsPrice": 4688,
+        "expectedPcsPrice": 4688,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-200-BUTTERSCOTCH",
+        "cartonPrice": 112500,
+        "pcsPerCarton": 24,
+        "pcsPrice": 4688,
+        "expectedPcsPrice": 4688,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-200-CARAMEL",
+        "cartonPrice": 112500,
+        "pcsPerCarton": 24,
+        "pcsPrice": 4688,
+        "expectedPcsPrice": 4688,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-200-COKLAT",
+        "cartonPrice": 112500,
+        "pcsPerCarton": 24,
+        "pcsPrice": 4688,
+        "expectedPcsPrice": 4688,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-200-FULL-CREAM",
+        "cartonPrice": 112500,
+        "pcsPerCarton": 24,
+        "pcsPrice": 4688,
+        "expectedPcsPrice": 4688,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-200-STROBERI",
+        "cartonPrice": 112500,
+        "pcsPerCarton": 24,
+        "pcsPrice": 4688,
+        "expectedPcsPrice": 4688,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-200-TARO",
+        "cartonPrice": 112500,
+        "pcsPerCarton": 24,
+        "pcsPrice": 4688,
+        "expectedPcsPrice": 4688,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-250-COKLAT",
+        "cartonPrice": 145000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 6042,
+        "expectedPcsPrice": 6042,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-UM-250-FULL-CREAM",
+        "cartonPrice": 145000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 6042,
+        "expectedPcsPrice": 6042,
+        "active": true,
+        "hasPhoto": true
+      },
+      {
+        "sku": "UJ-UM-250-STROBERI",
+        "cartonPrice": 145000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 6042,
+        "expectedPcsPrice": 6042,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-TK-200-APEL",
+        "cartonPrice": 78000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 3250,
+        "expectedPcsPrice": 3250,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-TK-200-BLACKCURRANT",
+        "cartonPrice": 78000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 3250,
+        "expectedPcsPrice": 3250,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-TK-200-JASMINE",
+        "cartonPrice": 78000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 3250,
+        "expectedPcsPrice": 3250,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-TK-200-LECI",
+        "cartonPrice": 78000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 3250,
+        "expectedPcsPrice": 3250,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-TK-200-LEMON",
+        "cartonPrice": 78000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 3250,
+        "expectedPcsPrice": 3250,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-TK-200-MANGGA",
+        "cartonPrice": 78000,
+        "pcsPerCarton": 24,
+        "pcsPrice": 3250,
+        "expectedPcsPrice": 3250,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-MIMI-125-COKLAT",
+        "cartonPrice": 119000,
+        "pcsPerCarton": 40,
+        "pcsPrice": 2975,
+        "expectedPcsPrice": 2975,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-MIMI-125-FULL-CREAM",
+        "cartonPrice": 119000,
+        "pcsPerCarton": 40,
+        "pcsPrice": 2975,
+        "expectedPcsPrice": 2975,
+        "active": false,
+        "hasPhoto": false
+      },
+      {
+        "sku": "UJ-MIMI-125-STROBERI",
+        "cartonPrice": 119000,
+        "pcsPerCarton": 40,
+        "pcsPrice": 2975,
+        "expectedPcsPrice": 2975,
+        "active": false,
+        "hasPhoto": false
+      }
+    ]
+  }
+}

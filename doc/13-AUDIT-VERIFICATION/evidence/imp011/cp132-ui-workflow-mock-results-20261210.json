@@ -1,0 +1,26 @@
+{
+  "checkpoint": "CP-132",
+  "test_kind": "Headless Chromium interaction with mocked API routes; no DEV mutation",
+  "supplier_and_receipt": {
+    "supplier_create_payload": {"code": "MOCK-SUP", "name": "Supplier Mock", "phone": ""},
+    "goods_receipt_payload": {
+      "supplierId": "sup-1",
+      "branchId": "branch-1",
+      "items": [{"productId": "prod-1", "qtyPcs": 51}]
+    },
+    "quantity_calculation": "2 cartons × 24 PCS + 3 PCS = 51 PCS",
+    "draft_created_and_confirmed": true
+  },
+  "distribution": {
+    "branch_request_payload": {"items": [{"productId": "prod-1", "qtyPcs": 25}]},
+    "central_dispatch_payload": {"requestId": "req-1", "items": [{"productId": "prod-1", "qtyPcs": 25}]},
+    "branch_receive_action": "POST /api/v1/distribution/shipments/ship-1/receive"
+  },
+  "browser_page_errors": [],
+  "result": "PASS",
+  "reproduction": "cp132-ui-workflow-mock-20261210.cjs",
+  "limitations": [
+    "API was mocked; this does not verify database persistence, authorization at API handlers, stock ledger changes or mutation rollback",
+    "Central, Branch Owner and Warehouse browser forms still need actual role runtime acceptance"
+  ]
+}

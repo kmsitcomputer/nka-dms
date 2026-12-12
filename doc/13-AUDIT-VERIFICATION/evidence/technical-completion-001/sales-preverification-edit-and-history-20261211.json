@@ -1,0 +1,72 @@
+{
+  "executionId": "NKA-TECHNICAL-COMPLETION-001",
+  "date": "2026-12-11",
+  "scope": "Sales pre-verification editing and linked customer/store name in transaction history",
+  "source": {
+    "api": "apps/api/internal/server/handlers_sales.go",
+    "web": "apps/web/src/pages/SalesPage.tsx",
+    "mobile": "apps/mobile/app/(tabs)/sales.tsx",
+    "openapi": "contracts/openapi/nka-api-v1.yaml",
+    "actionMap": "doc/13-AUDIT-VERIFICATION/FUNCTIONAL-UI-ACTION-MAP.md"
+  },
+  "technicalRules": {
+    "editableStatuses": ["draft", "pending_verification"],
+    "verifiedOrFinalizedEdit": "rejected by server under transaction row lock",
+    "storeScope": "selected store must be active and in the transaction branch",
+    "retailHistory": "customer is null and UI labels the row as Penjualan retail",
+    "transactionMutationDuringThisWork": false
+  },
+  "checks": {
+    "apiGoBuild": "PASS: go build ./...",
+    "webTypeScript": "PASS: tsc --noEmit -p tsconfig.json",
+    "mobileTypeScript": "PASS: tsc --noEmit -p tsconfig.json",
+    "openapiYamlParse": "PASS"
+  },
+  "devBuild": {
+    "environment": "local NKA-DMS DEV only; no production deployment",
+    "apiImage": "sha256:ff2778de12536e21cbf405a44af94a1368adbccace774d826ae8facaeb73a8cb",
+    "apiBinarySha256": "9b04c9c205cb0f57911316603689feaea4c4203b9ecee29fa489463ca93afd4d",
+    "webImage": "sha256:61bd194a8b8b2abe8240d900d18225368e597408d2c8471299281c40b8ece424",
+    "webBundles": ["assets/index-BRrud7go.js", "assets/index-C4l4CfF6.css"],
+    "apiHealth": "HTTP 200 at /healthz",
+    "devVhost": "HTTP 200 at https://nkadms.kmsit.localhost/"
+  },
+  "readOnlyWebObservation": {
+    "classification": "historical read-only runtime observation; not Owner acceptance",
+    "role": "SALES / branch TST1",
+    "historyRow": "TX-1796994356763029625",
+    "status": "pending_verification",
+    "customerName": "Toko KMS",
+    "editActionVisible": true,
+    "editFormLoaded": true,
+    "formContents": ["Toko KMS", "taking_order", "UJ-SAJ-250", "24 PCS", "cash payment Rp123,000", "receipt input"],
+    "submissionPerformed": false,
+    "pageErrors": 0,
+    "screenshots": [
+      {
+        "path": "sales-web-preverification-edit-dev-20261211.png",
+        "sha256": "4c7c2584db7b61e122517ae640d981c1e0d8ae6994b793d3ad5bcf46e740888a"
+      },
+      {
+        "path": "sales-web-edit-form-loaded-dev-20261211.png",
+        "sha256": "333f979b9fc124388b20bdd6799a6ee07c901388122125451dc9f9b9cccb5dd1"
+      }
+    ]
+  },
+  "mobileSourceExports": {
+    "android": {
+      "path": "mobile-export-android-20261211/index-69bda452ef8ec9fa86d1b9d783ddfd05.hbc",
+      "sha256": "4dc62cbf9c26056eb9707f148466a2233f8e0baff7dc24e8177d503ffcc26b3c"
+    },
+    "ios": {
+      "path": "mobile-export-ios-20261211/index-012eaaf18250c059589737f162fdca90.hbc",
+      "sha256": "a6021ad4655e2bbc1c831a569c627c531e62c941ca3e3e7e09784a916585b9e4"
+    },
+    "nativeUiClaim": false
+  },
+  "limitations": [
+    "The loaded form was observed without saving; no business mutation was made.",
+    "Native Android/iOS UI behavior for this edit flow is not claimed by this evidence.",
+    "The observation does not establish full role/platform parity or Owner acceptance."
+  ]
+}

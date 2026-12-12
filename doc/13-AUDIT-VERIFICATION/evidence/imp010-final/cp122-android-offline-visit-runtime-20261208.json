@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-08T16:03:04+07:00",
+  "checkpoint": [
+    "CP-122",
+    "CP-125",
+    "CP-127"
+  ],
+  "platform": "Android 17 API 37 AVD; source-current Release APK package com.niaga.kitaabadi.dms",
+  "build": {
+    "apkSha256": "fff212156ec3a7737c60f7ab41d491797b3827bbb1b2e64df1c3925c89cf7b30d",
+    "embeddedApiUrl": "http://10.0.2.2:19081",
+    "apiBinarySha256": "3155c99ea6e33f01f270178e4bf2409dca0ca2e55dff68b667bd53ed074677b6"
+  },
+  "environment": "Disposable nka_imp010_androidqa clone and isolated nka_imp010_android_media volume. API container stopped for local enqueue/restart, then restarted for synchronization. Main DEV business data and production untouched.",
+  "scenario": [
+    "Authenticated Sales Uji (TST1) in the current-source Release app against the cloned DEV API.",
+    "Granted Android location permission; emulator location fix was approximately -6.9467433, 107.6737667 with 5 m accuracy for geolocated customer Toko KMS.",
+    "Stopped only the cloned QA API and used the native field screen to record one visit; local sync screen showed visit pending and attempts 0.",
+    "Force-stopped and relaunched com.niaga.kitaabadi.dms while API remained stopped; the visit remained in the SQLite outbox. Reauthenticated after reconnect.",
+    "Manual existing Sync Now action applied the visit; sync screen displayed visit synced, attempts 1, server applied."
+  ],
+  "server": {
+    "outboxId": "5a80cc83-142f-4306-8d94-1b41ebd840b7",
+    "idempotencyKey": "visit-1796720123649",
+    "status": "applied",
+    "attempts": 1,
+    "visitId": "fe7f0fc5-32af-4ec6-a24c-c0b0bdbdae12",
+    "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca",
+    "salesEmployeeId": "a86e697a-bd6a-404d-8f06-60deda064310",
+    "branchId": "10b14382-e3b8-4c2a-8bb9-c032af1a33de",
+    "checkInAt": "2026-12-08T08:55:23.600Z",
+    "gps": {
+      "latitude": -6.9467433,
+      "longitude": 107.6737667,
+      "accuracyMeters": 5
+    },
+    "duplicateOutboxForKey": 1,
+    "canonicalVisitsForKey": 1
+  },
+  "screenshots": [
+    "cp122-android-offline-visit-pending-20261208.png",
+    "cp127-android-retry-recovery-synced-20261208.png"
+  ],
+  "result": "PASS for Android source-current native GPS visit enqueue, durable queue through app process termination, reconnect sync and single canonical application. This does not close CP-122/125/127 composite scope.",
+  "retryRecovery": {
+    "apiOutage": "clone API stopped before native capture",
+    "appLifecycle": "Android app force-stopped and relaunched while API remained unavailable; local visit outbox was still present after reauthentication",
+    "reconnect": "existing Sync Now action changed local visit to synced, server applied, attempt 1",
+    "singleApplication": "one QA sync_outbox visit and one canonical visits row for idempotencyKey visit-1796720123649"
+  }
+}

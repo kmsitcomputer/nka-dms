@@ -1,0 +1,25 @@
+{
+  "checkpoint": "CP-129",
+  "observedAt": "2026-12-08",
+  "platform": "Android 17 API 37 AVD, Metro Debug session",
+  "session": {
+    "package": "com.niaga.kitaabadi.dms",
+    "cameraPermission": "granted",
+    "locationPermission": "granted",
+    "mediaPermission": "granted",
+    "wifiAndMobileData": "restored enabled after offline attempt"
+  },
+  "action": "Opened Sales > Menu > Peta & kunjungan, scrolled to the bottom of the page and tapped the accessibility node AMBIL FOTO while offline. Repeated once after connectivity was restored.",
+  "observations": {
+    "resumedActivityAfterTap": "com.niaga.kitaabadi.dms/.MainActivity",
+    "cameraActivityOpened": false,
+    "localPhotoOutboxRows": 0,
+    "logcatImagePickerOrCameraLaunchEvents": 0
+  },
+  "evidence": [
+    "cp129-android-permission-refresh-20261208.png",
+    "cp129-android-camera-action-no-result-20261208.png",
+    "cp129-android-camera-probe-20261208.json"
+  ],
+  "result": "PARTIAL. Camera permission refresh is correct, but this Metro Debug runtime did not launch camera or create a photo outbox record. Previously captured Release-build Camera2 launch evidence remains valid only for launch, not for capture callback, local persistence, reconnect upload or byte/hash integrity."
+}

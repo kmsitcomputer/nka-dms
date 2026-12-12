@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-10",
+  "environment": "NKA-DMS DEV API container; read-only SSH inspection/forward to KMSITRouting",
+  "finding": "The API was configured with host.docker.internal forwards on ports 15000, 15001 and 15002, but no local listeners existed. KMSITRouting gateway and both OSRM containers were healthy remotely.",
+  "recovery": "Restarted a local SSH forward to the healthy KMSITRouting gateway and car/motorcycle OSRM containers; did not modify remote services or production.",
+  "api_capabilities": {
+    "httpStatus": 200,
+    "provider": "KMSITRouting",
+    "status": "configured",
+    "gatewayConfigured": true,
+    "gatewayContractVerified": true,
+    "car": true,
+    "motorcycle": true,
+    "route": true,
+    "trip": true
+  },
+  "direction_probe": {
+    "httpStatus": 200,
+    "profile": "motorcycle",
+    "coordinates": [
+      [
+        107.6737671,
+        -6.9467449
+      ],
+      [
+        107.6737595,
+        -6.9467478
+      ]
+    ],
+    "geometryType": "LineString",
+    "distanceMeters": 0.8,
+    "durationSeconds": 0.1
+  },
+  "limitations": "The SSH forward is a local foreground process and is not restart-persistent; if it exits, the API gets connection refused until it is restarted. Remote OSRM container IPs can change after recreation. No KMSITRouting/production configuration or data was changed.",
+  "post_rebuild_probe": {
+    "profile": "motorcycle",
+    "geometryType": "LineString",
+    "distanceMeters": 0.8,
+    "durationSeconds": 0.1,
+    "provider": null
+  },
+  "runtime_artifacts": {
+    "apiImage": "sha256:21b0fce240e3465363c2d38290288b103bf5aab29570225446a799be8fd7d8d6",
+    "apiBinarySha256": "3235fd1e3af22e8e20e7a355d391fcc95f1299d1bfed5a2d280a18e5fd4caa7c",
+    "webImage": "sha256:ec29f3368c417cfd87399b3cec1fcfaab1500fec91775708a2846022fbe3765f",
+    "servedBundle": "index-BJNv_Otx.js"
+  },
+  "dev_vhost_http_status": 200,
+  "validation": {
+    "api_source_build": "passed",
+    "visit_outcome_unit_test": "passed",
+    "web_typescript": "passed",
+    "web_production_build": "passed",
+    "mobile_typescript": "passed",
+    "openapi_yaml_parse": "passed",
+    "dev_migration_00022": "applied"
+  }
+}

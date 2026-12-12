@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-12",
+  "menuInventoryExactMatch": true,
+  "webMenus": 93,
+  "mobileAndroidIosMenus": 98,
+  "menuNavigationRows": 191,
+  "traceRows": 1239,
+  "directScreenApiCallSites": 986,
+  "indirectSharedHelperCallSites": 62,
+  "totalScreenApiCallSites": 1048,
+  "uniquePlatformRoleMethodEndpointExpressions": 843,
+  "uniqueMethodEndpointTemplates": 152,
+  "interpolatedApiCallsiteExpressions": 354,
+  "uniqueInterpolatedEndpointTemplates": 72,
+  "unresolvedMenuScreens": 0,
+  "apiCallsitesWithoutMountSource": 0,
+  "uniqueApiMountSourceLines": 39,
+  "seedGrantStatusCounts": {
+    "GRANTED": 601,
+    "HANDLER_SPECIFIC": 196,
+    "NO_SEEDED_GRANT": 249,
+    "DENIED_BY_MOUNT": 2
+  },
+  "limitations": [
+    "Static sources do not establish which visible controls trigger each call or all conditional branches.",
+    "Template expressions are not enumerated into all concrete route values.",
+    "Handler-specific checks and resource/branch scopes are not proved by mount permission and seeded grant overlap alone.",
+    "No runtime or visual acceptance is asserted."
+  ],
+  "generatorSha256": "07fe2c8184f1bdc9fb63fe4982aa9250d1cc72be19ef6d7d01fe573ba902b2c7",
+  "traceSha256": "9e95f6358e47459cdf92c47c6d2f2a99f081e468ee3455fa4d256b6fb3506fc8",
+  "methodExtractionCorrection": "HTTP method is now bounded to the enclosing apiFetch/fetch call expression; GET /notifications?limit=100 is no longer misattributed to the next POST call."
+}

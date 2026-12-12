@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-12-06T15:32:00+07:00",
+  "scope": "iOS simulator map crash remediation attempt",
+  "build": {
+    "command": "xcodebuild Release iphonesimulator, destination A0AD961B-ACD9-4488-9291-55CDCCC3F026",
+    "result": "BUILD SUCCEEDED",
+    "log": "/tmp/nka-ios-versatiles-style-build-20261206.log",
+    "installedAppBundleId": "com.niaga.kitaabadi.dms",
+    "appAndFrameworkSha256": {
+      "appBinary": {
+        "sha256": "6c200a80549e969e4c48074026b0fc42e96a4d4cf6aeec9073557147a472e32c",
+        "bytes": 35011872
+      },
+      "mapLibreNative": {
+        "sha256": "e718db2b898a617d8909f666d57a9a31e941ee5db156251e00a9739b537568e2",
+        "bytes": 16195600
+      }
+    },
+    "mapLibreNativeVersionResolved": "6.31.0",
+    "reactNativeVersion": "0.76.9",
+    "mapLibreReactNativeVersion": "10.4.2",
+    "versionSource": "apps/mobile/ios/NKADMS.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+  },
+  "runtime": {
+    "launchPid": 59698,
+    "secureSessionApi": {
+      "authMe": 200,
+      "centralDashboard": 200,
+      "syncBootstrap": 200,
+      "syncChanges": 200,
+      "syncConflicts": 200
+    },
+    "mapTileProvider": "VersaTiles public vector styles; HTTP tile/style traffic occurred; one 404 resource response was observed in simulator OS network logs",
+    "processExit": "SIGSEGV(11) at 2026-12-06 16:25:24+07:00",
+    "screenshot": "ios-maplibre-simulator-terminated-20261206.png",
+    "evidenceLimit": "Detailed fresh .ips now confirms the crash on MapLibre Native 6.31.0 (x86_64 iOS 26.5 simulator), not only the earlier 6.17.1 run. VersaTiles style requests began; app returned to Home, so map is not accepted. A subsequent official demo-style run also returned to Home, but did not produce a fresh .ips and is treated as inconclusive."
+  },
+  "latestPriorCrash": {
+    "appTimestamp": "2026-12-06 15:16:21.00 +0700",
+    "incidentId": "BC7CFDA1-0B78-44DD-8538-DC39285B4C34",
+    "exception": {
+      "codes": "0x0000000000000001, 0xffffffffffffffff",
+      "rawCodes": [
+        1,
+        -1
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0xffffffffffffffff"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 53792
+    },
+    "faultingThread": "org.maplibre.mbgl.OnlineFileSource",
+    "nativeFrameworkImage": "/Users/USER/Library/Developer/CoreSimulator/Devices/A0AD961B-ACD9-4488-9291-55CDCCC3F026/data/Containers/Bundle/Application/13DD8FC6-F997-40BF-A780-BA4403A6C7E3/NKADMS.app/Frameworks/MapLibre.framework/MapLibre"
+  },
+  "sourceChanges": [
+    "apps/mobile/src/maps/styles.ts now uses VersaTiles colorful and colorful-dark vector style URLs",
+    "apps/mobile/app.config.ts pins iOS MapLibre Native 6.31.0",
+    "apps/mobile/ios/Podfile resolves MapLibre Native 6.31.0",
+    "scripts/patch-maplibre-ios-nil-log.py backports nil-safe logging event payload for MLRN 10.4.2; installed by root postinstall"
+  ],
+  "result": "NOT PASS; fresh 6.31.0 crash evidence confirms the native OnlineFileSource SIGSEGV. CP-134 remains PARTIAL.",
+  "latestCrash": {
+    "report": "~/Library/Logs/DiagnosticReports/NKADMS-2026-12-06-162524.ips",
+    "appTimestamp": "2026-12-06 16:25:24.00 +0700",
+    "nativeFrameworkVersion": "6.31.0",
+    "architecture": "x86_64",
+    "exception": {
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_INVALID_ADDRESS at 0xffffffffffffffff"
+    },
+    "faultingThread": "org.maplibre.mbgl.OnlineFileSource",
+    "topFrames": [
+      "__CFStringAppendFormatCore",
+      "_CFStringCreateWithFormatAndArgumentsReturningMetadata",
+      "_CFStringCreateWithFormatAndArgumentsAux2",
+      "-[NSPlaceholderString initWithFormat:locale:arguments:]"
+    ],
+    "nativeFrameworkImage": "MapLibre.framework/MapLibre"
+  },
+  "externalReference": "MapLibre Native 7.1.0 release notes were reviewed. It requires iOS 15.5+ from the 7.0 breaking release and does not document a fix matching this crash; no native version upgrade was applied."
+}

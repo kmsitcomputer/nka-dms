@@ -1,0 +1,69 @@
+{
+  "checkpoint": "CP-129",
+  "capturedAt": "2026-12-09T03:20:00+07:00",
+  "platform": "Android API 37 emulator, standalone QA package com.niaga.kitaabadi.dms.cp129",
+  "scope": "Fresh in-app camera capture while Android Wi-Fi was disabled; local queue UI observed before reconnect; device Wi-Fi restored; user-triggered synchronization uploaded and server-applied the photo; Android status UI observed after response.",
+  "installedPackage": {
+    "package": "com.niaga.kitaabadi.dms.cp129",
+    "versionCode": 1,
+    "androidApi": 37,
+    "model": "sdk_gphone64_x86_64",
+    "installedBaseApkSha256": "64b066913fc3ba4d23a41d34af4b29fe1824dc78cd265571df13c9fdcfa435b4"
+  },
+  "offlinePhase": {
+    "wifiBeforeCapture": "disabled (settings global wifi_on=0)",
+    "capturePath": "Sales > Peta & Kunjungan > Ambil Foto > Ambil dan simpan foto",
+    "localUi": "Akun & Sinkronisasi displayed Menunggu=1; queue item photo · pending; Percobaan 0.",
+    "screenshot": "cp129-android-offline-queue-ui-20261209.png",
+    "screenshotSha256": "8d7925c79a8f65901d98d68184d60e3f89342339a8e922c92e082180a8425873"
+  },
+  "reconnectPhase": {
+    "wifiAfterTest": "enabled (settings global wifi_on=1), connected to AndroidWifi with emulator address 10.0.2.17",
+    "action": "Tapped Sinkronkan sekarang in the Android app.",
+    "ui": {
+      "message": "1 data dikirim ke antrean server; 0 gagal.",
+      "queueItem": "photo · synced",
+      "attemptsAndServerStatus": "Percobaan 1 · server: applied",
+      "pendingCount": 0,
+      "failedCount": 0,
+      "screenshot": "cp129-android-synced-ui-20261209.png",
+      "screenshotSha256": "af4bf0ba58840483f9acabb77d12967ec401f55694f27b50b0f52db8f20ccfb8"
+    },
+    "cloneApiLogs": [
+      {"method":"POST","path":"/api/v1/files/upload","status":201},
+      {"method":"POST","path":"/api/v1/sync/push","status":202},
+      {"method":"GET","path":"/api/v1/sync/changes","status":200}
+    ],
+    "cloneDatabaseBeforeCleanup": {
+      "environment": "isolated disposable DEV clone nka_imp010_continue_20261208; API on localhost port 19081",
+      "syncOutboxId": "1f617ec9-d28c-4339-82f3-d6ef2e4c77c8",
+      "entityType": "photo",
+      "status": "applied",
+      "attempts": 0,
+      "fileId": "ae4788de-4e49-4d1f-bc14-d38f82519ab5",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 19484,
+      "uploadedBy": "ba7a2520-abcd-454c-b38f-788b932ed388",
+      "databaseSha256": "4a7f53dab01ccbbbf4ffd7803558fdd1c5a2078f80c0d2834809bcdc54cf2770",
+      "storedBlobSha256": "4a7f53dab01ccbbbf4ffd7803558fdd1c5a2078f80c0d2834809bcdc54cf2770",
+      "auditAction": "photo.offline_applied",
+      "auditEntityId": "ae4788de-4e49-4d1f-bc14-d38f82519ab5"
+    }
+  },
+  "cleanup": {
+    "preflightProductPhotoReferences": 0,
+    "deletedExactOutboxRows": 1,
+    "deletedExactAuditRows": 1,
+    "deletedExactFileRows": 1,
+    "deletedExactMediaBlob": true,
+    "postCleanupCounts": {"outbox":0,"audit":0,"file":0,"mediaBlob":0},
+    "primaryDevWrites": 0,
+    "productionWrites": 0
+  },
+  "limitations": [
+    "Android foreground reconnect and displayed synced/server-applied status are verified for this camera-captured photo.",
+    "OS background retry behavior remains unverified.",
+    "Physical-iPhone camera capture remains unverified; no physical iPhone was used."
+  ],
+  "result": "Android camera-origin offline queue through server-applied UI state verified. Overall CP-129 remains PARTIAL for OS background retry and physical-iPhone camera evidence."
+}

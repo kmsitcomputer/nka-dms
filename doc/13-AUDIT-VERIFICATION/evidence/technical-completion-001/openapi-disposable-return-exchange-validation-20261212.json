@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "isolated API and database clone from local DEV canonical",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "Central login to seed disposable BIOP category",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central creates BIOP category in clone",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales login in disposable clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales authenticated branch context",
+      "status": 200,
+      "result": "PASS",
+      "roleCode": "SALES",
+      "hasBranch": true
+    },
+    {
+      "check": "Sales scoped customer read",
+      "status": 200,
+      "result": "PASS",
+      "count": 1
+    },
+    {
+      "check": "Sales active priced catalog read",
+      "status": 200,
+      "result": "PASS",
+      "count": 26
+    },
+    {
+      "check": "Sales cannot read branch stock without inventory permission",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales transaction create with idempotency key",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true,
+      "subtotal": 2938,
+      "deduplicated": false
+    },
+    {
+      "check": "Sales path-ID read includes customer and item snapshot",
+      "status": "pending_verification",
+      "result": "PASS",
+      "customerNameMatches": true,
+      "itemCount": 1
+    },
+    {
+      "check": "Sales duplicate idempotency replay does not create another transaction",
+      "status": 200,
+      "result": "PASS",
+      "sameId": true,
+      "deduplicated": true
+    },
+    {
+      "check": "Sale decrements clone stock once despite retry",
+      "status": 201,
+      "result": "PASS",
+      "before": 800,
+      "after": 799,
+      "delta": 1
+    },
+    {
+      "check": "Sales submits return request without stock exchange",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales reads branch return history after request",
+      "status": 200,
+      "result": "PASS",
+      "containsCreated": true,
+      "rows": 2
+    },
+    {
+      "check": "Central login for return verification",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Exchange is blocked before verification",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "Central verifies requested return",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate return verification is rejected",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Central exchanges verified return",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate exchange is rejected after state transition",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "Return history exposes exchanged state",
+      "status": "exchanged",
+      "result": "PASS"
+    },
+    {
+      "check": "Return exchange posts exactly two ledger movements",
+      "status": 2,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales reads BIOP categories",
+      "status": 200,
+      "result": "PASS",
+      "count": 1
+    },
+    {
+      "check": "Sales records pending BIOP in disposable clone",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales reads created BIOP in history",
+      "status": 200,
+      "result": "PASS",
+      "containsCreated": true,
+      "rows": 1
+    }
+  ],
+  "passed": 24,
+  "failed": 0,
+  "notRun": 0,
+  "result": "PASS"
+}

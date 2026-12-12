@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-132 / IMP-011",
+  "environment": "Canonical DEV stack; Android emulator emulator-5554; current-source Expo development client.",
+  "role": "BRANCH_ADMIN / TST1; authenticated through the DEV test account adm1@niagakitaabadi.com.",
+  "checks": [
+    "Opened mobile Sales history and displayed the finalized DEV test sale TX-1796854418127556055.",
+    "Opened the Admin final-correction form. Existing product, quantity, unit price, payment amount, required reason, and correction total rendered; submit remained disabled until required reason is entered.",
+    "Visual inspection revealed dark-theme text contrast defects in transaction number and correction TextInput values; added explicit theme-resolvable foreground colors. Subsequent screenshot shows both readable.",
+    "No correction was submitted and no sale, stock, payment, closing, or fee data was changed."
+  ],
+  "databaseReadOnlyBeforeAction": {
+    "finalizedSalesCount": 1,
+    "transactionCorrectionsCount": 0,
+    "feeCorrectionAdjustmentsCount": 0,
+    "target": "TX-1796854418127556055",
+    "status": "finalized",
+    "branch": "TST1",
+    "customer": "Toko KMS",
+    "product": "UJ-SAJ-250",
+    "quantityPcs": 1,
+    "unitPricePcs": 5125
+  },
+  "verification": {
+    "mobileTypeScript": "PASS",
+    "expoAndroidCurrentSourceExport": "PASS; SHA-256 e76108feee3e9756e931f77921bf6e66f052c5515f8c2d2c7b130e172524c43b",
+    "expoIosCurrentSourceExport": "PASS; SHA-256 ee669dcfc242f6873b2570838bdf51e36d5225ba0bf38035ace38e342e6a4873",
+    "gitDiffCheck": "PASS"
+  },
+  "result": "PARTIAL. Native correction submission and post-correction stock/omzet/payment/fee/history/reconciliation effects remain unverified. Existing append-only DEV transaction was left unchanged."
+}

@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-09T19:40:00+07:00",
+  "checkpoint": "CP-125",
+  "scope": "Android native WorkManager/background-task lifecycle only; isolated Android AVD emulator-5558 and disposable cloned DEV DB nka_imp010_continue_20261208. User emulator-5554 and primary DEV/production were not touched.",
+  "app": {
+    "package": "com.niaga.kitaabadi.dms",
+    "installedApkSha256": "ec4530d31cd7ed32377f40507b87b878e1676ace93d25cac1cbff2023eaac81f",
+    "apiBase": "http://10.0.2.2:19081"
+  },
+  "nativeScheduler": {
+    "job": "androidx.work.impl.background.systemjob.SystemJobService",
+    "worker": "expo.modules.backgroundtask.BackgroundTaskWork",
+    "taskName": "nka-offline-sync",
+    "handlerInvocationLog": "BackgroundTaskConsumer Executing task observed 2026-12-09 19:35:23 emulator time",
+    "taskFinishLog": "2026-12-09 19:38:55 emulator time",
+    "appProcessWasKilledBeforeWorker": true,
+    "networkWasEnabled": true
+  },
+  "serverRecordBeforeCleanup": {
+    "expenseId": "181efac6-f7ad-48fe-b3ca-5b154e93e645",
+    "description": "CP125_WM_NATIVE_QA_2",
+    "amountIdr": 42000,
+    "expenseStatus": "pending",
+    "categoryId": "27fff952-f34a-4412-84ad-d9b6bdd0e635",
+    "recordedBy": null,
+    "createdAt": "2026-12-09T12:38:55.366793+00:00",
+    "outboxId": "b9ab7f36-e1d7-4a0c-a523-4277539f6662",
+    "outboxStatus": "applied",
+    "entityType": "biop",
+    "idempotencyKey": "biop-1796819041581-82x4zotu7ql",
+    "auditId": "e3af0372-8495-45ef-ba68-2b4f50082302",
+    "auditAction": "biop.offline_applied",
+    "auditEntityId": "181efac6-f7ad-48fe-b3ca-5b154e93e645",
+    "auditMetadata": {
+      "result": {
+        "id": "181efac6-f7ad-48fe-b3ca-5b154e93e645",
+        "status": "pending"
+      },
+      "idempotencyKey": "biop-1796819041581-82x4zotu7ql"
+    }
+  },
+  "timingCaveat": "The app MainActivity was launched by QA at 19:38:52, shortly before the canonical POST at 19:38:55; therefore server application cannot be attributed exclusively to the OS-triggered background handler. This run proves WorkManager and Expo task handler were invoked after process death, but not unambiguously that the handler applied the queued item before foreground resume.",
+  "evidenceFiles": [
+    "cp125-android-background-task-window-20261209.log",
+    "cp125-android-background-api-window-20261209.log",
+    "cp125-android-background-account-after-run-20261209.png"
+  ],
+  "cleanup": {
+    "exactExpenseOutboxAndAuditRemoved": true,
+    "sharedSyncDeviceAndCategoryPreserved": true,
+    "postCleanupCounts": "{\"expenses\" : 0, \"outbox\" : 0, \"audit\" : 0}"
+  },
+  "result": "PARTIAL. OS scheduler and task callback invocation after app process death are evidenced. Background-only canonical application remains unproven due foreground launch/API timing overlap; other entity and iOS background lifecycle remain open."
+}

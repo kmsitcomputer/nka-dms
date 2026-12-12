@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-12-08",
+  "source": "Owner-supplied NKA-DMS IMP-010 Final Integrated Remediation & Acceptance memo in this execution session",
+  "acceptance": {
+    "CP-022": "PASS all scope",
+    "CP-028": "PASS all scope",
+    "CP-119": "PASS based on Codex verification confirmed by Owner",
+    "IMP-003": "accepted by Owner as a whole"
+  },
+  "reconciliation": "No retest performed. Existing checkpoint implementation and evidence were retained; IMP-003 checkpoints CP-025 through CP-027 and VG-007 are reconciled to the Owner's explicit overall acceptance of IMP-003."
+}

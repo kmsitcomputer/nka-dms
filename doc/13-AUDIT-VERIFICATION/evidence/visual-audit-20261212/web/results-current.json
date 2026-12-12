@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-12",
+  "environment": "isolated headless Chromium against local DEV vhost; read-only dashboard/render/theme/navigation; logout and requested Warehouse password flag completion; no business mutations",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "results": [
+    {
+      "role": "CENTRAL",
+      "dashboardHeading": "Executive Command Center",
+      "menuLinks": 23,
+      "buttons": 10,
+      "mapContainers": 1,
+      "openFreeMapResources": {
+        "count": 6,
+        "style": 1,
+        "tiles": 0
+      },
+      "lightScreenshot": {
+        "file": "central-light-current.png",
+        "sha256": "89d4f67ae8f48127b36383d4f6e42a962d56a5b3783092511b5b20a245b3b0f4"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "central-dark-current.png",
+        "sha256": "8582cb9efa8881b5eacb4fd8a6adbacdd8ff6b2ccc98121fb7459d9fc93fecbe"
+      },
+      "darkPersists": true,
+      "firstMenuRoute": {
+        "path": "/branches",
+        "loaded": true
+      },
+      "logoutReturnedToLogin": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://fonts.gstatic.com/l/font",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/6/51/33.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/6/50/33.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/7/101/66.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/7/102/66.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/5/25/16.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/6/51/33.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/6/50/33.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/7/101/66.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://tiles.openfreemap.org/planet/20261122_124456_pt/7/102/66.pbf",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://nkadms.kmsit.localhost/api/v1/auth/logout",
+          "failure": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "role": "BRANCH_OWNER",
+      "dashboardHeading": "Business Performance Center",
+      "menuLinks": 17,
+      "buttons": 5,
+      "mapContainers": 0,
+      "openFreeMapResources": {
+        "count": 0,
+        "style": 0,
+        "tiles": 0
+      },
+      "lightScreenshot": {
+        "file": "branch_owner-light-current.png",
+        "sha256": "f4131e578fec234ca0a8196e631f03130b40673efce17c40b85c006ad46bef2a"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "branch_owner-dark-current.png",
+        "sha256": "78920a31f5b3fe27387d507035b7ba7841ec4850a4168dcd41979d4c4fec05b7"
+      },
+      "darkPersists": true,
+      "firstMenuRoute": {
+        "path": "/daily-closing",
+        "loaded": true
+      },
+      "logoutReturnedToLogin": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://nkadms.kmsit.localhost/api/v1/auth/logout",
+          "failure": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "role": "BRANCH_ADMIN",
+      "dashboardHeading": "Financial Operations Workspace",
+      "menuLinks": 18,
+      "buttons": 5,
+      "mapContainers": 0,
+      "openFreeMapResources": {
+        "count": 0,
+        "style": 0,
+        "tiles": 0
+      },
+      "lightScreenshot": {
+        "file": "branch_admin-light-current.png",
+        "sha256": "e8312a18216780d1b6e583b8fc54a3ed01ccd491158afe631511144a57081a87"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "branch_admin-dark-current.png",
+        "sha256": "c0b420cc5e3bf7ae2124d723270c95e9c957fc03b0ae7a5e875ed077b7e0ce86"
+      },
+      "darkPersists": true,
+      "firstMenuRoute": {
+        "path": "/daily-closing",
+        "loaded": true
+      },
+      "logoutReturnedToLogin": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "failure": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "role": "SALES",
+      "dashboardHeading": "Sales Toko & Navigation",
+      "menuLinks": 13,
+      "buttons": 8,
+      "mapContainers": 1,
+      "openFreeMapResources": {
+        "count": 6,
+        "style": 1,
+        "tiles": 0
+      },
+      "lightScreenshot": {
+        "file": "sales-light-current.png",
+        "sha256": "d9ae6acb466d0e8d1cf8481bfff3647c0c637978f9ed2960ada5d5100d725f8e"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "sales-dark-current.png",
+        "sha256": "50221dba2f9a3e1dbf0f120d50e82401d00e7f4b0e39d88dd394c0300850d03e"
+      },
+      "darkPersists": true,
+      "firstMenuRoute": {
+        "path": "/customers",
+        "loaded": true
+      },
+      "logoutReturnedToLogin": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "requestFailures": []
+    },
+    {
+      "role": "PARTNER",
+      "dashboardHeading": "Premium B2B Shopping",
+      "menuLinks": 5,
+      "buttons": 5,
+      "mapContainers": 0,
+      "openFreeMapResources": {
+        "count": 0,
+        "style": 0,
+        "tiles": 0
+      },
+      "lightScreenshot": {
+        "file": "partner-light-current.png",
+        "sha256": "a167fce244b215f127ca48bdc610ae2861af1322f0890ccafa027bb4d451b501"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "partner-dark-current.png",
+        "sha256": "5ed49304a559fd5c2ab4313295f8f8d656b66a88ddddb15d8ef25938f7d7b1d3"
+      },
+      "darkPersists": true,
+      "firstMenuRoute": {
+        "path": "/products",
+        "loaded": true
+      },
+      "logoutReturnedToLogin": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "failure": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "role": "SALES_RETAIL",
+      "dashboardHeading": "Sales Retail",
+      "menuLinks": 7,
+      "buttons": 5,
+      "mapContainers": 0,
+      "openFreeMapResources": {
+        "count": 0,
+        "style": 0,
+        "tiles": 0
+      },
+      "lightScreenshot": {
+        "file": "sales_retail-light-current.png",
+        "sha256": "17438ccddb77265f138788325e64b3a3e34b99ad1e48249185a0da43f95d4598"
+      },
+      "darkTheme": true,
+      "darkScreenshot": {
+        "file": "sales_retail-dark-current.png",
+        "sha256": "35390e78db4f0bd79d6b51103251bf9162fdc18c9bbca487291a31e19fbe0607"
+      },
+      "darkPersists": true,
+      "firstMenuRoute": {
+        "path": "/products",
+        "loaded": true
+      },
+      "logoutReturnedToLogin": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "httpErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "failure": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "role": "WAREHOUSE",
+      "passwordGate": "required",
+      "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Password baru', { exact: true })\u001b[22m\n",
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "httpErrors": [
+        {
+          "status": 403,
+          "url": "https://nkadms.kmsit.localhost/api/v1/auth/me"
+        }
+      ],
+      "requestFailures": [
+        {
+          "url": "https://fonts.gstatic.com/l/font",
+          "failure": "net::ERR_ABORTED"
+        }
+      ]
+    }
+  ]
+}

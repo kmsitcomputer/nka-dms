@@ -2,8 +2,10 @@
 .env
 .env.*
 !.env.example
+!.env.production.example
 *.pem
 *.key
+deploy/ssl.cert
 *.p12
 *.pfx
 *.kdbx
@@ -19,10 +21,15 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+__pycache__/
+*.py[cod]
+**/.xcode.env.local
 
 # Generated/runtime artifacts
 node_modules/
+**/dist/
 .cache/
+.expo/
 coverage/
 *.log
 *.out
@@ -36,3 +43,31 @@ coverage/
 *.tar
 *.tgz
 *.tar.gz
+/apps/api/api
+/apps/mobile/android/.gradle/
+/apps/mobile/android/build/
+/apps/mobile/android/app/build/
+/apps/mobile/android/.cxx/
+/apps/mobile/ios/Pods/
+/apps/mobile/ios/build/
+/apps/mobile/ios/DerivedData/
+/apps/mobile/ios/xcuserdata/
+/apps/mobile/ios/*.xcworkspace/xcuserdata/
+
+# Local runtime, private backup checksums, and signing material
+/.codex-runtime/
+/data/backups/
+node-v*-*.tar.gz
+**/debug.keystore
+**/local.properties
+**/keystore.properties
+
+# Generated native projects and build caches (source files remain versioned)
+/android/.gradle/
+/android/build/
+/android/app/build/
+/ios/Pods/
+/ios/build/
+/ios/DerivedData/
+/ios/xcuserdata/
+/ios/*.xcworkspace/xcuserdata/

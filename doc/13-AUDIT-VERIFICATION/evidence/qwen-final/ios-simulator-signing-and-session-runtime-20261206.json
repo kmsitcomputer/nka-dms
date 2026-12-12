@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-06",
+  "scope": "iOS simulator signing correction and session persistence after reinstall",
+  "sourceChanges": [
+    "apps/mobile/app.config.ts no longer declares a manual keychain-access-groups entitlement; SecureStore uses the default app group.",
+    "apps/mobile/ios/NKADMS/NKADMS.entitlements no longer hard-codes the restricted application-identifier; Xcode and the selected provisioning identity manage signing entitlements."
+  ],
+  "verification": {
+    "xcode": "Debug iOS simulator build succeeded using normal project entitlement settings, without CODE_SIGN_ENTITLEMENTS override; log /tmp/nka-ios-build-source-signing-fix.log",
+    "signature": "codesign verification passed; embedded entitlement dictionary is empty, with no restricted app identifier",
+    "launch": "App launched on isolated iPhone 17 Pro iOS 26.5 simulator FA929BE3-3453-492E-8634-B5C2FF6A7288; no launchd OS_REASON_CODESIGNING event after rebuild",
+    "session": "Existing Central session restored after app terminate/relaunch; UI displayed Executive Command Center and app log recorded GET /api/v1/auth/me HTTP 200",
+    "runtimeScreenshot": "ios-simulator-signing-and-session-runtime-20261206.png"
+  },
+  "boundaries": [
+    "Only isolated simulator build/runtime was used. Device/App Store release signing was not run because no Owner release identity/profile was selected.",
+    "No production endpoint, commit, push or deployment was used."
+  ]
+}

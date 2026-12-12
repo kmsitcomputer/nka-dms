@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-12-09T16:25:00+07:00",
+  "checkpoint": "CP-127",
+  "environment": "Disposable cloned DEV database nka_imp010_continue_20261208 via current API at 127.0.0.1:19081 and a temporary response-dropping localhost proxy; no production or primary DEV writes",
+  "apiBinarySHA256": "029c7ca5912558a29598eb0873ab32e4fa53dfb725437fa38a0beaf3152c8d04",
+  "entityType": "return",
+  "request": {
+    "deviceId": "fe0a03fe-6e11-4e98-abab-0c531159222e",
+    "idempotencyKey": "cp127-return-response-lost-efb1d29fe4444983b2451da199f3f355",
+    "payload": {
+      "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca",
+      "items": [
+        {
+          "productId": "8ee26b77-1023-438c-99f6-a717e8239cec",
+          "qtyPcs": 1,
+          "exchangeProductId": "8ee26b77-1023-438c-99f6-a717e8239cec",
+          "exchangeQtyPcs": 1
+        }
+      ]
+    }
+  },
+  "firstAttempt": {
+    "upstreamHttpStatusCommitted": 202,
+    "upstreamResponseConsumedByProxy": true,
+    "clientObservation": "RemoteDisconnected"
+  },
+  "sameKeyReplay": {
+    "httpStatus": 202,
+    "status": "already_queued"
+  },
+  "changesFeed": {
+    "matchingRows": 1,
+    "entityType": "return",
+    "status": "applied"
+  },
+  "canonicalCloneDb": {
+    "syncOutboxId": "e8082a56-1209-46fd-8c06-f18c4c00c5bd",
+    "outboxStatus": "applied",
+    "returnRequestId": "ed99a4dc-8be4-4279-b24f-1aad22061af9",
+    "returnStatus": "requested",
+    "returnItemCount": 1,
+    "matchingAuditId": "6029b152-a194-4d22-9893-0df238334c22",
+    "auditAction": "return.offline_applied"
+  },
+  "cleanup": {
+    "exactQaAuditDeleted": true,
+    "exactQaReturnItemsDeleted": true,
+    "exactQaReturnDeleted": true,
+    "exactQaOutboxDeleted": true,
+    "exactQaSyncDeviceDeleted": true,
+    "postCleanupCounts": {
+      "audit": 0,
+      "returnItems": 0,
+      "returnRequests": 0,
+      "syncOutbox": 0,
+      "syncDevices": 0
+    }
+  },
+  "result": "PASS for return offline commit followed by client response loss, same-key replay deduplication, one canonical requested return, one applied outbox and matching applied changes feed on cloned DEV. Exact test fixtures were removed and independently verified zero."
+}

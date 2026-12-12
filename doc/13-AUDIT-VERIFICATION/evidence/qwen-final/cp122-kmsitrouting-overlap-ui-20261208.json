@@ -1,0 +1,37 @@
+{
+  "checkpoint": "CP-122",
+  "imp": "IMP-010",
+  "date": "2026-12-08",
+  "environment": "DEV only",
+  "routing_provider": "KMSITRouting/OSRM",
+  "capabilities": {
+    "status": "configured",
+    "gateway": true,
+    "car_osrm": true,
+    "motorcycle_osrm": true
+  },
+  "test_account_role": "SALES",
+  "customer": "Toko KMS",
+  "coordinates": {
+    "latitude": -6.946747769215445,
+    "longitude": 107.67375945969927
+  },
+  "simulated_device_location": "exact customer coordinates (isolated headless browser)",
+  "api": {
+    "directions_motorcycle": "HTTP 200; GeoJSON LineString; 2 points",
+    "directions_car": "HTTP 200; GeoJSON LineString; 2 points",
+    "optimize_motorcycle": "HTTP 200; GeoJSON LineString; 2 points",
+    "optimize_car": "HTTP 200; GeoJSON LineString; 2 points"
+  },
+  "web_ui": {
+    "sequential_route": "passed; <1 m, <1 minute, GPS nearly same as customer",
+    "optimization": "passed; route summary rendered",
+    "routing_geometry_error": false,
+    "browser_console_errors": []
+  },
+  "ui_fix": "Customer route action marker now has an accessible selection label and higher stacking priority than GPS marker; GPS marker is removed during map-effect cleanup.",
+  "dev_web_container_image": "sha256:8e40ac9b755bc2f7d548f74cf9dcbdecf3595b8b73a5a61e6cad1745e5517102",
+  "evidence_screenshot": "cp122-kmsitrouting-overlap-ui-20261208.png",
+  "business_writes": false,
+  "scope_note": "This confirms DEV routing geometry and Web route-planning interaction only. CP-122 remains PARTIAL pending GPS visit-radius behavior and native Android/iOS route and visit lifecycle acceptance."
+}

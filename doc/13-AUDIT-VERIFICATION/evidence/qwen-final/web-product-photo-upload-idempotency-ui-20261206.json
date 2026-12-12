@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-06",
+  "role": "CENTRAL",
+  "sku": "UJ-SAJ-250",
+  "existingFileId": "537639ac-4e83-4b7d-acc1-2eae46bf6bcd",
+  "downloadStatus": 200,
+  "uploadResponse": {
+    "status": 200,
+    "body": {
+      "data": {
+        "deduplicated": true,
+        "fileId": "537639ac-4e83-4b7d-acc1-2eae46bf6bcd",
+        "id": "61e75543-5b5f-419c-a9ce-4f8b6a68a0ea",
+        "sortOrder": 1
+      }
+    }
+  },
+  "uiSuccess": true,
+  "renderedPhoto": {
+    "loaded": true,
+    "width": 1254
+  },
+  "expectedNoChange": {
+    "sameFileId": true,
+    "deduplicated": true
+  },
+  "noNewBytesUploaded": true,
+  "pass": true
+}

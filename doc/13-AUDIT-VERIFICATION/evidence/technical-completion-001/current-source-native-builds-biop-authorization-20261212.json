@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-133/134, CP-161",
+  "imp": [
+    "IMP-011",
+    "IMP-012"
+  ],
+  "scope": "Current-source technical native builds and static BIOP authorization correction. No simulator launch, login, browser, functional workflow, business transaction, or user acceptance test was run.",
+  "dependencyCorrection": {
+    "package": "expo-asset",
+    "version": "11.0.5",
+    "change": "Declared in apps/mobile workspace; version already existed in root lockfile. Expo CLI install check reports dependencies up to date.",
+    "reason": "Android Metro native bundling requires Expo asset plugin and previously failed because workspace package was absent."
+  },
+  "android": {
+    "project": "apps/mobile/android",
+    "command": "PATH=<Node 22> ANDROID_HOME=/Users/kmsitcomputer/Library/Android/sdk ANDROID_SDK_ROOT=/Users/kmsitcomputer/Library/Android/sdk ./gradlew :app:assembleRelease",
+    "result": "BUILD SUCCESSFUL",
+    "artifact": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "artifactSha256": "d9c234ad6e2013994f2fcee6c3d741a5e335ad268213804e92bba509669e8258",
+    "applicationId": "com.niaga.kitaabadi.dms",
+    "launcherLabel": "Niaga Kita",
+    "notes": "Canonical current-source Release APK built on 2026-12-12; aapt confirms applicationId com.niaga.kitaabadi.dms and launcher label Niaga Kita. No emulator launched. Non-fatal SDK/CMake metadata warnings only.",
+    "artifactBytes": 157609509
+  },
+  "ios": {
+    "project": "apps/mobile/ios/NKADMS.xcworkspace",
+    "scheme": "nkadms",
+    "command": "xcodebuild -quiet -workspace NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphonesimulator -destination platform=iOS Simulator,id=FA929BE3-3453-492E-8634-B5C2FF6A7288 -derivedDataPath /Volumes/Data/Developer/DerivedData/NKA-DMS-current-20261211 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build",
+    "result": "BUILD SUCCEEDED",
+    "artifact": "/Volumes/Data/Developer/DerivedData/NKA-DMS-current-20261211/Build/Products/Release-iphonesimulator/NKADMS.app/NKADMS",
+    "artifactSha256": "ba70d5322bb82536edf1b168490fe8213090602740142a4631b70cf9c921f072",
+    "bundleIdentifier": "com.niaga.kitaabadi.dms",
+    "displayName": "Niaga Kita",
+    "notes": "Current-source Release simulator build succeeded 2026-12-12; built Info.plist confirms CFBundleDisplayName Niaga Kita and unchanged bundle ID. No simulator launched. Non-fatal upstream nullability/deprecation/linker warnings."
+  },
+  "staticChecks": {
+    "goBuild": "PASS: go build ./... (apps/api)",
+    "goVet": "PASS: go vet ./... (apps/api)",
+    "webTypeScript": "PASS: tsc -b apps/web/tsconfig.json --pretty false",
+    "mobileTypeScript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "webProductionBuild": "PASS: Vite production build; existing >500 kB chunk advisory",
+    "expoInstallCheck": "PASS: expo install --check reports dependencies are up to date"
+  },
+  "biopAuthorization": {
+    "finding": "Pending BIOP verification control was visible to Sales although the seeded Sales role has entry permission only and verify.transactions is the established verification permission.",
+    "change": "Action-aware /expenses middleware now requires verify.transactions for paths ending /verify, retains biop.write for other writes; handler continues branch scope checks. Web and mobile show verify action only for CENTRAL, BRANCH_OWNER and BRANCH_ADMIN. Action registry and UI action map updated.",
+    "sourceFiles": [
+      "apps/api/internal/server/server.go",
+      "apps/api/internal/server/handlers_finance.go",
+      "apps/web/src/pages/BiopPage.tsx",
+      "apps/mobile/app/biop.tsx",
+      "doc/13-AUDIT-VERIFICATION/ACTION-LEVEL-PERMISSION-REGISTRY.md",
+      "doc/13-AUDIT-VERIFICATION/FUNCTIONAL-UI-ACTION-MAP.md"
+    ],
+    "sourceSha256": {
+      "apps/api/internal/server/server.go": "d7348bcc717567b2f439182d4c1be94c16a2e8889da19cb0b4fadaf0315e8289",
+      "apps/api/internal/server/handlers_finance.go": "3aedb6356f798bd4dd98b3760262c065a4037d325aa2c350d6d0e66f23b99385",
+      "apps/web/src/pages/BiopPage.tsx": "6ab33072f0ee339181847e90217f897abc004c478fa5d4c769390f9535afea50",
+      "apps/mobile/app/biop.tsx": "90fb13f1365970736d577830a3449129b7e8987f867b3e11d4f3e78fcdc5c7a1",
+      "doc/13-AUDIT-VERIFICATION/ACTION-LEVEL-PERMISSION-REGISTRY.md": "92e7d2c678c06d11c389225f5561025b9756ada90dc49a9cfd05a79106b24540",
+      "doc/13-AUDIT-VERIFICATION/FUNCTIONAL-UI-ACTION-MAP.md": "99dbf1fd65d1619a25d9dde500c4527a9ca454b36a02d30c8ffe4ca37f487239"
+    }
+  },
+  "generatedUiActionTrace": {
+    "menuRows": 191,
+    "controlRows": 2652,
+    "controlsWithCanonicalApi": 634,
+    "unresolvedMenuScreens": 0,
+    "scope": "source-only; does not prove runtime reachability or acceptance"
+  },
+  "functionalTestsRun": false,
+  "validation": "Go build/vet, Web/Mobile TypeScript, Web production build, Expo dependency check and current-source Android/iOS Release simulator builds pass. OpenAPI and documentation validation recorded separately. No functional/UI/API business workflow tests run."
+}

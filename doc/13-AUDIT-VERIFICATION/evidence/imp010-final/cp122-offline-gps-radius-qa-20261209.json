@@ -1,0 +1,46 @@
+{
+  "checkpoint": "CP-122",
+  "date": "2026-12-09",
+  "scope": "Offline visit GPS radius enforcement through source-current DEV API on an isolated cloned database",
+  "runtime": {
+    "image": "nka-cp149-masterdata:qa",
+    "image_digest": "sha256:5cd2aaa76bfc70d418cb662bb4589f887e76cfdea488cd14d8ea87d69120fc3a",
+    "health": "GET /healthz returned 200",
+    "database": "nka_cp122_visit_qa cloned from nka_imp010_continue_20261208 and dropped after the test",
+    "role": "SALES",
+    "branch": "TST1",
+    "configured_radius_meters": 100,
+    "customer": "Toko KMS"
+  },
+  "checks": [
+    {
+      "case": "Offline visit outside radius without a reason",
+      "response_http": 400,
+      "error_code": "GPS_REASON_REQUIRED",
+      "visits_before_after": "9 to 9",
+      "outbox_effect": "request transaction rolled back; no visit was created"
+    },
+    {
+      "case": "Offline visit outside radius with an explanation",
+      "response_http": 202,
+      "status": "applied",
+      "result_gps_warning": true,
+      "outbox_status": "applied",
+      "stored_reason": "Pintu pelanggan hanya bisa dicapai dari jalan samping."
+    },
+    {
+      "case": "Retry same idempotency key",
+      "response_http": 202,
+      "status": "already_queued",
+      "visits_before_after_retry": "10 to 10",
+      "duplicate_visit_created": false
+    }
+  ],
+  "production_or_primary_dev_mutation": false,
+  "limitations": [
+    "This validates the server offline-push branch against cloned DEV data, not the native iOS permission/location interaction.",
+    "iOS simulator outside-radius interaction remains unverified; the latest recorded simulator state had location permission denied.",
+    "No GPS radius freshness threshold is defined by the current locked requirements."
+  ],
+  "checkpoint_result": "PARTIAL"
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-06",
+  "client": "Android Release on emulator-5556",
+  "role": "CENTRAL",
+  "scope": "Product manager read, taxonomy CRUD/status, product edit, product photo picker/upload",
+  "screenshot": "android-central-product-manager-current-20261206.png",
+  "verified": [
+    "The native product manager rendered all 26 products with packshot, SKU, active state, carton conversion, PCS price and stored carton price.",
+    "A temporary QA brand was created, renamed and toggled inactive/active using native controls; API recorded POST 201 and PATCH 200. The exact QA brand row was removed after verification.",
+    "A temporary QA category was created using native controls; API recorded POST 201. The exact QA category row was removed after verification.",
+    "The native edit form for UJ-SAJ-250 submitted PATCH 200. Before/after values were unchanged: 24 PCS/carton, Rp5,125/PCS, Rp123,000/carton; no business data changed.",
+    "The native photo picker and crop flow selected the existing canonical packshot; product photo upload returned 201 and download returned 200. The exact test photo link and generated file were removed; the original single link and original SHA-256 were verified afterward."
+  ],
+  "cleanup": "Exact QA brand/category rows, test photo link/file and injected emulator copies removed; existing product data, original photo, stock, sales, and offline queue preserved.",
+  "limitations": [
+    "This evidence covers targeted CENTRAL Android runtime flows only, not all six roles or all IMP-003 acceptance criteria.",
+    "Equivalent taxonomy/form/photo interaction is not yet verified in iOS runtime."
+  ]
+}

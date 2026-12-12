@@ -1,0 +1,9 @@
+{
+  "role": "BRANCH_ADMIN",
+  "branchCatalogReadHttp": 200,
+  "sampleSku": "UJ-UM-250-FULL-CREAM",
+  "readPcsPrice": 6042,
+  "readCartonPrice": 145000,
+  "priceWriteDeniedHttp": 403,
+  "photoWriteDeniedHttp": 403
+}

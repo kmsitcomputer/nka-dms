@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "scope": "Native iOS simulator Release build for current central dashboard filter changes",
+  "destination": "iPhone 17 Pro Max simulator (UDID 3080FDF3-7A9B-4BBD-AE4D-DB4E1744ECDF)",
+  "derivedDataPath": "/Volumes/Data/Developer/DerivedData/NKA-DMS-central-filter-20261212",
+  "signing": "disabled",
+  "result": "FAILED",
+  "failure": "ExpoSQLite Swift compilation cannot resolve exsqlite3_* symbols in SQLiteModule.swift. CocoaPods reinstall restored the package's copied sqlite3.c/sqlite3.h into node_modules/expo-sqlite/ios, but subsequent native rebuilds still failed at the Swift importer. A later retry also required REACT_NATIVE_PATH to be set explicitly for the Hermes script; with that set, compilation again failed on unresolved exsqlite3_* symbols.",
+  "logs": [
+    "/tmp/nka-ios-build-quiet.log",
+    "/tmp/nka-ios-incremental-central-filter-20261212.log",
+    "/tmp/nka-ios-incremental-central-filter-20261212-retry.log",
+    "/tmp/nka-ios-incremental-central-filter-20261212-final.log"
+  ],
+  "dependencyRepairAttempt": "Ran pod install; official expo-sqlite podspec recopied vendored SQLite C source/header and restored the previously dangling Pods header symlink. Swift compilation still cannot see the exsqlite3 declarations.",
+  "sourceChanged": false,
+  "notes": "Build used source as-is and did not modify simulator state. Android and iOS Expo JS exports succeeded separately; those exports are not native build evidence. The failure is in the existing Expo SQLite native dependency integration and blocks claiming a successful iOS native build."
+}

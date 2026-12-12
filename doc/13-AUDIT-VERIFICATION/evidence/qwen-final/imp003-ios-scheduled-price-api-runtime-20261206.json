@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "environment": "DEV API at localhost:19080; isolated simulator build/session only; no production services touched",
+  "scope": "Scheduled price version creation and history readback against a temporary Central QA product while attempting CP-025 iOS acceptance",
+  "fixture": {
+    "sku": "QACP025IOS20261206",
+    "productId": "0491e068-2f1f-4d92-9604-8a484ee8f179",
+    "state": "inactive temporary QA product; no stock or transaction references",
+    "scheduledPriceCarton": 27000,
+    "derivedPricePCS": 1125,
+    "effectiveAt": "2099-01-01T12:00:00Z"
+  },
+  "results": {
+    "CentralLogin": "HTTP 200",
+    "qaProductLookup": "exact SKU and ID matched",
+    "POST /api/v1/pricing/versions": "HTTP 201",
+    "GET /api/v1/pricing/versions?productId=...": "HTTP 200; exactly one matching future version returned with the requested price/effective time"
+  },
+  "cleanup": {
+    "method": "DEV-only SQL transaction after scanning every FK referencing products; rejected any non-QA references; removed exact product_prices rows, QA price-version rows, and exact QA product",
+    "verification": "zero QA product, product price, or QA price-version rows remain"
+  },
+  "iosUiAttempt": {
+    "simulator": "isolated iPhone 17 Pro, UDID FA929BE3-3453-492E-8634-B5C2FF6A7288",
+    "result": "Maestro tapped the edit action but its accessibility assertion for the schedule field did not complete; iOS UI submission/history is not claimed as verified"
+  },
+  "limitations": [
+    "API persistence/readback does not establish the iOS edit form interaction.",
+    "No iOS scheduled-price UI pass is claimed; CP-025 remains PARTIAL.",
+    "Owner-confirmed iOS scope is brand/category management and product-photo upload only; those were not repeated."
+  ]
+}

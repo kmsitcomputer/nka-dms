@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-09T01:04:20+07:00",
+  "checkpoint": "CP-130",
+  "environment": "disposable DEV clone nka_imp010_continue_20261208; checked container DATABASE_URL before requests; primary DEV and production untouched",
+  "idempotencyPrefix": "cp130-paid-remittance-ad1bc4b8cbae49cfb8b18488e2ad7138",
+  "baselineSale": {
+    "httpStatus": 201,
+    "amountIdr": 123000
+  },
+  "paidBranchRemittance": {
+    "amountIdr": 123000,
+    "state": "verified",
+    "accountBranch": "PST"
+  },
+  "previewBeforeLateCorrection": {
+    "biopVerifiedIdr": 0,
+    "branchRemittanceObligationIdr": 123000,
+    "branchRemittanceOutstandingIdr": 0,
+    "branchRemittancePendingIdr": 0,
+    "branchRemittanceVerifiedIdr": 123000,
+    "feeSalesPaidIdr": 0,
+    "omzetIdr": 123000
+  },
+  "lateTransaction": {
+    "transactionAt": "2026-12-05T06:30:00Z",
+    "statusAtQueue": "late_after_closing",
+    "adminResolution": "corrected",
+    "outboxStatusAfterResolution": "applied"
+  },
+  "previewAfterLateCorrection": {
+    "biopVerifiedIdr": 0,
+    "branchRemittanceObligationIdr": 246000,
+    "branchRemittanceOutstandingIdr": 123000,
+    "branchRemittancePendingIdr": 0,
+    "branchRemittanceVerifiedIdr": 123000,
+    "feeSalesPaidIdr": 0,
+    "omzetIdr": 246000
+  },
+  "assertions": {
+    "verifiedRemittanceUnchanged": true,
+    "outstandingReconcilesToObligationLessPaid": true,
+    "outstandingIncreasedAfterLateSale": true
+  },
+  "result": "Paid-setoran after-correction reconciliation verified on isolated cloned DEV. The disposable clone was restored from its pre-test snapshot; primary DEV and production were untouched.",
+  "fixture": {
+    "productSku": "UJ-SAJ-250",
+    "transactionDate": "2026-12-05",
+    "closingStateBeforeAndAfterCorrection": "finalized",
+    "cleanup": "Disposable clone restored from pre-test snapshot; test sale, remittance, test account and correction are absent."
+  }
+}

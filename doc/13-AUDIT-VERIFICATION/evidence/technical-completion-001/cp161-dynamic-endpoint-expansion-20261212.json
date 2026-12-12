@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-161",
+  "scope": "Static expansion of dynamic action endpoint templates found in Web/Mobile call sites, checked against explicit client literal unions and Go Chi routes. No runtime or business-action execution.",
+  "dynamicTemplatesReviewed": 7,
+  "concreteOperations": 15,
+  "items": [
+    {
+      "template": "/api/v1/products/{kind}",
+      "method": "POST",
+      "sourceValue": "kind = \"brands\" | \"categories\"",
+      "concreteOperations": [
+        "POST /api/v1/products/brands -> createBrand",
+        "POST /api/v1/products/categories -> createCategory"
+      ],
+      "mountPermission": "product.write",
+      "routeSource": "apps/api/internal/server/handlers_catalog.go:32-45",
+      "scopeSource": "apps/api/internal/server/handlers_catalog.go"
+    },
+    {
+      "template": "/api/v1/products/{kind}/{id}",
+      "method": "PATCH",
+      "sourceValue": "kind = \"brands\" | \"categories\"",
+      "concreteOperations": [
+        "PATCH /api/v1/products/brands/{id} -> updateBrand",
+        "PATCH /api/v1/products/categories/{id} -> updateCategory"
+      ],
+      "mountPermission": "product.write",
+      "routeSource": "apps/api/internal/server/handlers_catalog.go:36-45"
+    },
+    {
+      "template": "/api/v1/products/{id}/{stateAction}",
+      "method": "POST",
+      "sourceValue": "stateAction = \"activate\" | \"deactivate\"",
+      "concreteOperations": [
+        "POST /api/v1/products/{id}/activate -> setProductActive(true)",
+        "POST /api/v1/products/{id}/deactivate -> setProductActive(false)"
+      ],
+      "mountPermission": "product.write",
+      "routeSource": "apps/api/internal/server/handlers_catalog.go:50-53",
+      "handlerSource": "apps/api/internal/server/handlers_catalog.go:284"
+    },
+    {
+      "template": "/api/v1/expenses/{id}/{action}",
+      "method": "POST",
+      "sourceValue": "action = \"verify\" | \"reimburse\" | \"sales-liability\"",
+      "concreteOperations": [
+        "POST /api/v1/expenses/{id}/verify -> verifyBiop",
+        "POST /api/v1/expenses/{id}/reimburse -> reimburseBiop",
+        "POST /api/v1/expenses/{id}/sales-liability -> recordBiopSalesLiability"
+      ],
+      "mountPermission": "verify.transactions for verify; biop.write for other writes",
+      "routeSource": "apps/api/internal/server/handlers_finance.go:81-87",
+      "actionMiddlewareSource": "apps/api/internal/server/server.go:83,176-199"
+    },
+    {
+      "template": "/api/v1/returns/{id}/{action}",
+      "method": "POST",
+      "sourceValue": "action = \"verify\" | \"exchange\"",
+      "concreteOperations": [
+        "POST /api/v1/returns/{id}/verify -> verifyReturn",
+        "POST /api/v1/returns/{id}/exchange -> exchangeReturn"
+      ],
+      "mountPermission": "role/permission-specific return middleware",
+      "routeSource": "apps/api/internal/server/handlers_finance.go:206-214"
+    },
+    {
+      "template": "/api/v1/sales-manifests/{id}/{action}",
+      "method": "POST",
+      "sourceValue": "action = \"verify\" | \"close\"",
+      "concreteOperations": [
+        "POST /api/v1/sales-manifests/{id}/verify -> verifyManifest",
+        "POST /api/v1/sales-manifests/{id}/close -> closeManifest"
+      ],
+      "mountPermission": "manifestPermissionMethods; inventory.write for verify/close",
+      "routeSource": "apps/api/internal/server/handlers_operations.go:74-83"
+    },
+    {
+      "template": "/api/v1/stock-opnames/{id}/{action}",
+      "method": "POST",
+      "sourceValue": "action = \"submit\" | \"confirm\"",
+      "concreteOperations": [
+        "POST /api/v1/stock-opnames/{id}/submit -> submitOpname",
+        "POST /api/v1/stock-opnames/{id}/confirm -> confirmOpname"
+      ],
+      "mountPermission": "inventory.write",
+      "routeSource": "apps/api/internal/server/handlers_operations.go:60-66"
+    }
+  ],
+  "sourceSha256": {
+    "apps/web/src/pages/ProductsPage.tsx": "15551cf39dc38d41ec4a72d07955a45b4743d11345c65ffb37637318c0af8cf8",
+    "apps/web/src/pages/BiopPage.tsx": "6ab33072f0ee339181847e90217f897abc004c478fa5d4c769390f9535afea50",
+    "apps/mobile/app/biop.tsx": "90fb13f1365970736d577830a3449129b7e8987f867b3e11d4f3e78fcdc5c7a1",
+    "apps/web/src/pages/ReturnsPage.tsx": "551a58f2336670f880f87def8bc800e892c782698f6d964b6a7c954e5ba89388",
+    "apps/mobile/app/(tabs)/returns.tsx": "5a30507070ec60b6829efca7951463047ee59e7b5cda22ad7578e5919f7e2dfb",
+    "apps/web/src/pages/ManifestsPage.tsx": "35e59fe839b97d29cb371f1e2fc3befc510b079da76793b5da786696bac983ea",
+    "apps/mobile/app/(tabs)/manifest.tsx": "4eb9f073d6b27ebc3d62cb5b6fc587c2c4f3c81558e2759589ae3afe53f4a86a",
+    "apps/web/src/pages/InventoryPage.tsx": "dbeea157121672d1d103c7ef141ab1d05a128b517505699426638003398591a5",
+    "apps/api/internal/server/handlers_catalog.go": "4c323f318cac2a34bc9186932029a401cabba39e1980d717fa2aeaf150567d0d",
+    "apps/api/internal/server/handlers_finance.go": "3aedb6356f798bd4dd98b3760262c065a4037d325aa2c350d6d0e66f23b99385",
+    "apps/api/internal/server/handlers_operations.go": "542bfaf3e12f3741a04346c95405ff94a8af2f86c4390d20dff9d02bbd4ad135",
+    "apps/api/internal/server/server.go": "d7348bcc717567b2f439182d4c1be94c16a2e8889da19cb0b4fadaf0315e8289"
+  },
+  "limitations": "This resolves dynamic route/action variants only; it does not close the Owner-directed 205 action resource/state scope review."
+}

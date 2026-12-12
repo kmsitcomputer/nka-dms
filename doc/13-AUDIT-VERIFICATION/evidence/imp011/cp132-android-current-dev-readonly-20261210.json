@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-132",
+  "scope": "Read-only Android inspection of final-transaction correction availability in the current canonical DEV database.",
+  "runtime": {
+    "device": "emulator-5554 (Android API 37 x86_64)",
+    "app": "NKA-DMS Android Release",
+    "authenticatedRole": "BRANCH_ADMIN · TST1",
+    "screen": "Penjualan",
+    "historyHeadingVisible": true,
+    "finalizedTransactionVisible": false,
+    "correctionMutationSubmitted": false,
+    "businessDataChanged": false,
+    "screenshot": {
+      "path": "cp132-android-admin-sales-history-empty-20261210.png",
+      "sha256": "8c62c154d6ad4ee3b6bff32abba5512e938128e4f5b702038fd692a7278a8d6a"
+    }
+  },
+  "database": {
+    "source": "docker-api-1 NKA_DATABASE_URL host=postgres, database=nka_dms; inspected read-only in docker-postgres-1",
+    "branchRows": 2,
+    "salesTransactionRows": 0,
+    "finalizedSalesTransactionRows": 0
+  },
+  "result": "No finalized transaction exists in the current DEV database to safely exercise correction UI. Correction mutation was not attempted; CP-132 remains PARTIAL pending an isolated transaction fixture and platform parity acceptance."
+}

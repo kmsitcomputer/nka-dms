@@ -1,0 +1,31 @@
+{
+  "name": "nka-dms",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Niaga Kita Abadi — Distribution Management System",
+  "workspaces": [
+    "apps/web",
+    "apps/mobile",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "python3 scripts/patch-maplibre-ios-nil-log.py && python3 scripts/patch-expo-background-task-self-cancel.py && python3 scripts/patch-expo-sqlite-module-import.py",
+    "dev:web": "npm run dev -w @nka/web",
+    "build:web": "npm run build -w @nka/web",
+    "dev:mobile": "npm run start -w @nka/mobile",
+    "lint": "npm run lint -ws --if-present",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-darwin-x64": "^4.69.3"
+  },
+  "dependencies": {
+    "expo": "~52.0.49",
+    "react": "18.3.1",
+    "react-native": "0.76.9"
+  }
+}

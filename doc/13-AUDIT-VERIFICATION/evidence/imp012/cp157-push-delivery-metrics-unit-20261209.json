@@ -1,0 +1,57 @@
+{
+  "checkpoint": "CP-157",
+  "date": "2026-12-09",
+  "scope": "Isolated Go unit tests for push delivery accounting and metrics snapshot behavior",
+  "changes": [
+    "The push sender now records process-local attempt, delivered, failed, last-attempt timestamp, and last-status aggregates per provider.",
+    "The admin system metrics response exposes those aggregates with an explicit process_since_startup scope.",
+    "Metrics retain no device token, message title, body, or deep link."
+  ],
+  "commands": [
+    {
+      "command": "go test ./internal/push ./internal/server",
+      "workdir": "apps/api",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check -- internal/push/sender.go internal/push/sender_test.go internal/server/handlers_platform.go",
+      "workdir": "apps/api",
+      "result": "PASS"
+    }
+  ],
+  "runtime": {
+    "isolatedApi": "127.0.0.1:19082",
+    "environment": "cloned DEV database nka_imp010_continue_20261208; primary DEV and production not changed",
+    "image": "nka-api:cp157-dev",
+    "imageDigest": "sha256:de58744b1978f84915ac172345fdba6d205edbbc73b2e594dd94ce18e9617e66",
+    "healthz": "200 {status: ok}",
+    "authenticatedMetrics": {
+      "http": 200,
+      "pushDelivery": {
+        "scope": "process_since_startup",
+        "providers": {}
+      }
+    }
+  },
+  "primaryDevRuntime": {
+    "service": "docker-api-1",
+    "imageDigest": "sha256:b78eff22baf20dce4780725e4b9ce1d91dec759ce7faed21d933ed6a0bab57ba",
+    "binarySha256": "72c23f2c669ce1357262961d28ed6570935f24b91f5e594dbb53a7d06bc1b6ab",
+    "healthz": 200,
+    "readyz": 200,
+    "authenticatedSystemMetrics": "200; pushDelivery scope=process_since_startup; providers map present; login test session logged out"
+  },
+  "openapi": "GET /system/metrics response schema now documents the process-local provider map and per-provider counters/status/timestamp.",
+  "verified": [
+    "Unconfigured FCM attempt increments failed and attempt counters.",
+    "Successful delivery accounting increments delivered and attempt counters.",
+    "Metrics snapshots cannot mutate the sender's internal counters.",
+    "Attempt timestamp is recorded."
+  ],
+  "limits": [
+    "No FCM or APNs provider request was sent; no real device token or provider credentials were used.",
+    "The success case tests the sender accounting boundary, not an end-to-end provider acceptance.",
+    "Counters are in-memory and reset when the API process restarts."
+  ],
+  "status": "PARTIAL"
+}

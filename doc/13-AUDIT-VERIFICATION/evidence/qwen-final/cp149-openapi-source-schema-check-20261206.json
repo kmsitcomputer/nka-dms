@@ -1,0 +1,20 @@
+{
+  "scope": "DEV source contract static validation; read-only",
+  "openapiVersion": "3.1.0",
+  "operations": 193,
+  "routeMethodPairs": 193,
+  "routeMethodPairsMissing": 0,
+  "successJsonPayloadSchemas": 41,
+  "unresolvedLocalSchemaReferences": 0,
+  "schemasAddedFromCanonicalHandlers": [
+    "GET /routing/capabilities",
+    "GET /system/backups",
+    "GET /healthz",
+    "GET /readyz",
+    "GET /system/metrics"
+  ],
+  "runtimeEvidence": "doc/13-AUDIT-VERIFICATION/evidence/qwen-final/cp149-api-response-schema-runtime-20261206.json",
+  "healthEvidence": "doc/13-AUDIT-VERIFICATION/evidence/qwen-final/cp157-dev-health-metrics-runtime-20261206.json",
+  "verifiedAtLocal": "2026-12-06 Asia/Jakarta",
+  "remaining": "152 operations lack a success JSON payload schema."
+}

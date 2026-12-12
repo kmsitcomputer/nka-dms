@@ -1,0 +1,8 @@
+{
+  "apiImage": "sha256:58725d3ccdc588c99cb61c02b0605f3d5550eb950c5001050b33c2d8d5c65487",
+  "activateWithoutPhotoHttp": 409,
+  "deleteLastPhotoWhileActiveHttp": 409,
+  "createActiveWithoutPhotoHttp": 409,
+  "failedCreateLeftNoRow": true,
+  "photoCountPreserved": true
+}

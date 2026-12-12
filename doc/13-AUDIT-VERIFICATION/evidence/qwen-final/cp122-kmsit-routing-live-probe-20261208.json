@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "environment": "NKA DEV Docker API container only; KMSITRouting accessed through existing SSH forwards; no KMSIT service or production configuration changed",
+  "runtimeChecks": {
+    "routingCapabilitiesHttp": 200,
+    "provider": "KMSITRouting",
+    "status": "configured",
+    "gatewayConfigured": true,
+    "contractVerified": true,
+    "osrmProfiles": {"car": true, "motorcycle": true, "route": true, "trip": true},
+    "containerTcpReachability": {"host.docker.internal:15000": "open", "host.docker.internal:15001": "open", "host.docker.internal:15002": "open"},
+    "directions": {
+      "http": 200,
+      "profile": "car",
+      "start": [-6.9467449, 107.6737671],
+      "end": [-6.9175, 107.6191],
+      "responseEnvelope": "NKA data",
+      "geometry": "LineString",
+      "coordinateCount": 293,
+      "distance_m": 10207.8,
+      "duration_s": 730.5
+    }
+  },
+  "rootCauseOfEarlierRefusedConnection": "The DEV route failed when the SSH forwarded OSRM endpoint at host.docker.internal:15001 was not listening/reachable. The existing tunnel is currently alive and the container connects to all three forwarded ports; current authenticated routing returns road geometry.",
+  "limitations": "This proves current backend reachability and directions geometry only. It does not establish full Android/iOS visit capture and offline synchronization acceptance; CP-122 remains PARTIAL.",
+  "businessDataMutation": false
+}

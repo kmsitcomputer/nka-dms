@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-149",
+  "scope": "Read-only DEV runtime shape check for route-template and daily-route responses against newly typed OpenAPI contracts",
+  "role": "SALES",
+  "checks": {
+    "templates": {
+      "http": 200,
+      "isArray": true,
+      "itemKeys": [
+        "active",
+        "branchId",
+        "createdAt",
+        "customerIds",
+        "daysOfWeek",
+        "id",
+        "name",
+        "salesEmployeeId"
+      ]
+    },
+    "routes": {
+      "http": 200,
+      "isArray": true,
+      "itemKeys": [
+        "completedAt",
+        "id",
+        "routeDate",
+        "startedAt",
+        "status"
+      ]
+    },
+    "routeDetail": {
+      "http": 200,
+      "keys": [
+        "branchId",
+        "completedAt",
+        "employeeId",
+        "id",
+        "routeDate",
+        "startedAt",
+        "status",
+        "stops"
+      ],
+      "stopKeys": [
+        "customerId",
+        "customerName",
+        "order",
+        "plannedAt"
+      ]
+    }
+  },
+  "expected": {
+    "templates": [
+      "active",
+      "branchId",
+      "createdAt",
+      "customerIds",
+      "daysOfWeek",
+      "id",
+      "name",
+      "salesEmployeeId"
+    ],
+    "routes": [
+      "completedAt",
+      "id",
+      "routeDate",
+      "startedAt",
+      "status"
+    ],
+    "routeDetail": [
+      "branchId",
+      "completedAt",
+      "employeeId",
+      "id",
+      "routeDate",
+      "startedAt",
+      "status",
+      "stops"
+    ]
+  },
+  "pass": true,
+  "logoutHttp": 204,
+  "businessMutation": false
+}

@@ -1,0 +1,10 @@
+{
+  "verified_at": "2026-12-05 Asia/Jakarta",
+  "environment": "DEV API and PostgreSQL; temporary future price version on existing active test SKU; immediately deleted afterward",
+  "sku": "UJ-SAJ-250",
+  "roles_verified": 6,
+  "scheduled_effective_at": "2027-01-04T13:24:13Z",
+  "schedule_visible_to_all_roles": true,
+  "current_catalog_price_unchanged_for_all_time": true,
+  "cleanup": "Temporary price_versions and product_prices records deleted; original SKU history and current catalog row match pre-test snapshot. No sale/stock/transaction created."
+}

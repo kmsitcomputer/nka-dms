@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-12",
+  "scope": "static OpenAPI/YAML and source route checks only; no runtime API, functional test, or workflow mutation",
+  "yamlParse": "PASS",
+  "paths": 161,
+  "operations": 196,
+  "uniqueOperationIds": 196,
+  "missingOperationIds": 0,
+  "duplicateOperationIds": [],
+  "successResponses": 199,
+  "successResponsesMissingContent": 0,
+  "sourceGoRoutes": 194,
+  "sourceRoutesMissingFromContract": 0,
+  "extraContractOperations": [
+    "GET /healthz",
+    "GET /readyz"
+  ],
+  "redoclyLint": "Not rerun after the announcement request/error schema update; prior hash had 0 errors and 3 documented warnings.",
+  "sourceRouteMapSha256": "fad18c93074b29685929fa6387a8594c2832e68792abd384de604aa5b0399b0c",
+  "openApiSha256": "046628a96e7ca61f4e920cf18453b340ce370650269bd95e92c5bc818804289a",
+  "routeChecker": "scripts/check-openapi-route-coverage.py now derives route inventory from Go AST through scripts/audit/generate-api-route-handler-map.go",
+  "warnings": [
+    "info-license: Owner has not specified license metadata.",
+    "no-ambiguous-paths: existing /products/{id}/photos overlaps literal /products/brands/{id} and /products/categories/{id}; changing server path to silence this warning would break the existing API contract."
+  ],
+  "latestChange": "POST /announcements requestBody and 400/403/500 ErrorEnvelope responses align with the current Go handler; targetRoles enum includes all seven roles.",
+  "announcementOperation": {
+    "requestBody": "present; title/body, optional branchId/deepLink, all seven target role values",
+    "responses": [
+      "400 ErrorEnvelope",
+      "401 auth required",
+      "403 ErrorEnvelope",
+      "201 typed success",
+      "500 ErrorEnvelope"
+    ]
+  }
+}

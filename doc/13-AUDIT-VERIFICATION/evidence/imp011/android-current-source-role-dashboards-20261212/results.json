@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-12",
+  "appBuild": "current workspace source; x86_64 local Release emulator APK; SHA-256 ba633dd7721c7818e3c6324dd0ca0c1ab2ed746274e0e986461096350802a8e5",
+  "device": "NKA-CP022-Isolated-20261206; Android API 37 x86_64",
+  "roles": [
+    {
+      "role": "CENTRAL",
+      "account": "admin@niagakitaabadi.com",
+      "result": "dashboard-rendered",
+      "observedHeading": "Executive Command Center",
+      "screenshot": "/Users/kmsitcomputer/KMSIT-Server/apps/nka-dms/doc/13-AUDIT-VERIFICATION/evidence/imp011/cp138-android-central-dashboard-map-current-20261212.png",
+      "screenshotSha256": "1cc2ca4f4a57885fb3d802ab0373d554c073f8f0d24670a6a22bcedbb2c44d87"
+    },
+    {
+      "role": "BRANCH_OWNER",
+      "account": "cabang1@niagakitaabadi.com",
+      "result": "dashboard-rendered",
+      "observedHeading": "Business Performance",
+      "screenshot": "/Users/kmsitcomputer/KMSIT-Server/apps/nka-dms/doc/13-AUDIT-VERIFICATION/evidence/imp011/android-current-source-role-dashboards-20261212/branch_owner.png",
+      "screenshotSha256": "2e3cbd720ecdb28718d37c0e7f60e78e0795a2713088c368b69b9155a4a86dfc"
+    },
+    {
+      "role": "BRANCH_ADMIN",
+      "account": "adm1@niagakitaabadi.com",
+      "result": "dashboard-rendered",
+      "observedHeading": "Financial Operations",
+      "screenshot": "/Users/kmsitcomputer/KMSIT-Server/apps/nka-dms/doc/13-AUDIT-VERIFICATION/evidence/imp011/android-current-source-role-dashboards-20261212/branch_admin.png",
+      "screenshotSha256": "104083f43d2e2c804e0fd7e875fb0f756a0d03a7d27b31280671761f33d9878b"
+    },
+    {
+      "role": "SALES",
+      "account": "sales@niagakitaabadi.com",
+      "result": "dashboard-rendered; customer route map opened",
+      "observedHeading": "Sales Toko / Peta & Kunjungan",
+      "screenshot": "/Users/kmsitcomputer/KMSIT-Server/apps/nka-dms/doc/13-AUDIT-VERIFICATION/evidence/imp011/cp138-android-sales-map-current-20261212.png",
+      "screenshotSha256": "7bf6e8b0993bd35c3b6e6165d8397a28e65a68a6286ee26aa7d354148e1d35f7"
+    },
+    {
+      "role": "PARTNER",
+      "account": "toko@niagakitaabadi.com",
+      "result": "dashboard-rendered; active catalog photos/prices visible",
+      "observedHeading": "Premium B2B",
+      "screenshot": "/Users/kmsitcomputer/KMSIT-Server/apps/nka-dms/doc/13-AUDIT-VERIFICATION/evidence/imp011/android-current-source-role-dashboards-20261212/partner.png",
+      "screenshotSha256": "98ee554fa35f4fcb27e4af2a907dc27db6114a51bd52d0d307be6f8589f850eb"
+    },
+    {
+      "role": "SALES_RETAIL",
+      "account": "retail@niagakitaabadi.com",
+      "result": "dashboard-rendered",
+      "observedHeading": "Sales Retail",
+      "screenshot": "/Users/kmsitcomputer/KMSIT-Server/apps/nka-dms/doc/13-AUDIT-VERIFICATION/evidence/imp011/android-current-source-role-dashboards-20261212/sales_retail.png",
+      "screenshotSha256": "914dcde951b74eae966402eb4b736b3c11e5e61d2993fdf68cb94eebe3a23e79"
+    },
+    {
+      "role": "WAREHOUSE",
+      "account": "warehouse@niagakitaabadi.com",
+      "result": "authenticated; forced password-change screen rendered",
+      "observedHeading": "Buat password baru",
+      "screenshot": "/Users/kmsitcomputer/KMSIT-Server/apps/nka-dms/doc/13-AUDIT-VERIFICATION/evidence/imp011/cp132-password-change/android-warehouse-current-source-force-change-20261212.png",
+      "screenshotSha256": "1e5a7550d3b50c465990aba58f701f1af1ac75227b941183232169cba92f809f"
+    }
+  ],
+  "scope": "Login and first-view dashboard/map rendering only; no menu action parity, complete UX/mockup acceptance or full CRUD tested. Warehouse remains gated for password rotation. Reads only apart from authentication/session/background bootstrap; no business writes; production untouched."
+}

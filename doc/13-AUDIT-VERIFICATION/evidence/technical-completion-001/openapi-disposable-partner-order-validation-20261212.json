@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "current-source isolated API with disposable local DEV clone",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "Partner login with owner-provided password in clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Partner auth context",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Partner role and linked branch context",
+      "status": 200,
+      "result": "PASS",
+      "roleCode": "PARTNER",
+      "hasBranch": true
+    },
+    {
+      "check": "Partner reads live priced product catalog",
+      "status": 200,
+      "result": "PASS",
+      "found": true
+    },
+    {
+      "check": "Partner rejects inconsistent carton/PCS quantities",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "Partner submits one-carton order",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true,
+      "pcsPerCarton": 24
+    },
+    {
+      "check": "Partner detail preserves stored carton price and PCS",
+      "status": 200,
+      "result": "PASS",
+      "qtyPcs": 24,
+      "qtyCartons": 1,
+      "lineTotal": 123000,
+      "storedCartonPrice": 123000,
+      "expectedCartonPrice": 123000
+    },
+    {
+      "check": "Branch Admin login for order assignment",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin assigns submitted order to active Sales",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate order assignment blocked after transition",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Assigned Sales login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Assigned Sales sees own order in branch scope",
+      "status": 200,
+      "result": "PASS",
+      "assignedToMe": true
+    },
+    {
+      "check": "Sales cannot claim an already assigned order",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Assigned Sales realizes Partner order as a sale",
+      "status": 201,
+      "result": "PASS",
+      "hasTransactionId": true,
+      "subtotal": 123000
+    },
+    {
+      "check": "Realization retry returns same transaction without duplicate",
+      "status": 200,
+      "result": "PASS",
+      "sameId": true,
+      "deduplicated": true
+    },
+    {
+      "check": "Carton realization decrements inventory once",
+      "status": 24,
+      "result": "PASS",
+      "before": 215,
+      "after": 191,
+      "expectedDeltaPcs": 24
+    },
+    {
+      "check": "Realization creates one stock ledger row for one SKU",
+      "status": 1,
+      "result": "PASS"
+    },
+    {
+      "check": "Partner history reflects realized order",
+      "status": "realized",
+      "result": "PASS"
+    }
+  ],
+  "passed": 18,
+  "failed": 0,
+  "result": "PASS"
+}

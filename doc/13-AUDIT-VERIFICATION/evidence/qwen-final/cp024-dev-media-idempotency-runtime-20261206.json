@@ -1,0 +1,104 @@
+{
+  "sku": "TST-MEDIA-4C68498C95",
+  "digest": "badf360f4031d861c1eb97b04903c9e7f7201eba1ccab43971186e31825c11a5",
+  "checks": [
+    {
+      "check": "first upload accepted",
+      "pass": true,
+      "detail": 201
+    },
+    {
+      "check": "second identical upload answered 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "check": "second upload flagged deduplicated",
+      "pass": true,
+      "detail": {
+        "deduplicated": true,
+        "fileId": "4d7bb7fb-f5ad-4219-a2f0-66205318bf22",
+        "id": "49e68eb7-5182-4e86-bb11-c9dcc4d73dcc",
+        "sortOrder": 0
+      }
+    },
+    {
+      "check": "second upload reused the same file",
+      "pass": true,
+      "detail": {
+        "first": {
+          "fileId": "4d7bb7fb-f5ad-4219-a2f0-66205318bf22",
+          "id": "49e68eb7-5182-4e86-bb11-c9dcc4d73dcc",
+          "sortOrder": 0
+        },
+        "second": {
+          "deduplicated": true,
+          "fileId": "4d7bb7fb-f5ad-4219-a2f0-66205318bf22",
+          "id": "49e68eb7-5182-4e86-bb11-c9dcc4d73dcc",
+          "sortOrder": 0
+        }
+      }
+    },
+    {
+      "check": "exactly one photo link",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "photo exposes sha256",
+      "pass": true,
+      "detail": "badf360f4031d861c1eb97b04903c9e7f7201eba1ccab43971186e31825c11a5"
+    },
+    {
+      "check": "db has one link row",
+      "pass": true,
+      "detail": [
+        "1"
+      ]
+    },
+    {
+      "check": "db has one files row for the digest",
+      "pass": true,
+      "detail": [
+        "1"
+      ]
+    },
+    {
+      "check": "one blob on disk",
+      "pass": true,
+      "detail": [
+        "/data/media/4d7bb7fb-f5ad-4219-a2f0-66205318bf22"
+      ]
+    },
+    {
+      "check": "different image still accepted as new photo",
+      "pass": true,
+      "detail": 201
+    },
+    {
+      "check": "different image has its own digest",
+      "pass": true,
+      "detail": {
+        "fileId": "4ae81b9e-3bcb-4e16-aca4-a1c12d003316",
+        "id": "29de606c-3c1d-4599-8b86-f50e48568693",
+        "sortOrder": 0
+      }
+    },
+    {
+      "check": "fixture removed",
+      "pass": true,
+      "detail": [
+        "0"
+      ]
+    }
+  ],
+  "failures": [],
+  "result": "PASS",
+  "timestamp": "2026-12-06T17:40:44.342591+07:00",
+  "environment": {
+    "api": "DEV 127.0.0.1:19080",
+    "runningImageId": "sha256:46246c79892f53b1e2150ab27b4802bd5b442e4b7c0f452694c33072e28972e8",
+    "fixture": "temporary inactive product; all rows and blobs removed"
+  },
+  "platformInteraction": "API multipart upload path; no simulator/UI interaction"
+}

@@ -1,0 +1,160 @@
+{
+  "generatedAt": "2026-12-11T16:38:21.403Z",
+  "scope": "Read-only seven-role Web dashboard authenticated DEV runtime, latest Web image after password UX update",
+  "roles": [
+    {
+      "role": "central",
+      "theme": "light",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Executive Command Center",
+      "bodySnippet": "ROLE : PUSAT\nUTAMA\nDashboard Pusat\nMonitoring Cabang\nAkun Karyawan\nPenjualan & Distribusi\nFee & Insentif\nBIOP & Setoran\nRekonsiliasi Setoran\nKas, Bank & Arus Dana\nStok & Persediaan\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nProfil Perusahaan\nKonfigurasi GPS kunjungan\nAudit & Backup\nMASTER DATA\nProduk\nPelanggan\nTransfer Pelanggan\nAkun Mitra\nPeta Pelanggan\nANALITIK & LAPORAN\nLaporan Penjualan\nNotifikasi & Alert\nRetur\n\nSuperadmin Uji\n\nPusat\n\nExecutive Command Center\n\nPusat — visibilitas lintas cabang dan komando operasional\n\nEXECUTIVE COMMAND CENTER\n\nSelamat datang, Pusat NKA\n\nMonitoring distribusi nasional · Jumat, 11 Desember 2026\n\nPerbarui data\n\nOMZET DISTRIBUSI\n\nRp 5.125\n\nTransaksi final\n\nTOTAL PENJUALAN\n\n1 PCS\n\n1 transaksi final\n\nCABANG AKTIF\n\n2 cabang\n\nSALES AKTIF\n\n1 sales\n\nFE",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/central-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "central",
+      "theme": "dark",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Executive Command Center",
+      "bodySnippet": "ROLE : PUSAT\nUTAMA\nDashboard Pusat\nMonitoring Cabang\nAkun Karyawan\nPenjualan & Distribusi\nFee & Insentif\nBIOP & Setoran\nRekonsiliasi Setoran\nKas, Bank & Arus Dana\nStok & Persediaan\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nProfil Perusahaan\nKonfigurasi GPS kunjungan\nAudit & Backup\nMASTER DATA\nProduk\nPelanggan\nTransfer Pelanggan\nAkun Mitra\nPeta Pelanggan\nANALITIK & LAPORAN\nLaporan Penjualan\nNotifikasi & Alert\nRetur\n\nSuperadmin Uji\n\nPusat\n\nExecutive Command Center\n\nPusat — visibilitas lintas cabang dan komando operasional\n\nEXECUTIVE COMMAND CENTER\n\nSelamat datang, Pusat NKA\n\nMonitoring distribusi nasional · Jumat, 11 Desember 2026\n\nPerbarui data\n\nOMZET DISTRIBUSI\n\nRp 5.125\n\nTransaksi final\n\nTOTAL PENJUALAN\n\n1 PCS\n\n1 transaksi final\n\nCABANG AKTIF\n\n2 cabang\n\nSALES AKTIF\n\n1 sales\n\nFE",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/central-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "branch-owner",
+      "theme": "light",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Business Performance Center",
+      "bodySnippet": "ROLE : OWNER CABANG\nKINERJA CABANG\nDashboard Cabang\nClosing Harian\nKelola Tim Cabang\nPenjualan\nPelanggan\nPesanan Mitra\nPersediaan\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nFee\nBIOP\nSetoran Cabang\nKas & Arus Dana\nLaporan\nNotifikasi\nRetur\n\nNiaga Kita Abadi 1\n\nTST1\n\nBusiness Performance Center\n\nPemilik Cabang — kinerja bisnis dan pelanggan\n\nBUSINESS PERFORMANCE CENTER · CABANG\n\nKinerja operasional cabang\n\nRingkasan berasal dari transaksi final, pelanggan aktif, dan katalog yang tersedia.\n\nOMZET CABANG\n\nRp 5.125\n\nTransaksi final\n\nTRANSAKSI FINAL\n\n1\n\nSepanjang data tercatat\n\nPELANGGAN AKTIF\n\n1\n\nDalam cabang ini\n\nPRODUK AKTIF\n\n26\n\nKatalog tersedia\n\nTren omzet & penjualan · 12 bulan\nKomposisi omzet per kategori\nProduk terlaris · transaksi final\n1\nSari Asem Jawa 250 ml\nUJ-SAJ-250 · 1 PC",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/branch-owner-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "branch-owner",
+      "theme": "dark",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Business Performance Center",
+      "bodySnippet": "ROLE : OWNER CABANG\nKINERJA CABANG\nDashboard Cabang\nClosing Harian\nKelola Tim Cabang\nPenjualan\nPelanggan\nPesanan Mitra\nPersediaan\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nFee\nBIOP\nSetoran Cabang\nKas & Arus Dana\nLaporan\nNotifikasi\nRetur\n\nNiaga Kita Abadi 1\n\nTST1\n\nBusiness Performance Center\n\nPemilik Cabang — kinerja bisnis dan pelanggan\n\nBUSINESS PERFORMANCE CENTER · CABANG\n\nKinerja operasional cabang\n\nRingkasan berasal dari transaksi final, pelanggan aktif, dan katalog yang tersedia.\n\nOMZET CABANG\n\nRp 5.125\n\nTransaksi final\n\nTRANSAKSI FINAL\n\n1\n\nSepanjang data tercatat\n\nPELANGGAN AKTIF\n\n1\n\nDalam cabang ini\n\nPRODUK AKTIF\n\n26\n\nKatalog tersedia\n\nTren omzet & penjualan · 12 bulan\nKomposisi omzet per kategori\nProduk terlaris · transaksi final\n1\nSari Asem Jawa 250 ml\nUJ-SAJ-250 · 1 PC",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/branch-owner-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "branch-admin",
+      "theme": "light",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Financial Operations Workspace",
+      "bodySnippet": "ROLE : ADMIN\nOPERASI KEUANGAN\nDashboard Admin\nClosing Harian\nAdmin Gudang & Sales\nVerifikasi Penjualan\nPenjualan\nPesanan Mitra\nBIOP\nSetoran & Fee\nRekonsiliasi Setoran\nKas & Arus Dana\nPelanggan\nPersediaan\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nLaporan\nNotifikasi\nRetur\n\nAdmin Cabang Uji\n\nTST1\n\nFinancial Operations Workspace\n\nAdmin & Finance — verifikasi, setoran, dan operasi keuangan\n\nADMIN & FINANCE · OPERASIONAL CABANG\n\nVerifikasi transaksi dan rekonsiliasi\n\nPantau antrean dari data DEV dan buka pekerjaan sesuai kewenangan.\n\nVERIFIKASI PENDING\n\n1\n\nBIOP MENUNGGU\n\n0\n\nSETORAN SALES\n\n0\n\nFINAL HARI INI\n\n0\n\nPENJUALAN DRAFT/MENUNGGU\n\n1\n\nAntrean operasi keuangan\n\nJumlah item per alur. Pilih pintasan untuk membuka daftar sumber.\n\nPekerjaan yang dapat dibuka\nVerifikasi penjualan\n1 menu",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/branch-admin-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "branch-admin",
+      "theme": "dark",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Financial Operations Workspace",
+      "bodySnippet": "ROLE : ADMIN\nOPERASI KEUANGAN\nDashboard Admin\nClosing Harian\nAdmin Gudang & Sales\nVerifikasi Penjualan\nPenjualan\nPesanan Mitra\nBIOP\nSetoran & Fee\nRekonsiliasi Setoran\nKas & Arus Dana\nPelanggan\nPersediaan\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nLaporan\nNotifikasi\nRetur\n\nAdmin Cabang Uji\n\nTST1\n\nFinancial Operations Workspace\n\nAdmin & Finance — verifikasi, setoran, dan operasi keuangan\n\nADMIN & FINANCE · OPERASIONAL CABANG\n\nVerifikasi transaksi dan rekonsiliasi\n\nPantau antrean dari data DEV dan buka pekerjaan sesuai kewenangan.\n\nVERIFIKASI PENDING\n\n1\n\nBIOP MENUNGGU\n\n0\n\nSETORAN SALES\n\n0\n\nFINAL HARI INI\n\n0\n\nPENJUALAN DRAFT/MENUNGGU\n\n1\n\nAntrean operasi keuangan\n\nJumlah item per alur. Pilih pintasan untuk membuka daftar sumber.\n\nPekerjaan yang dapat dibuka\nVerifikasi penjualan\n1 menu",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/branch-admin-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "warehouse",
+      "theme": "light",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Smart Inventory Workspace",
+      "bodySnippet": "ROLE : GUDANG\nSMART INVENTORY\nDashboard Gudang\nProduk\nStok\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nPenjualan\nRetur\nLaporan\nNotifikasi\n\nGudang Uji\n\nTST1\n\nSmart Inventory Workspace\n\nGudang — stok, produk, dan mutasi persediaan\n\nSMART INVENTORY WORKSPACE · GUDANG\n\nPenerimaan, persediaan, dan pergerakan barang\n\nRingkasan kuantitas diambil dari saldo persediaan yang tersimpan.\n\nSKU DENGAN SALDO\n\n26\n\nProduk tercatat di persediaan\n\nTOTAL STOK\n\n8.335 PCS\n\nSaldo kuantitas saat ini\n\nOperasi gudang\nPeriksa stok\nSaldo per produk dan cabang\n›\nKatalog produk\nKode, kategori, dan satuan\n›\nRetur barang\nTinjau barang retur\n›\nPergerakan stok · 7 hari\nAktivitas persediaan terkini\nSari Asem Jawa 250 ml\nUJ-SAJ-250 · sale\n-24 PCS\nSari Asem Jawa 250 ml\nUJ-SAJ-250 · sale\n-1 PCS\nUltra Mimi UHT 125 ml —",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/warehouse-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "warehouse",
+      "theme": "dark",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Smart Inventory Workspace",
+      "bodySnippet": "ROLE : GUDANG\nSMART INVENTORY\nDashboard Gudang\nProduk\nStok\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nPenjualan\nRetur\nLaporan\nNotifikasi\n\nGudang Uji\n\nTST1\n\nSmart Inventory Workspace\n\nGudang — stok, produk, dan mutasi persediaan\n\nSMART INVENTORY WORKSPACE · GUDANG\n\nPenerimaan, persediaan, dan pergerakan barang\n\nRingkasan kuantitas diambil dari saldo persediaan yang tersimpan.\n\nSKU DENGAN SALDO\n\n26\n\nProduk tercatat di persediaan\n\nTOTAL STOK\n\n8.335 PCS\n\nSaldo kuantitas saat ini\n\nOperasi gudang\nPeriksa stok\nSaldo per produk dan cabang\n›\nKatalog produk\nKode, kategori, dan satuan\n›\nRetur barang\nTinjau barang retur\n›\nPergerakan stok · 7 hari\nAktivitas persediaan terkini\nSari Asem Jawa 250 ml\nUJ-SAJ-250 · sale\n-24 PCS\nSari Asem Jawa 250 ml\nUJ-SAJ-250 · sale\n-1 PCS\nUltra Mimi UHT 125 ml —",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/warehouse-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "sales",
+      "theme": "light",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Sales Toko & Navigation",
+      "bodySnippet": "ROLE : SALES TOKO\nLAPANGAN\nDashboard Sales\nPelanggan\nPeta & Navigasi\nRencana rute mingguan\nManifest\nRegistrasi Warung\nPenjualan\nPesanan Mitra\nBIOP\nSetoran Sales\nLaporan Saya\nNotifikasi\nRetur\n\nSales Uji\n\nTST1\n\nSales Toko & Navigation\n\nSales Toko — kunjungan, rute, dan transaksi lapangan\n\nSALES TOKO · CABANG\n\nAktivitas penjualan dan kunjungan\n\nJumat, 11 Desember 2026 · Angka hanya dari transaksi dan kunjungan yang tercatat.\n\nBuka peta\n\nPENJUALAN HARI INI\n\nRp 0\n\n0 transaksi\n\nKUNJUNGAN HARI INI\n\n0\n\nCheck-in tercatat\n\nORDER MITRA AKTIF\n\n0\n\nTOTAL OMZET SAYA\n\nRp 0\n\n0 transaksi\n\nPeta pelanggan dan rute hari ini\n\n1 pelanggan memiliki titik lokasi tersimpan\n\nBuka rute & kunjungan →\n•\nOpenFreeMap © OpenMapTiles Data from OpenStreetMap\nKunjungan terakhir\nToko KMS\n10/12/2026, 16.48.04\nBerjalan\nToko KMS",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/sales-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "sales",
+      "theme": "dark",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Sales Toko & Navigation",
+      "bodySnippet": "ROLE : SALES TOKO\nLAPANGAN\nDashboard Sales\nPelanggan\nPeta & Navigasi\nRencana rute mingguan\nManifest\nRegistrasi Warung\nPenjualan\nPesanan Mitra\nBIOP\nSetoran Sales\nLaporan Saya\nNotifikasi\nRetur\n\nSales Uji\n\nTST1\n\nSales Toko & Navigation\n\nSales Toko — kunjungan, rute, dan transaksi lapangan\n\nSALES TOKO · CABANG\n\nAktivitas penjualan dan kunjungan\n\nJumat, 11 Desember 2026 · Angka hanya dari transaksi dan kunjungan yang tercatat.\n\nBuka peta\n\nPENJUALAN HARI INI\n\nRp 0\n\n0 transaksi\n\nKUNJUNGAN HARI INI\n\n0\n\nCheck-in tercatat\n\nORDER MITRA AKTIF\n\n0\n\nTOTAL OMZET SAYA\n\nRp 0\n\n0 transaksi\n\nPeta pelanggan dan rute hari ini\n\n1 pelanggan memiliki titik lokasi tersimpan\n\nBuka rute & kunjungan →\n•\nOpenFreeMap © OpenMapTiles Data from OpenStreetMap\nKunjungan terakhir\nToko KMS\n10/12/2026, 16.48.04\nBerjalan\nToko KMS",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/sales-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "sales-retail",
+      "theme": "light",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Sales Retail",
+      "bodySnippet": "ROLE : SALES RETAIL\nPENJUALAN RETAIL\nDashboard Retail\nProduk & Harga\nTransaksi Retail\nManifest\nSetoran\nLaporan Saya\nNotifikasi\n\nSales Retail\n\nTST1\n\nSales Retail\n\nPenjualan langsung ke cabang — katalog, manifest, transaksi dan laporan\n\nSALES RETAIL · CABANG\n\nPenjualan langsung Retail\n\nRingkasan hanya memakai transaksi akun ini dengan harga katalog cabang.\n\nPENJUALAN HARI INI\n\nRp 0\n\n0 transaksi\n\nTOTAL TRANSAKSI\n\n0\n\nTransaksi final akun ini\n\nOMZET KATALOG\n\nRp 0\n\nHarga resmi NKA\n\nMANIFEST\n\nBuka\n\nBarang diambil dan rekonsiliasi\n\nAksi Retail\nBuat penjualan\nPCS, karton, atau kombinasi dari katalog\n›\nManifest\nPantau barang dibawa, terjual, dan kembali\n›\nKatalog produk\nLihat SKU, foto, dan harga resmi\n›\nSetoran\nKirim dan tinjau setoran akun ini\n›\nPerforma penjualan · 7 hari terakhir\n\nBelum ada tran",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/sales-retail-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "sales-retail",
+      "theme": "dark",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Sales Retail",
+      "bodySnippet": "ROLE : SALES RETAIL\nPENJUALAN RETAIL\nDashboard Retail\nProduk & Harga\nTransaksi Retail\nManifest\nSetoran\nLaporan Saya\nNotifikasi\n\nSales Retail\n\nTST1\n\nSales Retail\n\nPenjualan langsung ke cabang — katalog, manifest, transaksi dan laporan\n\nSALES RETAIL · CABANG\n\nPenjualan langsung Retail\n\nRingkasan hanya memakai transaksi akun ini dengan harga katalog cabang.\n\nPENJUALAN HARI INI\n\nRp 0\n\n0 transaksi\n\nTOTAL TRANSAKSI\n\n0\n\nTransaksi final akun ini\n\nOMZET KATALOG\n\nRp 0\n\nHarga resmi NKA\n\nMANIFEST\n\nBuka\n\nBarang diambil dan rekonsiliasi\n\nAksi Retail\nBuat penjualan\nPCS, karton, atau kombinasi dari katalog\n›\nManifest\nPantau barang dibawa, terjual, dan kembali\n›\nKatalog produk\nLihat SKU, foto, dan harga resmi\n›\nSetoran\nKirim dan tinjau setoran akun ini\n›\nPerforma penjualan · 7 hari terakhir\n\nBelum ada tran",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/sales-retail-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "partner",
+      "theme": "light",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Premium B2B Shopping",
+      "bodySnippet": "ROLE : MITRA\nBELANJA B2B\nBeranda Mitra\nKatalog Produk\nPesanan Saya\nNotifikasi\nRetur\n\nMitra Uji\n\nTST1\n\nPremium B2B Shopping\n\nMitra — katalog, pesanan, dan layanan pelanggan\n\nMITRA · LAYANAN PESANAN B2B\n\nKatalog dan pesanan toko\n\nLanjutkan belanja dari katalog resmi dan pantau status order yang tersimpan.\n\nBuka katalog\n\nTOTAL PESANAN\n\n0\n\nPESANAN BERJALAN\n\n0\n\nPRODUK AKTIF\n\n26\n\nHarga mengikuti katalog resmi\n\nProduk dari katalog aktif\n\nSari Asem Jawa 250 ml\n\nUJ-SAJ-250 · 24 PCS/karton\n\nRp 5.125 / PCS\n\nRp 123.000 / karton\n\nTambah ke keranjang\n\nSari Kacang Hijau 250 ml\n\nUJ-SKH-250 · 24 PCS/karton\n\nRp 4.104 / PCS\n\nRp 98.500 / karton\n\nTambah ke keranjang\n\nSusu Ultra UHT 125 ml — Coklat\n\nUJ-UM-125-COKLAT · 40 PCS/karton\n\nRp 2.938 / PCS\n\nRp 117.500 / karton\n\nTambah ke keranjang\n\nSusu Ultra UHT 125 ml",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/partner-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "role": "partner",
+      "theme": "dark",
+      "loginStatus": 200,
+      "loginError": null,
+      "initialHttpStatus": 200,
+      "heading": "Premium B2B Shopping",
+      "bodySnippet": "ROLE : MITRA\nBELANJA B2B\nBeranda Mitra\nKatalog Produk\nPesanan Saya\nNotifikasi\nRetur\n\nMitra Uji\n\nTST1\n\nPremium B2B Shopping\n\nMitra — katalog, pesanan, dan layanan pelanggan\n\nMITRA · LAYANAN PESANAN B2B\n\nKatalog dan pesanan toko\n\nLanjutkan belanja dari katalog resmi dan pantau status order yang tersimpan.\n\nBuka katalog\n\nTOTAL PESANAN\n\n0\n\nPESANAN BERJALAN\n\n0\n\nPRODUK AKTIF\n\n26\n\nHarga mengikuti katalog resmi\n\nProduk dari katalog aktif\n\nSari Asem Jawa 250 ml\n\nUJ-SAJ-250 · 24 PCS/karton\n\nRp 5.125 / PCS\n\nRp 123.000 / karton\n\nTambah ke keranjang\n\nSari Kacang Hijau 250 ml\n\nUJ-SKH-250 · 24 PCS/karton\n\nRp 4.104 / PCS\n\nRp 98.500 / karton\n\nTambah ke keranjang\n\nSusu Ultra UHT 125 ml — Coklat\n\nUJ-UM-125-COKLAT · 40 PCS/karton\n\nRp 2.938 / PCS\n\nRp 117.500 / karton\n\nTambah ke keranjang\n\nSusu Ultra UHT 125 ml",
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp135-dashboard-seven-role/partner-dark-1440.png",
+      "consoleErrors": []
+    }
+  ]
+}

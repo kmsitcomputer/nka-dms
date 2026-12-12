@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-08",
+  "environment": "NKA DEV API runtime in docker-api-1; authenticated Sales test account; KMSITRouting through existing local SSH forwards",
+  "request": {
+    "endpoint": "/api/v1/routing/directions",
+    "profiles": [
+      "motorcycle",
+      "car"
+    ],
+    "coordinates": [
+      {
+        "latitude": -6.9467449,
+        "longitude": 107.6737671
+      },
+      {
+        "latitude": -6.9467478,
+        "longitude": 107.6737595
+      }
+    ]
+  },
+  "results": {
+    "motorcycle": {
+      "http": 200,
+      "geometryType": "LineString",
+      "coordinateCount": 2,
+      "distance_m": 0.8,
+      "duration_s": 0.1
+    },
+    "car": {
+      "http": 200,
+      "geometryType": "LineString",
+      "coordinateCount": 2,
+      "distance_m": 0.8,
+      "duration_s": 0.1
+    }
+  },
+  "runtimeImage": "sha256:0ed260f87b69db807ca552c8db593416e3bbeaf263ab21674ec491bb9814e29b",
+  "runtimeBinarySha256": "4489f76cb186023f6df5b3dad924d00978f10ba4ddacf70c293143c47fbcc0f5",
+  "readiness": "HTTP 200 /readyz after final DEV API rebuild",
+  "businessDataMutation": false,
+  "limitations": "The returned road segment is 0.8 m after snapping both near-identical GPS points, so it can appear visually like a point at normal map zoom. This verifies API geometry only and does not prove native visit capture/offline sync or remove CP-122 PARTIAL.",
+  "bootstrapReadback": {
+    "customers": 1,
+    "customersWithCoordinates": 1,
+    "sample": "Toko KMS"
+  }
+}

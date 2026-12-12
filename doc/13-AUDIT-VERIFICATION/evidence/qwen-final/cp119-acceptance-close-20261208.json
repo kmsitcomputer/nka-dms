@@ -1,0 +1,11 @@
+{
+  "checkpoint": "CP-119",
+  "title": "Offline Customer Management",
+  "date": "2026-12-08",
+  "decision": "DONE",
+  "scope": "Customer registration with GPS and photo in the offline-first mobile workflow, persistence in local SQLite outbox, reconnect/sync to canonical DEV API, and readback. Browser/Web customer management uses the existing canonical online workflow.",
+  "android_evidence": "evidence/qwen-final/cp119-android-offline-reconnect-20261207.json and screenshots: current-source Android Release app; offline customer/photo/location queued, then synchronized; server reports applied; canonical data/photo verified; exact QA fixtures cleaned.",
+  "ios_evidence": "evidence/qwen-final/cp119-ios-offline-reconnect-20261208.json and screenshots: current-source iOS simulator Release app; isolated upload interruption; customer/photo/location persisted offline; reconnect synchronized; server reports applied; canonical customer and JPEG readback verified; exact QA fixtures cleaned.",
+  "web_api_evidence": "evidence/codex-final/cp119-customer-photo-api-e2e-cleanup-20261205.json: customer photo upload, create, canonical readback and exact fixture cleanup on DEV.",
+  "acceptance": "Android and iOS both complete offline save -> durable outbox -> reconnect -> applied server sync for a customer registration with photo/location. Existing Web/API evidence verifies canonical online management/readback. No duplicate QA customer remains. CP-119 is DONE. Other offline entity/lifecycle requirements remain tracked by CP-120 through CP-130 as applicable."
+}

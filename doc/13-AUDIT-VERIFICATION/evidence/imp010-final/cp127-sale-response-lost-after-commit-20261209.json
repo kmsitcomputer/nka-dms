@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-09T17:36:54+07:00",
+  "checkpoint": "CP-127",
+  "environment": "Isolated database clone nka_cp127_sale_qa_20261209; source-current API built from deploy/docker/Dockerfile.api; local ephemeral response-dropping proxy; primary clone and production not written. Disposable QA database removed after evidence capture.",
+  "apiImage": "nka-cp127-sale-qa-api:current",
+  "entityType": "sale",
+  "payloadSummary": {
+    "sku": "UJ-UM-125-COKLAT",
+    "qtyPcs": 1,
+    "qtyCartons": 0,
+    "transactionType": "canvassing",
+    "paymentMethod": "cash",
+    "paymentAmount": 2938
+  },
+  "firstAttempt": {
+    "upstreamHttpStatusCommitted": 202,
+    "proxyConsumedSuccessfulResponse": true,
+    "clientObservation": "RemoteDisconnected"
+  },
+  "sameKeyReplay": {
+    "httpStatus": 202,
+    "status": "already_queued"
+  },
+  "changesFeed": {
+    "matchingRows": 1,
+    "status": "applied"
+  },
+  "canonicalDatabaseCountsBeforeDroppingDisposableClone": {
+    "syncOutboxApplied": 1,
+    "salesTransaction": 1,
+    "matchingSalesOfflineAppliedAudit": 1,
+    "stockMovements": 1
+  },
+  "result": "PASS for sale response lost after canonical commit and same-key replay: one applied outbox, one sale, one matching application audit and one stock movement. All QA writes stayed in a disposable clone."
+}

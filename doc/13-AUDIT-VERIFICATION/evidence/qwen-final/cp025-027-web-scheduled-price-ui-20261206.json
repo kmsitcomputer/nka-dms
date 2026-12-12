@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-12-06T10:43:38.263Z",
+  "environment": "DEV web vhost in isolated headless Chromium; temporary inactive SKU",
+  "checks": [
+    {
+      "name": "DEV Central API login",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "temporary product created",
+      "pass": true,
+      "detail": 201
+    },
+    {
+      "name": "UI derives rounded PCS price",
+      "pass": true,
+      "detail": "4167"
+    },
+    {
+      "name": "Web editor submitted scheduled price",
+      "pass": true,
+      "detail": {
+        "uiMessage": "Perubahan produk tersimpan.",
+        "effectiveLocal": "2026-12-09T17:43"
+      }
+    },
+    {
+      "name": "Web history displays scheduled price",
+      "pass": true,
+      "detail": "RIWAYAT VERSI HARGA\n\nTemporary Web schedule QA\n\nTST-WEB-PRICE-MXBPRA1L\n\nUI-1796553820827\nTerjadwal\n\nRp\u00a04.167 / PCS \u00b7 Rp\u00a0100.000 / karton\n\nBerlaku 9/12/2026, 17.43.00 \u00b7 24 PCS/karton\n\nINIT-TST-WEB-PRICE-MXBPRA1L\nHarga berlaku\n\nRp\u00a04.104 / PCS \u00b7 Rp\u00a098.500 / karton\n\nBerlaku 6/12/2026, 17.43.38 \u00b7 24 PCS/karton"
+    },
+    {
+      "name": "scheduled version persisted via canonical API",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scheduled": {
+          "id": "0141b458-dc8d-4949-946c-a375ca1dadd0",
+          "versionCode": "UI-1796553820827",
+          "effectiveAt": "2026-12-09T10:43:00Z",
+          "createdAt": "2026-12-06T10:43:40.836725Z",
+          "pricePcs": 4167,
+          "priceCarton": 100000,
+          "pcsPerCarton": 24
+        }
+      }
+    },
+    {
+      "name": "future effective price leaves current price unchanged",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "currentPrice": {
+          "pcs": 4104,
+          "carton": 98500
+        }
+      }
+    },
+    {
+      "name": "no UI API or page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "webBadResponses": [],
+  "cleanup": {
+    "err": null,
+    "stdout": "DELETE 2\nDELETE 2\nDELETE 1\n",
+    "stderr": "",
+    "historyStatus": 200
+  },
+  "sku": "TST-WEB-PRICE-MXBPRA1L",
+  "fixtureRemainingCount": "0",
+  "screenshot": "web-price-history-scheduled-ui-20261206.png",
+  "result": "PASS",
+  "boundary": "Temporary inactive fixture only; schedule/history observed in Web and current price preserved. Does not assert effective-time transition, Android/iOS UI, or business acceptance."
+}

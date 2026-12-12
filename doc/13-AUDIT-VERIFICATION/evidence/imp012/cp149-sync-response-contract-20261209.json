@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "checkpoint": "CP-149",
+  "scope": "Current-source sync response schema alignment",
+  "spec": "contracts/openapi/nka-api-v1.yaml",
+  "sha256": "dd6f1c61dd64c7a4fcfc747547ce9911968747bb3a995050c42c0ac2b183c314",
+  "changes": [
+    "POST /sync/retry now uses typed SyncRetryEnvelope with data.requeued integer >= 0, matching syncRetry handler.",
+    "GET /sync/status now declares data.status const ok, matching syncStatus handler.",
+    "POST /sync/outbox/{outboxId}/resolve request now lists accepted resolution values and reason; success points at canonical SyncConflictResolutionEnvelope; 409 declares ErrorEnvelope.",
+    "Removed unused SyncOutboxStatus component after status contract correction."
+  ],
+  "verification": {
+    "yaml_parse": "pass",
+    "scoped_schema_assertions": "6/6 pass",
+    "source_route_method_coverage": "193/193, 0 missing",
+    "redocly_lint": "valid, 0 errors, 5 existing advisories after unused component removal",
+    "git_diff_check": "pass"
+  },
+  "scope_limit": "No live sync request was made. CP-149 remains PARTIAL: response schemas for many operations are still generic or partial; FAV-T10 remains PARTIAL."
+}

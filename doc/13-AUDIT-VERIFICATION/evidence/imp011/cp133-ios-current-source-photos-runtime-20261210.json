@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-133",
+  "scope": "Current-source iOS Release simulator catalog photo rendering, read-only DEV session.",
+  "simulator": {
+    "model": "iPhone 17 Pro Max",
+    "ios": "26.5",
+    "udid": "3080FDF3-7A9B-4BBD-AE4D-DB4E1744ECDF",
+    "configuration": "Release iphonesimulator",
+    "apiBase": "http://localhost:19080",
+    "sourceBuildExecutableSha256": "d9f70ca687f659cb8c34cb1b0e22fd87169023a4841a7dc80be92f3dbe496a24",
+    "sourceBuildMainJsBundleSha256": "ff1a971fab543f9cb688ccaefa85a079fcd86dfed5691688b1f1454aa2418731",
+    "freshAuthentication": "Successful DEV login as Branch Admin Uji (BRANCH_ADMIN · TST1).",
+    "observation": "Opened the Products tab in the installed source-built app. Product catalog cards rendered their actual Ultra Jaya package photos and PCS/carton prices. No product or business data was changed.",
+    "screenshot": "cp133-ios-current-source-photos-runtime-20261210.png",
+    "screenshotSha256": "52d6ddb390b211b46986d5a825fc24e6ddcb766f76e920095489d236cc7c2aa0"
+  },
+  "limitations": [
+    "This verifies one iOS simulator, one role, and the catalog image path only.",
+    "The other five roles, other mobile screens, physical iPhone camera and full mockup parity remain outside this check.",
+    "This runtime evidence does not close CP-133 broader acceptance."
+  ],
+  "businessDataChanged": false,
+  "checkpointStatus": "PARTIAL"
+}

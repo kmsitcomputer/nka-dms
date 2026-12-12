@@ -1,0 +1,48 @@
+{
+  "checkpoint": "CP-139",
+  "capturedAt": "2026-12-09T03:30:00+07:00",
+  "platformScope": "iOS camera flow source remediation; no physical iPhone attached to the Mac during this run",
+  "sourceChange": {
+    "file": "apps/mobile/app/(tabs)/field.tsx",
+    "cameraMountFailure": "CameraView onMountError now exposes the native failure instead of leaving the UI indefinitely on Menyiapkan kamera.",
+    "permissionFailure": "When iOS no longer allows a permission prompt, the app explains how to enable camera access and opens Settings.",
+    "fallback": "Camera mount errors offer the existing Expo system-camera flow; successful fallback photos are persisted and placed in the same offline photo outbox.",
+    "cameraReady": "Shutter remains unavailable until onCameraReady; the app explicitly requests picture mode and active state.",
+    "cameraReadyTimeout": "If iOS never calls onCameraReady or onMountError, a 10-second watchdog presents the recovery panel instead of leaving the camera screen loading indefinitely."
+  },
+  "nativePermission": {
+    "plist": "apps/mobile/ios/NKADMS/Info.plist",
+    "NSCameraUsageDescription": "NKA-DMS memerlukan kamera untuk dokumentasi kunjungan dan transaksi."
+  },
+  "verification": {
+    "mobileTypeScriptNoEmit": "PASS after camera-ready watchdog",
+    "iosMetroExport": "PASS after camera-ready watchdog",
+    "exportBundle": "/tmp/nka-ios-camera-recovery-20261209/_expo/static/js/ios/entry-d6c83613df0b75cfd0673608096cf1ab.hbc",
+    "exportBundleSha256": "96f7250bb3c1bc1482b7805b3839ec0bd4988fdd986287d55071a0d3c46a2a65",
+    "bundleContainsMountErrorFallbackAndSettingsLabels": true,
+    "xcodeSimulatorBuild": "Interrupted before completion; no result claimed. It was a clean full dependency build and did not change the active simulator.",
+    "physicalDeviceEnumeration": "xcrun devicectl returned No devices found; system_profiler did not enumerate an iPhone; simulator only.",
+    "bundleContainsNoReadyTimeoutRecovery": "SUPERSEDED: current package export above contains the readiness-timeout recovery strings; earlier export was not current for the source at this checkpoint."
+  },
+  "result": "Camera UI now surfaces mount errors, denied-permission recovery, and a timeout fallback when iOS never reports camera readiness. TypeScript and iOS Metro export pass. Physical iPhone detection/capture remains unverified because no iPhone is connected to this Mac; CP-139 remains PARTIAL.",
+  "followUpCurrentExport20261209": {
+    "timestamp": "2026-12-09",
+    "checkpoint": "CP-129 / CP-139",
+    "verificationType": "Source-current iOS Expo Router Metro export; no simulator or physical-camera behavior claimed",
+    "command": "expo export --platform ios --output-dir /tmp/nka-imp129-ios-export-20261209-current (run from apps/mobile)",
+    "bundle": "/tmp/nka-imp129-ios-export-20261209-current/_expo/static/js/ios/entry-f3a6341e0424b7accdc5c7d86bde7d70.hbc",
+    "sha256": "27336137793f99a24a077ad0fc143bc0801d36c509135b00f64045eb26b470bc",
+    "bytes": 3893925,
+    "bundleStringChecks": {
+      "Kamera perangkat tidak merespons": true,
+      "Kamera iPhone tidak terdeteksi": true,
+      "Coba kamera aplikasi": true,
+      "Buka Pengaturan": true,
+      "onCameraReady": true,
+      "Foto kunjungan": true
+    },
+    "buildResult": "PASS",
+    "physicalIphoneConnected": false,
+    "physicalCameraCapture": "NOT VERIFIED; no iPhone connected. Existing prior evidence remains."
+  }
+}

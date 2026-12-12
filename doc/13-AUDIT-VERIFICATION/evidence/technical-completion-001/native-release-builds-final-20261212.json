@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-12",
+  "scope": "Current source native release builds and metadata only; neither simulator/device launched and no functional tests run.",
+  "android": {
+    "command": "ANDROID_HOME=/Users/kmsitcomputer/Library/Android/sdk ANDROID_SDK_ROOT=/Users/kmsitcomputer/Library/Android/sdk PATH=<Node 22> ./gradlew :app:assembleRelease",
+    "workingDirectory": "apps/mobile/android",
+    "result": "BUILD SUCCESSFUL",
+    "artifact": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "bytes": 157609509,
+    "sha256": "d9c234ad6e2013994f2fcee6c3d741a5e335ad268213804e92bba509669e8258",
+    "applicationId": "com.niaga.kitaabadi.dms",
+    "launcherLabel": "Niaga Kita"
+  },
+  "ios": {
+    "command": "xcodebuild -workspace apps/mobile/ios/NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphonesimulator -destination generic/platform=iOS Simulator CODE_SIGNING_ALLOWED=NO -derivedDataPath /Volumes/Data/Developer/DerivedData/NKA-DMS-current-20261211 build",
+    "result": "BUILD SUCCEEDED",
+    "artifact": "/Volumes/Data/Developer/DerivedData/NKA-DMS-current-20261211/Build/Products/Release-iphonesimulator/NKADMS.app/NKADMS",
+    "sha256": "ba70d5322bb82536edf1b168490fe8213090602740142a4631b70cf9c921f072",
+    "bundleIdentifier": "com.niaga.kitaabadi.dms",
+    "CFBundleDisplayName": "Niaga Kita"
+  },
+  "staticChecks": {
+    "goBuild": "PASS",
+    "goVet": "PASS",
+    "webTypescript": "PASS",
+    "mobileTypescript": "PASS",
+    "webProductionBuild": "PASS with existing large-chunk advisory",
+    "expoInstallCheck": "PASS",
+    "registerConsistency": "0 contradictions"
+  },
+  "functionalTestsRun": false,
+  "productionTouched": false,
+  "commitOrPush": false
+}

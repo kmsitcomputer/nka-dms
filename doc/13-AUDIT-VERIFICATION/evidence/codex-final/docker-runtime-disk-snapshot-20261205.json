@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-05T23:06:39+07:00",
+  "host": "macOS DEV workspace",
+  "disk": {
+    "filesystem": "/",
+    "size": "240 GiB",
+    "used": "12 GiB",
+    "available": "39 GiB",
+    "capacityPercent": "23%"
+  },
+  "dockerSystemDf": {
+    "images": "12.64 GB total; 239.5 MB reclaimable",
+    "containers": "92.45 MB",
+    "volumes": "1.549 GB",
+    "buildCache": "4.371 GB total; 923.4 MB reclaimable"
+  },
+  "applicationContainers": {
+    "api": {
+      "status": "Up",
+      "runningImage": "sha256:dcafb1289885b33c2f7386a096e2743b3926ee78a84d6f6c12f278131e9df67f",
+      "tagImage": "sha256:dcafb1289885b33c2f7386a096e2743b3926ee78a84d6f6c12f278131e9df67f"
+    },
+    "web": {
+      "status": "Up",
+      "runningImage": "sha256:5815760daed1600ee20902469dddb9832c25eba91ce9b5dc3a277ef3dc819bc5",
+      "tagImage": "sha256:5815760daed1600ee20902469dddb9832c25eba91ce9b5dc3a277ef3dc819bc5"
+    },
+    "worker": {
+      "status": "Up",
+      "runningImage": "sha256:28f3fa891876de870c4ae0f1836b33c71f8e6ea540453e175cd627d63b57b3c9",
+      "tagImage": "sha256:28f3fa891876de870c4ae0f1836b33c71f8e6ea540453e175cd627d63b57b3c9"
+    },
+    "postgres": "healthy",
+    "redis": "healthy"
+  },
+  "httpChecks": {
+    "apiHealthz": "200 application/json, status ok",
+    "localHttpsVhost": "200"
+  },
+  "comparison": "Root free space remained 39 GiB relative to previous recorded check; Docker build cache changed from 4.353 GB to 4.371 GB; Web image/container now match sha256:5815760daed1600ee20902469dddb9832c25eba91ce9b5dc3a277ef3dc819bc5.",
+  "cleanup": "No prune or volume cleanup performed.",
+  "recheckedAfterIosBuild": {
+    "checkedAt": "2026-12-05T23:29+07:00",
+    "rootDiskAvailable": "38 GiB (down from 39 GiB at prior check; iOS build/DerivedData grew during build)",
+    "dockerSystemDf": "unchanged: images 12.64 GB, containers 92.45 MB, volumes 1.549 GB, build cache 4.371 GB / 923.4 MB reclaimable",
+    "cleanup": "No prune or volume cleanup performed."
+  }
+}

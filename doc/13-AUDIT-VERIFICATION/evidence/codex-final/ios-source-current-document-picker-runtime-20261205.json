@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-05",
+  "device": {
+    "model": "iPhone 17 Pro Simulator",
+    "os": "iOS 26.5",
+    "udid": "FA929BE3-3453-492E-8634-B5C2FF6A7288"
+  },
+  "toolchain": {
+    "xcode": "26.5 (17F42)",
+    "node": "22.23.5",
+    "validAppleCodeSigningIdentities": 0
+  },
+  "nativeDependency": {
+    "name": "ExpoDocumentPicker",
+    "version": "13.0.3",
+    "cocoapodsInstalled": true
+  },
+  "build": {
+    "scheme": "nkadms",
+    "configuration": "Debug",
+    "destination": "iPhone 17 Pro Simulator",
+    "result": "PASS",
+    "derivedData": "existing NKADMS DerivedData"
+  },
+  "runtime": {
+    "launch": "PASS",
+    "retainedPartnerSession": "Partner dashboard rendered with 26 active products and actual product photos/prices; screenshot confirms stored Rp112,500 carton price for UJ-UM-200-COKLAT.",
+    "freshAuthentication": "BLOCKED at Expo SecureStore setValueWithKeyAsync because required keychain entitlement is absent in the locally unsigned simulator build. No valid Apple signing identity is installed.",
+    "documentPickerInteraction": "NOT_RUN on iOS; Android picker interaction was verified separately."
+  },
+  "evidenceScreenshots": [
+    "ios-source-current-partner-catalog-20261205.png",
+    "ios-source-current-securestore-entitlement-error-20261205.png"
+  ],
+  "acceptance": "CP-144 remains PARTIAL; login UI/current app source launch verified, fresh auth and native photo picker remain unaccepted. No release signing, production deployment, or business mutation."
+}

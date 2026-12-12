@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-134 / IMP-011",
+  "scope": "Current-source iOS Release simulator authentication and SecureStore persistence probe on isolated iPhone 17 Pro Max; no business mutations.",
+  "device": {
+    "name": "iPhone 17 Pro Max",
+    "runtime": "iOS 26.5",
+    "udid": "3080FDF3-7A9B-4BBD-AE4D-DB4E1744ECDF"
+  },
+  "app": {
+    "bundleId": "com.niaga.kitaabadi.dms",
+    "displayName": "Niaga Kita",
+    "binarySha256": "bd195df5b76b5dec7fe8eb716d10db3229100d96af42f80425e9bea591dd5359",
+    "mainJsBundleSha256": "e87802ac2d4e87ab3b10615f44ca75bb92d61738c5e8456cead20edabfb34b90"
+  },
+  "uiAutomation": {
+    "runner": "Maestro CLI 2.13.0 from official release; temporary /tmp install",
+    "loginScreen": "PASS",
+    "loginApiResponse": "HTTP 200 (DEV API log records POST /api/v1/auth/login)",
+    "secureStoreTokenWrite": "FAIL: Expo SecureStore setValueWithKeyAsync; OSStatus errSecMissingEntitlement, \"A required entitlement isn't present\"",
+    "authenticatedDashboard": "NOT_REACHED",
+    "processRelaunchPersistence": "NOT_REACHED",
+    "businessMutation": false
+  },
+  "signingDiagnosis": {
+    "standardXcodeBuild": "Build succeeded with ad-hoc signature",
+    "embeddedAppEntitlements": "empty dictionary",
+    "generatedSimulatorEntitlement": {
+      "application-identifier": "FAKETEAMID.com.niaga.kitaabadi.dms",
+      "keychain-access-groups": [
+        "FAKETEAMID.com.niaga.kitaabadi.dms"
+      ]
+    },
+    "manualEmbeddingSimulatorEntitlement": "Simulator rejected launch with OS_REASON_CODESIGNING: restricted entitlements validation failed",
+    "validAppleSigningIdentityCount": 0
+  },
+  "evidence": {
+    "loginErrorScreenshot": {
+      "path": "ios-maestro-securestore-entitlement-error-20261212.png",
+      "sha256": "2e174327849d4e37727e30e53c79e2ca64b4874095332f49d2a9b4793ba3e1eb"
+    },
+    "launchValidationLog": {
+      "path": "ios-simulator-entitlement-launch-20261212.log",
+      "sha256": "655402b62b108b699e7b0222cf749c367acb533364be4f71cb0e61c0a44760c2"
+    },
+    "devApiLog": {
+      "path": "dev-api-login-response-log-20261212.txt",
+      "sha256": "f7293ee08d7aea812d760a0839382ba874529b7b9c38a2ea81bf6cb0d0f77123",
+      "lines": 1,
+      "observedStatus": 200
+    },
+    "standardBuildLog": {
+      "path": "xcodebuild-simulator-standard-signing-20261212.log",
+      "sha256": "599e283c64e54e2c71cd31d11efb92c083c9924763ad5c46e0f2d7bb4e717974"
+    },
+    "manualAdhocBuildLog": {
+      "path": "xcodebuild-simulator-adhoc-attempt-20261212.log",
+      "sha256": "dcd5ea08aef3e5e09e468937ca6a5616fc8105337840e319bdc03f81308fb340"
+    }
+  },
+  "ownershipBoundary": "Owner previously confirmed iOS login works on their iOS app. This failure is specific to this Mac-built simulator artifact and does not establish failure on Owner-signed app or physical iPhone.",
+  "productionTouched": false,
+  "canonicalBusinessDataMutated": false,
+  "result": "PARTIAL",
+  "cleanup": {
+    "testSimulatorRestored": "PASS",
+    "action": "Removed failed local test install and its temporary simulator app data, installed the already-built latest-source unsigned simulator app, and verified the clean Niaga Kita login screen with Maestro.",
+    "screenshot": "ios-restore-clean-login-screen-20261212.png",
+    "screenshotSha256": "e500db310a0a7ce43b9b5731ae385158f59e8bcbc5437c7fbb1127887fe05f60",
+    "isolatedSimulator": "iPhone 17 Pro Max; main iPhone 17 Pro unchanged"
+  }
+}

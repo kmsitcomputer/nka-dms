@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-12",
+  "sourceAuditRows": 62,
+  "auditRowsMissingContent": 0,
+  "openApiOperations": 196,
+  "componentSchemas": 139,
+  "successResponses": 199,
+  "successResponsesMissingContent": [],
+  "redocly": "PASS (0 errors, 3 warnings)",
+  "routeCoverage": "PASS, 194 source Go route-method pairs (AST), 196 OpenAPI operations including healthz/readyz, 0 missing",
+  "sourceRouteMapSha256": "fad18c93074b29685929fa6387a8594c2832e68792abd384de604aa5b0399b0c"
+}

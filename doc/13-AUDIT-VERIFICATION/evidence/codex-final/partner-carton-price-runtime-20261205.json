@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-05T15:14:40.996932+00:00",
+  "sku": "UJ-SKH-250",
+  "qtyCartons": 1,
+  "qtyPcs": 24,
+  "storedPriceCarton": 98500,
+  "pcsPriceTimesQty": 98496,
+  "apiLineTotal": 98500,
+  "assertion": "lineTotal equals stored carton price, not PCS subtotal",
+  "orderNumber": "PO-1796483680970923702",
+  "apiStatus": 201,
+  "cleanup": "order and items deleted from DEV",
+  "remainingOrderCount": 0,
+  "devApiImage": "sha256:dcafb1289885b33c2f7386a096e2743b3926ee78a84d6f6c12f278131e9df67f",
+  "devApiBinarySha256": "a264b6a33b0e18541f64afbf5439f72db30f8d5de506b1d7f3fc39a03b2ac81b",
+  "webImage": "sha256:1f886b46ea0835e74257fa5cc1e6a491f199289cec83c535da401f4bd9894931",
+  "runtimeChecks": {
+    "apiHealth": "HTTP 200",
+    "localVhost": "HTTP 200",
+    "postgres": "healthy",
+    "redis": "healthy"
+  },
+  "cleanupVerified": true
+}

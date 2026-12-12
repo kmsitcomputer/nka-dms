@@ -1,0 +1,19 @@
+{
+  "checkpoint": "CP-125",
+  "date": "2026-12-09",
+  "scope": "safe diagnostics for Android headless offline sync",
+  "change": "The TaskManager handler now emits non-sensitive markers for task start, absent session, sent/failed/conflict counts, and failure class only. It never logs tokens, queued payloads, customer data, or local file paths.",
+  "verification": {
+    "typescript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "android_release": {
+      "result": "BUILD SUCCESSFUL in 8m50s",
+      "apk": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+      "sha256": "b84b1439bd5ceae6ea031bfb1117616fa206ebd60d12ab3185831cf5b61ece2a"
+    },
+    "isolated_qa_avd_install": "APK installed with adb install -r on emulator-5558 only; application data retained; network is on; user emulator-5554 untouched.",
+    "scheduler_observation": "Package replacement canceled the old scheduled WorkManager job and restarted TaskService for MY_PACKAGE_REPLACED. No new [NKA-BG-SYNC] execution result or API sync request was observed in the scoped log window. The app UI was not opened after APK install."
+  },
+  "result": "Diagnostics build is current; background-only delivery remains unverified and CP-125 remains PARTIAL.",
+  "production_or_primary_dev_mutation": false,
+  "isolated_qa_fixture_cleanup": "After reopening the QA app, its foreground sync applied the pre-existing BIOP queue item before a background-only run. Exact clone DEV expense 07fdcdbf-4a8b-4afc-ab64-44597c1ff335, outbox ec9781a9-b6eb-405b-9134-5a40b787356d, and audit 4a257ea5-2ba8-4ec3-87b0-fa53e181f51b were deleted in a guarded transaction. Post-cleanup SQL counts: matching expense=0, matching outbox=0, matching audit=0. No other rows were deleted."
+}

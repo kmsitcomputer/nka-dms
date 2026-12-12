@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-12",
+  "scope": "Central dashboard period and branch filters against isolated DEV clone",
+  "checks": [
+    {
+      "check": "month filter and default all-branch payload",
+      "httpStatus": 200,
+      "selectedPeriod": "2026-12",
+      "selectedBranchCode": "",
+      "monthlyTrendPoints": 12,
+      "lastTrendPeriod": "2026-12",
+      "branchOptionCount": 2,
+      "result": "PASS"
+    },
+    {
+      "check": "branch-scoped dashboard aggregates",
+      "httpStatus": 200,
+      "selectedBranchCode": "TST1",
+      "branchesKpi": 1,
+      "branchShareCodes": [
+        "TST1"
+      ],
+      "branchMapCodes": [
+        "TST1"
+      ],
+      "result": "PASS"
+    },
+    {
+      "check": "invalid month rejected",
+      "httpStatus": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "unknown branch rejected",
+      "httpStatus": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "Partner denied Central dashboard",
+      "httpStatus": 403,
+      "result": "PASS"
+    }
+  ],
+  "canonicalDevBusinessDataMutated": false,
+  "productionTouched": false,
+  "result": "PASS"
+}

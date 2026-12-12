@@ -1,6 +1,6 @@
-# Acceptance Test Plan — baseline rencana
+# Owner Acceptance Test Plan — baseline rencana
 
-Bukan hasil uji. Unit, integration, database locking/concurrency, API auth/contract, functional, browser nyata, Android/iOS simulator dan perangkat nyata, offline, security, performance, visual, backup/restore dan UAT. Gunakan backend dan DB nyata untuk acceptance integrasi; tidak hanya mock.
+Dokumen ini adalah rencana acceptance Owner, bukan Definition of Done implementasi dan bukan hasil uji. Berdasarkan amendment Owner `NKA-TECHNICAL-COMPLETION-001` (2026-12-11), Codex tidak menjalankan pengujian fungsional, browser, Android/iOS UI, E2E, UAT, visual atau full suite. Status gate tetap mencatat evidence acceptance Owner yang benar-benar diberikan; jangan ubah NOT RUN/PARTIAL menjadi PASS berdasarkan build, static check atau implementasi teknis.
 
 | VG | Pemeriksaan | CP terkait | Status | Evidence |
 | --- | --- | --- | --- | --- |

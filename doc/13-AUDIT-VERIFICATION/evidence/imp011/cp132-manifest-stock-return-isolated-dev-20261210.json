@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-132",
+  "scenario": "Create manifest with 5 PCS carry, record 2 PCS return, verify discrepancy and close manifest.",
+  "environment": {
+    "database": "Disposable nka_test_cp132 restored from canonical DEV snapshot, then dropped.",
+    "api": "Current-source API binary SHA-256 captured in adjacent CP132 isolated API evidence; listener 127.0.0.1:19083.",
+    "canonicalDevMutated": false,
+    "productionTouched": false
+  },
+  "role": "BRANCH_ADMIN \u00b7 TST1; test Sales employee selected from allowed manifest options.",
+  "result": {
+    "createHttp": 201,
+    "carryQtyPcs": 5,
+    "returnQtyPcs": 2,
+    "verifyHttp": 200,
+    "closeHttp": 200,
+    "finalStatus": "closed",
+    "reconciledDifferenceQtyPcs": 3,
+    "inventoryQtyBeforePcs": 239,
+    "inventoryQtyAfterPcs": 239,
+    "stockMovementRowsBefore": 27,
+    "stockMovementRowsAfter": 27,
+    "ledgerEffect": "none; manifest movement remains in its own reconciliation data and does not mutate inventory"
+  },
+  "cleanup": "PASS; API stopped, disposable DB/dump/media/binary/script removed; test session logged out.",
+  "limitations": "Focused Branch Admin manifest scenario only. Sales route integration, all role/platform UI and broader FS-UI acceptance remain open; CP-132 remains PARTIAL."
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-129",
+  "purpose": "Current-source iPhone simulator camera-path verification; no visit or photo-sync path was exercised.",
+  "device": {
+    "model": "iPhone 17 Pro Simulator",
+    "runtime": "iOS 26.5",
+    "udid": "FA929BE3-3453-492E-8634-B5C2FF6A7288"
+  },
+  "build": {
+    "configuration": "Release-iphonesimulator",
+    "result": "BUILD SUCCEEDED",
+    "bundleIdentifier": "com.niaga.kitaabadi.dms",
+    "executableSha256": "1057058e5967108ae8b8e67df5e75f6e248ccb8f08378aa810b69f662f829847",
+    "mainJsBundleSha256": "5919083953ea1b2c3c3e2628924145bfffc1803310cfa12fcfd2f513b9f7ab2c",
+    "cameraUsageDescription": "NKA-DMS memerlukan kamera untuk mengambil foto bukti kunjungan dan transaksi."
+  },
+  "observed": {
+    "route": "Registrasi Warung",
+    "cameraAction": "native camera picker invoked",
+    "nativeResult": "Camera not available on simulator",
+    "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp010-final/cp129-ios-simulator-camera-unavailable-current-source-20261210.png",
+    "screenshotSha256": "f08b5d60f821cf848d75ea4baacecaf33102f85ce8fc3cd16d8b58b76ee55ef0"
+  },
+  "ownerProvidedScreenshot": "Owner-provided screenshot independently shows iPhone 17 Pro Simulator and the same native “Camera not available on simulator” response on the customer registration screen.",
+  "physicalDeviceAvailability": {
+    "xcrunDevicectl": "No devices found",
+    "validCodeSigningIdentities": 0
+  },
+  "result": "Simulator camera entry point and current native build are verified. This result confirms simulator hardware limitation; it does not verify physical iPhone camera capture.",
+  "status": "PARTIAL",
+  "notRetested": [
+    "visit sync",
+    "photo sync",
+    "Android flows"
+  ],
+  "remainingBlocker": "Physical iPhone capture requires a connected iPhone and a valid device signing identity. No physical device is currently attached."
+}

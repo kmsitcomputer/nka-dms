@@ -1,0 +1,13 @@
+[Unit]
+Description=Backup NKA-DMS production database and media
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/www/wwwroot/nka-dms/release/deploy/kmsit/backup.sh
+User=root
+Group=root
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true

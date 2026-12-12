@@ -1,0 +1,12 @@
+{
+  "checkpoint": "CP-149",
+  "capturedAt": "2026-12-09T04:26:00+07:00",
+  "scope": "BIOP OpenAPI operation schemas and route coverage.",
+  "verification": {
+    "yamlParse": "PASS with js-yaml",
+    "schemaAssertions": "PASS: GET /expense-categories data array, GET /expenses typed item and photoFileId/salesLiabilityIdr; POST request and response fields present.",
+    "routeMethodCoverage": "PASS: source 193, OpenAPI 193, missing 0",
+    "command": "python3 scripts/check-openapi-route-coverage.py"
+  },
+  "result": "BIOP schemas are more specific. Overall CP-149 remains PARTIAL because broader response schema depth and lint advisories remain."
+}

@@ -1,0 +1,26 @@
+{
+  "checkpoint": "CP-027",
+  "environment": "DEV API http://127.0.0.1:19080; docker-api-1 and docker-postgres-1",
+  "result": "PASS for canonical API/database effective-time behavior",
+  "fixture": {
+    "sku": "QA-SCHED-1796556828087",
+    "productId": "4a6d3bc4-3a31-4d87-a79b-55074eb7cb0d",
+    "active": false,
+    "pcsPerCarton": 24,
+    "baseline": {
+      "pricePcs": 500,
+      "priceCarton": 12000
+    },
+    "scheduled": {
+      "versionCode": "QA-SCHED-1796556828087",
+      "versionId": "fec01a77-d94d-49f3-b563-b17f978efaf2",
+      "effectiveAt": "2026-12-06T11:34:23.122Z",
+      "pricePcs": 1000,
+      "priceCarton": 24000
+    }
+  },
+  "beforeEffectiveAt": "GET /pricing/versions returned both versions; latest version whose effectiveAt <= DEV current time remained baseline Rp12,000/carton.",
+  "afterEffectiveAt": "After waiting 36.5 seconds beyond the scheduled instant, GET /pricing/versions selected QA-SCHED as latest effective version at Rp24,000/carton and Rp1,000/PCS. Read used the same effectiveAt ordering used by catalog and checkout handlers.",
+  "cleanup": "QA product, both product_price rows, INIT and scheduled price_versions, and session were removed/logged out in finally. Follow-up SQL absence checks: products=0, matching versions=0, linked prices=0. DEV healthz returned status ok.",
+  "limits": "No production changes. This proves canonical DEV price activation behavior, not iOS UI acceptance. CP-027 stays PARTIAL until cross-platform scheduling UX acceptance."
+}

@@ -1,0 +1,33 @@
+{
+  "checkpoint": "CP-129",
+  "date": "2026-12-09",
+  "scope": "iOS physical camera path configuration and source-current device build",
+  "change": "Added the expo-image-picker config plugin explicitly with cameraPermission and photosPermission strings, matching the native iOS camera picker used by the field capture action. Existing camera capture route, persistent file copy and offline photo outbox are unchanged.",
+  "verification": {
+    "mobile_typescript": "PASS: tsc --noEmit -p apps/mobile/tsconfig.json",
+    "expo_config_introspection": {
+      "bundleIdentifier": "com.niaga.kitaabadi.dms",
+      "expoImagePickerPlugin": "present with explicit cameraPermission and photosPermission",
+      "cameraPermission": "NKA-DMS memerlukan kamera untuk mengambil foto bukti kunjungan dan transaksi.",
+      "photoPermission": "NKA-DMS memerlukan akses foto untuk memilih bukti kunjungan dan transaksi."
+    },
+    "iphoneos_release_build": {
+      "command": "xcodebuild -workspace NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath /tmp/NKA-CP129-Camera-20261209203703 CODE_SIGNING_ALLOWED=NO build",
+      "result": "BUILD SUCCEEDED",
+      "artifact": "/tmp/NKA-CP129-Camera-20261209203703/Build/Products/Release-iphoneos/NKADMS.app",
+      "size": "42 MiB",
+      "signed": false,
+      "executableSha256": "f9e7bd3156ad20184f127776276f746de870029689fc17d46fb5d4ba7d67659f",
+      "mainJsBundleSha256": "495ada1443103a54e7398b6fa3a0d6559beb489dcb826fade855f8d0233c115d",
+      "builtInfoPlistCameraPermission": "NKA-DMS memerlukan kamera untuk mengambil foto bukti kunjungan dan transaksi.",
+      "builtInfoPlistPhotoPermission": "NKA-DMS memerlukan akses foto untuk memilih bukti kunjungan dan transaksi."
+    }
+  },
+  "physicalDevice": {
+    "devicectl": "No devices found",
+    "availableCodeSigningIdentities": 0,
+    "physicalCapture": "NOT VERIFIED: no connected iPhone and no signing identity to install the device build"
+  },
+  "scopeGuard": "No visit-sync, photo-sync, Android camera, DEV data or production service was retested or modified. Existing Owner-confirmed and runtime evidence remains authoritative.",
+  "status": "PARTIAL"
+}

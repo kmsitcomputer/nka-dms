@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-07",
+  "environment": "Local DEV only; production untouched",
+  "rootCause": {
+    "dialTarget": "host.docker.internal:15001",
+    "cause": "The DEV API container had a stale/unavailable SSH-forwarded OSRM endpoint; KMSITRouting gateway credentials were not loaded into the earlier container.",
+    "additionalUiDefect": "The KMSITRouting directions gateway returns a bare JSON object, but the NKA web/mobile apiFetch clients require the standard {data: ...} envelope. The API proxy previously returned the bare body, so both clients received undefined geometry."
+  },
+  "remediation": [
+    "Restored an SSH forwarding tunnel to the read-only KMSITRouting gateway and remote car/motorcycle OSRM services.",
+    "Loaded the Owner-provided key only into ignored deploy/docker/.env with restrictive local permissions; no key is recorded here or in an image.",
+    "Changed DEV directions proxy to wrap gateway JSON in the standard NKA API data envelope.",
+    "Rebuilt and recreated DEV API and Web containers from current source; no production service was modified."
+  ],
+  "runtime": {
+    "apiImage": "sha256:ab8a41a384e75d9b5c98a2d0ee4857713e74adc5a012f35c86ac98e1c278ed12",
+    "webImage": "sha256:296f912d80f30e202e3fa44b0bb91021535bd66eedb016319d0df425595d8414",
+    "healthHttp": 200,
+    "capabilities": {
+      "provider": "KMSITRouting",
+      "gatewayConfigured": true,
+      "contractVerified": true,
+      "car": true,
+      "motorcycle": true,
+      "route": true,
+      "trip": true
+    },
+    "authenticatedRouting": [
+      {
+        "action": "directions",
+        "profile": "car",
+        "http": 200,
+        "nkaEnvelopeData": true,
+        "geometryType": "LineString",
+        "coordinateCount": 2
+      },
+      {
+        "action": "directions",
+        "profile": "motorcycle",
+        "http": 200,
+        "nkaEnvelopeData": true,
+        "geometryType": "LineString",
+        "coordinateCount": 2
+      },
+      {
+        "action": "optimize",
+        "profile": "car",
+        "http": 200,
+        "nkaEnvelopeData": true,
+        "geometryType": "LineString",
+        "coordinateCount": 2
+      },
+      {
+        "action": "optimize",
+        "profile": "motorcycle",
+        "http": 200,
+        "nkaEnvelopeData": true,
+        "geometryType": "LineString",
+        "coordinateCount": 2
+      }
+    ],
+    "webUi": {
+      "result": "PASS",
+      "role": "SALES",
+      "directionsSummary": "10.5 km \u00b7 14 menit",
+      "optimizeSummary": "10.5 km \u00b7 14 menit",
+      "orangeRouteLineVisible": true,
+      "geometryErrorShown": false,
+      "browserPageErrors": 0,
+      "screenshot": "cp122-kmsit-routing-web-ui-20261207.png"
+    },
+    "centralGpsRadius": {
+      "getHttp": 200,
+      "activeRadiusMeters": 100,
+      "zeroRadiusWriteHttp": 400,
+      "zeroRadiusError": "BAD_REQUEST",
+      "valueUnchangedAfterNegativeTest": true
+    },
+    "permissionChecks": {
+      "salesSystemSettingsGetHttp": 403,
+      "salesGpsRadiusWriteHttp": 403
+    }
+  },
+  "scopedTests": {
+    "goTest": "go test ./internal/server ./internal/routing -count=1 PASS",
+    "mobileTypeScript": "tsc --noEmit -p apps/mobile/tsconfig.json PASS",
+    "webProductionBuild": "Vite production build PASS during DEV image rebuild"
+  },
+  "businessDataMutation": false,
+  "remainingForCp122": "CP-122 remains PARTIAL: full native Android/iOS visit capture/sync lifecycle and cross-platform acceptance are not established by this routing/Web slice."
+}

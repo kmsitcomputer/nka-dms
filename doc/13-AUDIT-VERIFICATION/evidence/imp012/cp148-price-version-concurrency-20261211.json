@@ -1,0 +1,39 @@
+{
+  "recorded_at_local": "2026-12-11T01:52:50+0700",
+  "checkpoint": "CP-148",
+  "test": "TestConcurrentPriceVersionCodeCreatesOneCompleteVersion",
+  "purpose": "Verify duplicate concurrent price-version writes cannot leave duplicate headers or partial product prices.",
+  "execution": {
+    "database": "nka_test_cp148_pricerace_20261211",
+    "source": "A disposable DEV database dump restored into a database whose name includes _test_.",
+    "schema_version": 23,
+    "requests": 2,
+    "same_version_code": true,
+    "expected_product_price": {
+      "pcsPerCarton": 12,
+      "priceCarton": 12000,
+      "pricePcs": 1000
+    },
+    "http_statuses": [
+      201,
+      409
+    ],
+    "remaining_version_headers": 1,
+    "remaining_product_price_rows": 1,
+    "fixture_prefix_counts_before_drop": {
+      "products": 0,
+      "users": 0,
+      "price_versions": 0
+    },
+    "database_dropped": true,
+    "database_absence_verified": true
+  },
+  "result": "PASS",
+  "canonical_dev_business_data_changed": false,
+  "production_changed": false,
+  "remaining_gaps": [
+    "Concurrent sync-conflict resolution and races",
+    "Other pricing/effective-date snapshot races",
+    "Additional distribution and manifest edge cases; FAV-T10 remains PARTIAL"
+  ]
+}

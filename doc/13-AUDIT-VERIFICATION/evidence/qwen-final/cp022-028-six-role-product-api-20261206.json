@@ -1,0 +1,74 @@
+{
+  "timestamp": "2026-12-06T17:47:55.718472+07:00",
+  "environment": "DEV API; read-only six-role catalog/download and denied-write probes",
+  "roles": [
+    {
+      "role": "CENTRAL",
+      "login": 200,
+      "authMe": 200,
+      "catalog": 200,
+      "skuCount": 26,
+      "samplePhotoList": 200,
+      "samplePhotoDownload": 200,
+      "samplePhotoSha256": "0e182c9ba328efb6764bd62d9f3d700cdf96168cb3d5c596a684f14f33a4e943",
+      "productCreateDenied": "not attempted"
+    },
+    {
+      "role": "BRANCH_OWNER",
+      "login": 200,
+      "authMe": 200,
+      "catalog": 200,
+      "skuCount": 26,
+      "samplePhotoList": 200,
+      "samplePhotoDownload": 200,
+      "samplePhotoSha256": "0e182c9ba328efb6764bd62d9f3d700cdf96168cb3d5c596a684f14f33a4e943",
+      "productCreateDenied": 403
+    },
+    {
+      "role": "BRANCH_ADMIN",
+      "login": 200,
+      "authMe": 200,
+      "catalog": 200,
+      "skuCount": 26,
+      "samplePhotoList": 200,
+      "samplePhotoDownload": 200,
+      "samplePhotoSha256": "0e182c9ba328efb6764bd62d9f3d700cdf96168cb3d5c596a684f14f33a4e943",
+      "productCreateDenied": 403
+    },
+    {
+      "role": "WAREHOUSE",
+      "login": 200,
+      "authMe": 200,
+      "catalog": 200,
+      "skuCount": 26,
+      "samplePhotoList": 200,
+      "samplePhotoDownload": 200,
+      "samplePhotoSha256": "0e182c9ba328efb6764bd62d9f3d700cdf96168cb3d5c596a684f14f33a4e943",
+      "productCreateDenied": 403
+    },
+    {
+      "role": "SALES",
+      "login": 200,
+      "authMe": 200,
+      "catalog": 200,
+      "skuCount": 26,
+      "samplePhotoList": 200,
+      "samplePhotoDownload": 200,
+      "samplePhotoSha256": "0e182c9ba328efb6764bd62d9f3d700cdf96168cb3d5c596a684f14f33a4e943",
+      "productCreateDenied": 403
+    },
+    {
+      "role": "PARTNER",
+      "login": 200,
+      "authMe": 200,
+      "catalog": 200,
+      "skuCount": 26,
+      "samplePhotoList": 200,
+      "samplePhotoDownload": 200,
+      "samplePhotoSha256": "0e182c9ba328efb6764bd62d9f3d700cdf96168cb3d5c596a684f14f33a4e943",
+      "productCreateDenied": 403
+    }
+  ],
+  "result": "PASS",
+  "limitation": "API permission/catalog scope only; full Web/Android/iOS six-role action parity remains open."
+}

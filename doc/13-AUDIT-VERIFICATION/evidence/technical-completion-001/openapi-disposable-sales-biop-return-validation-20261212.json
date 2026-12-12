@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "isolated API and database clone from local DEV canonical",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "checks": [
+    {
+      "check": "Sales login in disposable clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales authenticated branch context",
+      "status": 200,
+      "result": "PASS",
+      "roleCode": "SALES",
+      "hasBranch": true
+    },
+    {
+      "check": "Sales scoped customer read",
+      "status": 200,
+      "result": "PASS",
+      "count": 1
+    },
+    {
+      "check": "Sales active priced catalog read",
+      "status": 200,
+      "result": "PASS",
+      "count": 26
+    },
+    {
+      "check": "Sales own-branch stock read",
+      "status": 403,
+      "result": "FAIL",
+      "rows": 0,
+      "positiveProducts": 0
+    }
+  ],
+  "result": "PARTIAL",
+  "error": "stock balance read failed"
+}

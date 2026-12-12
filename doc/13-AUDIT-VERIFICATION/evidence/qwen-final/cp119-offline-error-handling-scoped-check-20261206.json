@@ -1,0 +1,28 @@
+{
+  "checkpoint": "CP-119",
+  "date": "2026-12-06",
+  "change": "Customer registration now detects common fetch-level connectivity failures across Android/iOS and stores any photoFileId already created before the customer POST failed. Reconnect synchronization reuses that file ID for customer records instead of uploading the same photo again.",
+  "files": [
+    "apps/mobile/src/offline/network.ts",
+    "apps/mobile/app/customers/register.tsx",
+    "apps/mobile/src/offline/sync.ts"
+  ],
+  "verification": {
+    "command": "docker run --rm --network none -v <workspace>:/workspace -w /workspace node:24-alpine node node_modules/typescript/bin/tsc --noEmit -p apps/mobile/tsconfig.json",
+    "result": "PASS; exit 0, no TypeScript diagnostics",
+    "isolation": "Ephemeral node:24-alpine container with network disabled; did not start or mutate application services.",
+    "offline_error_classifier": {
+      "result": "PASS; 5 assertions",
+      "assertions": [
+        "TypeError: Network request failed -> classified as network failure",
+        "Failed to fetch -> classified as network failure",
+        "connection reset -> classified as network failure",
+        "HTTP 403 -> not classified as network failure",
+        "Duplicate SKU -> not classified as network failure"
+      ],
+      "command": "Ephemeral node:24-alpine container, --network none; transpiled source module and asserted behavior."
+    }
+  },
+  "runtime": "NOT VERIFIED: this code-path change has not yet been exercised through offline Save and reconnect on device.",
+  "acceptance": "CP-119 remains PARTIAL."
+}

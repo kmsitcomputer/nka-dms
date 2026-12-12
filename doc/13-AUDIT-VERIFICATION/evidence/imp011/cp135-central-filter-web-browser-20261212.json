@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "scope": "Read-only Central dashboard period and branch filter browser verification against local DEV vhost",
+  "browser": "Isolated headless Chromium via Playwright",
+  "login": "Central test account authenticated and Pusat dashboard rendered",
+  "initialPeriod": "2026-12",
+  "branchOptions": [
+    { "label": "Seluruh cabang", "value": "" },
+    { "label": "Niaga Kita Abadi", "value": "TST1" },
+    { "label": "Pusat", "value": "PST" }
+  ],
+  "branchSelection": {
+    "value": "TST1",
+    "request": "GET /api/v1/dashboard/central?period=2026-12&branchCode=TST1",
+    "status": 200
+  },
+  "periodChange": {
+    "value": "2026-11",
+    "request": "GET /api/v1/dashboard/central?period=2026-11&branchCode=TST1",
+    "status": 200
+  },
+  "mobileViewport": {
+    "width": 390,
+    "documentWidth": 390,
+    "periodControlVisible": true,
+    "branchControlVisible": true
+  },
+  "pageErrors": [],
+  "businessMutations": 0,
+  "productionTouched": false,
+  "screenshots": [
+    "cp135-central-filter-web-before-20261212.png",
+    "cp135-central-filter-web-branch-20261212.png",
+    "cp135-central-filter-web-mobile-390-20261212.png"
+  ],
+  "limitations": [
+    "This verifies only the Central dashboard filter in Web.",
+    "Android and iOS native filter interaction and all-role/page mockup parity remain unverified."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "isolated API and database clone from local DEV canonical",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "docker-api",
+  "checks": [
+    {
+      "check": "Sales login in disposable clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales authenticated branch context",
+      "status": 200,
+      "result": "PASS",
+      "roleCode": "SALES",
+      "hasBranch": true
+    },
+    {
+      "check": "Sales scoped customer read",
+      "status": 200,
+      "result": "PASS",
+      "count": 1
+    },
+    {
+      "check": "Sales active priced catalog read",
+      "status": 200,
+      "result": "PASS",
+      "count": 26
+    },
+    {
+      "check": "Sales cannot read branch stock without inventory permission",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales transaction create with idempotency key",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true,
+      "subtotal": 2938,
+      "deduplicated": false
+    },
+    {
+      "check": "Sales path-ID read includes customer and item snapshot",
+      "status": "pending_verification",
+      "result": "PASS",
+      "customerNameMatches": true,
+      "itemCount": 1
+    },
+    {
+      "check": "Sales duplicate idempotency replay does not create another transaction",
+      "status": 200,
+      "result": "PASS",
+      "sameId": true,
+      "deduplicated": true
+    },
+    {
+      "check": "Sale decrements clone stock once despite retry",
+      "status": 201,
+      "result": "PASS",
+      "before": 800,
+      "after": 799,
+      "delta": 1
+    },
+    {
+      "check": "Sales submits return request without stock exchange",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales reads branch return history after request",
+      "status": 200,
+      "result": "PASS",
+      "containsCreated": true,
+      "rows": 2
+    },
+    {
+      "check": "Sales reads BIOP categories",
+      "status": 200,
+      "result": "PASS",
+      "count": 0
+    },
+    {
+      "check": "Sales records BIOP",
+      "result": "NOT_RUN",
+      "reason": "no active BIOP category fixture"
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "notRun": 1,
+  "result": "PARTIAL"
+}

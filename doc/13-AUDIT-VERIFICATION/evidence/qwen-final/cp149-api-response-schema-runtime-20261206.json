@@ -1,0 +1,48 @@
+{
+  "scope": "DEV only, read-only after authentication",
+  "loginStatus": 200,
+  "routingCapabilities": {
+    "status": 200,
+    "body": {
+      "data": {
+        "blocker": "",
+        "gateway": {
+          "configured": false,
+          "contractVerified": false
+        },
+        "gatewayBlocker": "NKA_KMSIT_ROUTING_BASE_URL not configured",
+        "osrm": {
+          "car": true,
+          "motorcycle": true,
+          "route": true,
+          "trip": true
+        },
+        "profiles": [
+          "car",
+          "motorcycle"
+        ],
+        "provider": "KMSITRouting",
+        "status": "configured"
+      }
+    }
+  },
+  "backupList": {
+    "status": 200,
+    "body": {
+      "data": []
+    }
+  },
+  "systemMetrics": {
+    "status": 200,
+    "body": {
+      "data": {
+        "apnsConfigured": false,
+        "database": true,
+        "databaseLatencyMs": 0,
+        "fcmConfigured": false
+      }
+    }
+  },
+  "apiImage": "sha256:46246c79892f53b1e2150ab27b4802bd5b442e4b7c0f452694c33072e28972e8",
+  "verifiedAtLocal": "2026-12-06 Asia/Jakarta"
+}

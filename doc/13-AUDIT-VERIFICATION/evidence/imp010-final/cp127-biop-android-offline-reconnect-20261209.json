@@ -1,0 +1,28 @@
+{
+  "checkpoint": "CP-127",
+  "date": "2026-12-09",
+  "scope": "Android foreground offline BIOP queue and reconnect application against isolated cloned DEV API; no photo or visit flow exercised.",
+  "device": "isolated Android API 37 emulator-5558",
+  "apiBase": "http://10.0.2.2:19081 (disposable clone only)",
+  "scenario": [
+    {
+      "step": "Stopped the clone API while Android Wi-Fi remained enabled. Entered BIOP amount Rp43,000 with unique description CP127_RETRY_ANDROID_20261209 and saved offline. UI confirmed local device save; queue showed one waiting item before reconnection."
+    },
+    {
+      "step": "Restarted clone API and invoked manual synchronization. Android UI reported 1 item sent, 0 failed; clone API returned POST /api/v1/sync/push HTTP 202 and subsequent GET /api/v1/sync/changes HTTP 200."
+    },
+    {
+      "step": "Verified clone PostgreSQL canonical biop_expenses row: id a3c8988e-42d3-43e8-9f64-05a27d72930f, amount_idr 43000, exact marker, status pending (normal BIOP review state). Matching sync_outbox id 00c73bd0-1cb6-4b7e-8ffc-fc16738f3647 has entity_type biop, status applied, attempts 0; audit_logs includes biop.offline_applied referencing the same expense."
+    }
+  ],
+  "screenshots": [
+    "cp127-biop-offline-save-android-20261209.png",
+    "cp127-biop-queued-android-20261209.png",
+    "cp127-biop-reconnected-android-20261209.png"
+  ],
+  "cleanup": "No QA record cleanup performed; the one uniquely marked pending BIOP is retained only in disposable cloned DEV database nka_imp010_continue_20261208. No primary DEV or production mutation.",
+  "limitations": [
+    "This run proves local save, queued retry on reconnect, and exactly one canonical applied outbox/audit record. It does not prove one or more failed foreground sync attempts while the API is unavailable, broad remaining entity lifecycle/dependency ordering, or OS-triggered retry for every required entity."
+  ],
+  "status": "PARTIAL"
+}

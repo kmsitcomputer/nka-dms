@@ -1,0 +1,20 @@
+{
+  "checkpoint": "CP-129",
+  "timestamp": "2026-12-08",
+  "platform": "Android 17 API 37 AVD",
+  "build": {
+    "package": "com.niaga.kitaabadi.dms",
+    "apkSha256": "fff212156ec3a7737c60f7ab41d491797b3827bbb1b2e64df1c3925c89cf7b30",
+    "embeddedApiUrl": "http://10.0.2.2:19081"
+  },
+  "deviceCameraCapability": {
+    "emulatedCameraDevices": 2,
+    "imageCaptureActivity": "com.android.camera2/com.android.camera.CaptureActivity resolves"
+  },
+  "appAction": "In a fresh session against an isolated DEV clone, the field screen Ambil Foto action opened com.android.camera2/com.android.camera.CaptureActivity. The camera preview and captured-image review UI appeared. The return-to-app callback and durable local photo outbox could not be verified; reconnect upload and byte/hash comparison were therefore not attempted.",
+  "screenshots": [
+    "cp129-android-camera-action-no-result-20261208.png",
+    "cp129-android-camera-launched-20261208.png"
+  ],
+  "result": "PARTIAL. Camera launch is verified on the current-source Release AVD, but accepted capture-to-app callback, offline file persistence, sync and server byte/hash integrity are not verified. No camera-origin photo is claimed. iOS simulator has no physical camera and no physical iPhone is attached. The isolated camera QA database, container, media volume and app-local data were removed; primary DEV health returned HTTP 200."
+}

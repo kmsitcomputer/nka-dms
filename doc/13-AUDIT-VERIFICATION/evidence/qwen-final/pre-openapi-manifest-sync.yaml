@@ -1,0 +1,3480 @@
+openapi: 3.1.0
+info:
+  title: NKA-DMS API
+  version: 0.1.0-imp-exec-001
+  description: "Canonical REST contract baseline derived from NKA-API-001 / API-REGISTRY.csv"
+servers:
+  - url: /api/v1
+security: [{ bearerAuth: [] }]
+paths:
+  /auth/login:
+    post:
+      security: []
+      operationId: api_post_auth_login
+      summary: Universal login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        "401": { description: Authentication required }
+        "200":
+          description: "Session tokens"
+  /auth/me:
+    get:
+      operationId: api_get_auth_me
+      summary: Current user context
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "UserContext"}
+  /dashboard/central:
+    get:
+      operationId: api_get_dashboard_central
+      summary: Central operations dashboard metrics
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200":
+          description: "Current aggregates from finalized sales, stock, fees and branch records"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [branches, activeProducts, customers, transactionCount, salesIdr, salesPCS, activeSales, stockedProducts, stockPCS, feeMonthIdr, pendingBiop, pendingSalesRemittances, branchShare, branchLocations, monthlyTrend, categorySales, recentActivity]
+                    properties:
+                      branches: { type: integer, minimum: 0 }
+                      activeProducts: { type: integer, minimum: 0 }
+                      customers: { type: integer, minimum: 0 }
+                      transactionCount: { type: integer, minimum: 0 }
+                      salesIdr: { type: integer, minimum: 0 }
+                      salesPCS: { type: integer, minimum: 0 }
+                      activeSales: { type: integer, minimum: 0 }
+                      stockedProducts: { type: integer, minimum: 0 }
+                      stockPCS: { type: integer, minimum: 0 }
+                      feeMonthIdr: { type: integer, minimum: 0 }
+                      pendingBiop: { type: integer, minimum: 0 }
+                      pendingSalesRemittances: { type: integer, minimum: 0 }
+                      branchShare:
+                        type: array
+                        items:
+                          type: object
+                          required: [code, name, salesIdr]
+                          properties:
+                            code: { type: string }
+                            name: { type: string }
+                            salesIdr: { type: integer, minimum: 0 }
+                      branchLocations:
+                        type: array
+                        items:
+                          type: object
+                          required: [code, name, latitude, longitude]
+                          properties:
+                            code: { type: string }
+                            name: { type: string }
+                            latitude: { type: number, minimum: -90, maximum: 90 }
+                            longitude: { type: number, minimum: -180, maximum: 180 }
+                      monthlyTrend:
+                        type: array
+                        minItems: 12
+                        maxItems: 12
+                        items:
+                          type: object
+                          required: [period, salesIdr, salesPCS]
+                          properties:
+                            period: { type: string, pattern: '^\\d{4}-\\d{2}$' }
+                            salesIdr: { type: integer, minimum: 0 }
+                            salesPCS: { type: integer, minimum: 0 }
+                      categorySales:
+                        type: array
+                        items:
+                          type: object
+                          required: [name, salesIdr]
+                          properties:
+                            name: { type: string }
+                            salesIdr: { type: integer, minimum: 0 }
+                      recentActivity:
+                        type: array
+                        items:
+                          type: object
+                          required: [action, entityType, at]
+                          properties:
+                            action: { type: string }
+                            entityType: { type: string }
+                            at: { type: string, format: date-time }
+  /dashboard/branch:
+    get:
+      operationId: api_get_dashboard_branch
+      summary: Branch Owner or Admin dashboard metrics, scoped to the user's branch
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: "Branch aggregates and finalized-sales trends"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [activeProducts, customers, transactionCount, salesIdr, monthlyTrend, categorySales, topProducts]
+                    properties:
+                      activeProducts: { type: integer, minimum: 0 }
+                      customers: { type: integer, minimum: 0 }
+                      transactionCount: { type: integer, minimum: 0 }
+                      salesIdr: { type: integer, minimum: 0 }
+                      monthlyTrend:
+                        type: array
+                        minItems: 12
+                        maxItems: 12
+                        items: { $ref: '#/components/schemas/DashboardMonthlyPoint' }
+                      categorySales:
+                        type: array
+                        items:
+                          type: object
+                          required: [name, salesIdr]
+                          properties:
+                            name: { type: string }
+                            salesIdr: { type: integer, minimum: 0 }
+                      topProducts:
+                        type: array
+                        maxItems: 5
+                        items:
+                          type: object
+                          required: [id, sku, name, qtyPCS, salesIdr]
+                          properties:
+                            id: { type: string, format: uuid }
+                            sku: { type: string }
+                            name: { type: string }
+                            qtyPCS: { type: integer, minimum: 0 }
+                            salesIdr: { type: integer, minimum: 0 }
+        "403": { description: "Branch role and branch context required"}
+  /dashboard/sales:
+    get:
+      operationId: api_get_dashboard_sales
+      summary: Sales dashboard aggregates and seven-day finalized-sales trend scoped to the authenticated employee
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: "Personal sales summary, visits, assigned partner orders and seven-day trend"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [transactionCount, subtotalIdr, todayTransactionCount, todaySubtotalIdr, visitsToday, pendingPartnerOrders, dailyTrend]
+                    properties:
+                      transactionCount: { type: integer, minimum: 0 }
+                      subtotalIdr: { type: integer, minimum: 0 }
+                      todayTransactionCount: { type: integer, minimum: 0 }
+                      todaySubtotalIdr: { type: integer, minimum: 0 }
+                      visitsToday: { type: integer, minimum: 0 }
+                      pendingPartnerOrders: { type: integer, minimum: 0 }
+                      dailyTrend:
+                        type: array
+                        minItems: 7
+                        maxItems: 7
+                        items:
+                          type: object
+                          required: [day, salesIdr, salesPCS, transactionCount]
+                          properties:
+                            day: { type: string, format: date }
+                            salesIdr: { type: integer, minimum: 0 }
+                            salesPCS: { type: integer, minimum: 0 }
+                            transactionCount: { type: integer, minimum: 0 }
+        "403": { description: "Active Sales employee role required"}
+  /dashboard/warehouse:
+    get:
+      operationId: api_get_dashboard_warehouse
+      summary: Warehouse metrics and stock movements scoped to the user's branch (or all branches for Central)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: "Current inventory and recorded stock movement series"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [stockedProducts, stockPCS, movementTrend, recentMovements]
+                    properties:
+                      stockedProducts: { type: integer, minimum: 0 }
+                      stockPCS: { type: integer, minimum: 0 }
+                      movementTrend:
+                        type: array
+                        minItems: 7
+                        maxItems: 7
+                        items:
+                          type: object
+                          required: [day, inboundPCS, outboundPCS]
+                          properties:
+                            day: { type: string, format: date }
+                            inboundPCS: { type: integer, minimum: 0 }
+                            outboundPCS: { type: integer, minimum: 0 }
+                      recentMovements:
+                        type: array
+                        maxItems: 8
+                        items:
+                          type: object
+                          required: [id, sku, name, qtyPCS, movementType, createdAt]
+                          properties:
+                            id: { type: string, format: uuid }
+                            sku: { type: string }
+                            name: { type: string }
+                            qtyPCS: { type: integer }
+                            movementType: { type: string }
+                            createdAt: { type: string, format: date-time }
+        "403": { description: "Warehouse or authorized branch/Central role required"}
+  /branches:
+    get:
+      operationId: api_get_branches
+      summary: List branches (scoped)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: "Branches in the caller's scope, including optional PostGIS point coordinates"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, code, name, isActive]
+                  properties:
+                    id: { type: string, format: uuid }
+                    code: { type: string }
+                    name: { type: string }
+                    address: { type: [string, "null"] }
+                    phone: { type: [string, "null"] }
+                    isActive: { type: boolean }
+                    latitude: { type: [number, "null"], minimum: -90, maximum: 90 }
+                    longitude: { type: [number, "null"], minimum: -180, maximum: 180 }
+        "403": { description: "Branch read permission or branch context is required"}
+    post:
+      operationId: api_post_branches
+      summary: Create a branch with optional map coordinates (Central only)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, name]
+              properties:
+                code: { type: string }
+                name: { type: string }
+                address: { type: string }
+                phone: { type: string }
+                latitude: { type: number, minimum: -90, maximum: 90 }
+                longitude: { type: number, minimum: -180, maximum: 180 }
+      responses:
+        "201": { description: "Branch created; coordinates are optional and stored as PostGIS geography"}
+        "400": { description: "Invalid or unpaired coordinates"}
+        "403": { description: "Central branch write permission is required"}
+  /branches/{id}:
+    get:
+      operationId: api_get_branches_id
+      summary: Read a branch profile including optional location coordinates
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Branch profile"}
+        "403": { description: "Branch outside caller's scope"}
+        "404": { description: "Branch not found"}
+    patch:
+      operationId: api_patch_branches_id
+      summary: Update branch profile and optional map coordinates
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                address: { type: string }
+                phone: { type: string }
+                latitude: { type: number, minimum: -90, maximum: 90 }
+                longitude: { type: number, minimum: -180, maximum: 180 }
+      responses:
+        "200": { description: "Branch profile updated; location is returned as latitude and longitude"}
+        "400": { description: "Invalid or unpaired coordinates"}
+        "403": { description: "Branch write permission or branch scope is required"}
+  /customer-reassignments:
+    post:
+      operationId: api_post_customer_reassignments
+      summary: Transfer customer to another branch (Central only)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId, toBranchId]
+              properties:
+                customerId: { type: string, format: uuid }
+                toBranchId: { type: string, format: uuid }
+      responses:
+        "200": { description: "Customer branch updated; history row appended"}
+        "403": { description: "Not Central"}
+        "400": { description: "Active partner order or invalid target branch"}
+  /sync/bootstrap:
+    get:
+      operationId: api_get_sync_bootstrap
+      summary: Mobile offline master cache bootstrap
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200":
+          description: Products, customers, active expense categories and the server clock
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncBootstrapEnvelope' }
+  /sync/changes:
+    get:
+      operationId: api_get_sync_changes
+      summary: Read changed outbox records for devices owned by the authenticated user
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: since
+          required: false
+          schema: { type: string, format: date-time }
+      responses:
+        "200":
+          description: Incremental payload/status changes with createdAt, updatedAt and a snapshot serverTime cursor
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncChangesEnvelope' }
+        "400": { description: "since is not RFC3339"}
+        "403": { description: "No authenticated user context"}
+  /sync/push:
+    post:
+      operationId: api_post_sync_push
+      summary: Push an offline outbox entity (idempotent); validates and applies supported customer/sale payloads
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deviceId, entityType, payload, idempotencyKey]
+              properties:
+                deviceId: { type: string, format: uuid }
+                entityType: { type: string, enum: [customer, sale, manifest, visit, biop, return, photo] }
+                payload: { type: object, additionalProperties: true }
+                idempotencyKey: { type: string, minLength: 1 }
+      responses:
+        "202":
+          description: Outbox accepted or already queued; canonical apply results and preserved late/conflict states are returned explicitly
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncPushEnvelope' }
+        "400": { description: "Invalid entity payload or failed canonical business validation"}
+        "403": { description: "Device is not owned by the authenticated user"}
+  /sync/conflicts:
+    get:
+      operationId: api_get_sync_conflicts
+      summary: List open synchronization conflicts in Admin/Central branch scope
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Open client payload and server state/snapshot for Admin review
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncConflictListEnvelope' }
+        "403": { description: "Caller lacks sync.resolve or branch scope"}
+  /sync/conflicts/{id}/resolve:
+    post:
+      operationId: api_post_sync_conflicts_id_resolve
+      summary: Apply an Admin-reviewed stock-conflict sale through the canonical sale transaction path
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resolution]
+              properties:
+                resolution: { type: string, enum: [accept_client, accept_server] }
+      responses:
+        "200":
+          description: Client sale was applied atomically and entered the normal pending-verification lifecycle
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SyncConflictResolutionEnvelope' }
+        "403": { description: "Caller lacks permission or same-branch scope"}
+        "409": { description: "Stock remains insufficient, sale cannot be applied, payload cannot be discarded, or conflict needs a different locked business process"}
+  /notifications/devices:
+    post:
+      operationId: api_post_notifications_devices
+      summary: Register an authenticated user's FCM or APNs token
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Push token registered"}
+    delete:
+      operationId: api_delete_notifications_devices
+      summary: Remove an authenticated user's FCM or APNs token
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Push token removed"}
+  /products:
+    get:
+      operationId: api_get_products
+      summary: List product master records with current prices and optional photo file ID
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: "Products in the actor's product-read permission scope; includes active and inactive master records"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductListEnvelope' }
+        "401": { description: Authentication required }
+        "403": { description: "Actor lacks product.read"}
+    post:
+      operationId: api_post_products
+      summary: Create a product and its initial PCS/carton price version (Central only)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, name, pcsPerCarton, pricePcs, priceCarton]
+              properties:
+                sku: { type: string, minLength: 1 }
+                name: { type: string, minLength: 1 }
+                brandId: { type: [string, "null"], format: uuid }
+                categoryId: { type: [string, "null"], format: uuid }
+                barcode: { type: [string, "null"] }
+                pcsPerCarton: { type: integer, minimum: 1 }
+                pricePcs: { type: integer, minimum: 1, description: "Must equal priceCarton divided by pcsPerCarton, rounded to the nearest IDR with half values rounded up"}
+                priceCarton: { type: integer, minimum: 1 }
+                isActive: { type: boolean, default: false, description: "Product creation is inactive until its photo is uploaded and it is explicitly activated"}
+      responses:
+        "201":
+          description: "Product created with a new initial price version"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UUIDResultEnvelope' }
+        "401": { description: Authentication required }
+        "403": { description: "Actor lacks product.write"}
+        "400": { description: "Invalid product data or pricePcs does not match the rounded carton-price formula"}
+        "409": { description: "Duplicate SKU or active creation requested before a photo is linked"}
+  /products/{id}:
+    get:
+      operationId: api_get_products_id
+      summary: Read product master details
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: "Product identity, unit conversion, active status and classification"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductDetailEnvelope' }
+        "401": { description: Authentication required }
+        "404": { description: "Product not found"}
+    patch:
+      operationId: api_patch_products_id
+      summary: Update product identity and unit conversion (Central only)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                pcsPerCarton: { type: integer, minimum: 1 }
+                brandId: { type: [string, "null"], format: uuid }
+                categoryId: { type: [string, "null"], format: uuid }
+                barcode: { type: [string, "null"] }
+      responses:
+        "200":
+          description: "Updated product master"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductDetailEnvelope' }
+        "401": { description: Authentication required }
+        "403": { description: "Actor lacks product.write"}
+        "404": { description: "Product not found"}
+  /products/{id}/photos:
+    get:
+      operationId: api_get_products_id_photos
+      summary: List ordered product media references
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "401": { description: Authentication required }
+        "200":
+          description: "Photo IDs, order, media type, size, and authenticated download URLs"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductPhotoListEnvelope' }
+    post:
+      operationId: api_post_products_id_photos
+      summary: Upload and link a product photo through canonical media storage (Central only)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary, description: "JPEG, PNG or WebP up to 10 MiB"}
+      responses:
+        "201":
+          description: "Media file and product photo link created"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductPhotoMutationEnvelope' }
+        "200":
+          description: "Posted bytes already matched a photo on this product; the existing link is returned unchanged"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductPhotoMutationEnvelope' }
+        "401": { description: Authentication required }
+        "403": { description: "Actor lacks product.write"}
+        "415": { description: "Unsupported image format"}
+  /products/{id}/photos/{photoId}:
+    delete:
+      operationId: api_delete_products_id_photos_photoId
+      summary: Unlink and remove a product photo (Central only)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+        - { in: path, name: photoId, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: "Product media link removed"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductPhotoRemovedEnvelope' }
+        "401": { description: Authentication required }
+        "403": { description: "Actor lacks product.write"}
+        "404": { description: "Product photo not found"}
+  /products/{id}/activate:
+    post:
+      operationId: api_post_products_id_activate
+      summary: Activate product after catalog checks (Central only)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Product activated"}
+        "403": { description: "Actor lacks product.write"}
+        "409": { description: "Product has no linked photo"}
+  /products/{id}/deactivate:
+    post:
+      operationId: api_post_products_id_deactivate
+      summary: Deactivate product from sales catalogs (Central only)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Product deactivated"}
+        "403": { description: "Actor lacks product.write"}
+  /pricing/catalog:
+    get:
+      operationId: api_get_pricing_catalog
+      summary: List active products and current PCS/carton prices with optional photo file ID
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200":
+          description: "Active products visible to the actor's product-read scope"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PricingCatalogEnvelope' }
+  /pricing/versions:
+    get:
+      operationId: api_get_pricing_versions
+      summary: List the bounded price-version history for one product
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: productId, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Price versions newest-first, including future-effective prices
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PriceHistoryEnvelope' }
+        "400": { description: Missing or invalid productId }
+        "401": { description: Authentication required }
+        "403": { description: Actor lacks product.read }
+    post:
+      operationId: api_post_pricing_versions
+      summary: Create a scheduled price version (Central only)
+      description: "Each item pricePcs must equal priceCarton divided by the product's pcsPerCarton, rounded to the nearest IDR with half values rounded up."
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [versionCode, effectiveAt, items]
+              properties:
+                versionCode: { type: string, minLength: 1 }
+                effectiveAt: { type: string, format: date-time }
+                items:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required: [productId, pricePcs, priceCarton]
+                    properties:
+                      productId: { type: string, format: uuid }
+                      pricePcs: { type: integer, minimum: 1 }
+                      priceCarton: { type: integer, minimum: 1 }
+      responses:
+        "201":
+          description: "Price version created atomically"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UUIDResultEnvelope' }
+        "400": { description: "Invalid or duplicate item, unknown product, or PCS price does not match the carton conversion"}
+        "403": { description: "Actor lacks pricing.write"}
+        "409": { description: "Version code conflicts with an existing version"}
+  /files/{id}/download:
+    get:
+      operationId: api_get_files_id_download
+      summary: Download media in the authenticated role/branch scope
+      description: "Active product photos are readable by roles with product.read. Other files remain restricted to their owner or branch scope."
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Authenticated media bytes, image/jpeg, image/png, or image/webp"}
+        "403": { description: "File outside actor scope"}
+  /sales-transactions:
+    get:
+      operationId: api_get_sales_transactions
+      summary: List sales transactions in the authenticated role/branch scope
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200":
+          description: Transaction summaries ordered newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/SalesTransactionSummary' }
+                  meta: { type: object, additionalProperties: true }
+                  error: { $ref: '#/components/schemas/APIError' }
+    post:
+      operationId: api_post_sales_transactions
+      summary: Create sales transaction (idempotent)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SalesTransactionCreate' }
+      responses:
+        "201":
+          description: Transaction created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SalesTransactionCreateEnvelope' }
+        "200":
+          description: Idempotent replay or duplicate transaction
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SalesTransactionCreateEnvelope' }
+        "400": { description: Invalid transaction or missing idempotency key }
+        "401": { description: Authentication required }
+        "403": { description: Sales branch context required }
+  /sales-transactions/{id}:
+    get:
+      operationId: api_get_sales_transactions_id
+      summary: Read a scoped sales transaction with item and payment snapshots
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Transaction detail including product, quantity, unit price, line total, and payment method/amount
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: '#/components/schemas/SalesTransactionDetail' }
+                  meta: { type: object, additionalProperties: true }
+                  error: { $ref: '#/components/schemas/APIError' }
+        "404": { description: "Transaction not found in current role/branch scope"}
+    patch:
+      operationId: source_patchSalesTransaction
+      summary: Patch sales transaction
+      description: Revise an editable transaction, or reopen it as a draft when the request body is empty.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"items":{"items":{"additionalProperties":false,"properties":{"productId":{"format":"uuid","type":"string"},"qtyPcs":{"type":"integer"}},"type":"object"},"type":"array"},"payments":{"items":{"additionalProperties":false,"properties":{"amount":{"type":"integer"},"attachmentFileId":{"format":"uuid","type":["string","null"]},"method":{"type":"string"}},"type":"object"},"type":"array"},"transactionType":{"type":["string","null"]}},"type":"object"}
+      responses:
+        "200":
+          description: Transaction was reopened or revised
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [status]
+                    properties:
+                      status: { type: string, enum: [draft, pending_verification] }
+                  meta: { type: object, additionalProperties: true }
+                  error: { $ref: '#/components/schemas/APIError' }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /sales-transactions/{id}/corrections:
+    post:
+      operationId: api_post_sales_transactions_id_corrections
+      summary: Correct a finalized sale as Branch Admin or Central; records stock and historical fee deltas atomically
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason, items, payments]
+              properties:
+                reason: { type: string, minLength: 1 }
+                items: { type: array, minItems: 1, items: { type: object, required: [productId, qtyPcs, unitPricePcs], properties: { productId: { type: string, format: uuid }, qtyPcs: { type: integer, minimum: 1 }, unitPricePcs: { type: integer, minimum: 0 } } } }
+                payments: { type: array, minItems: 1, items: { type: object, required: [method, amount], properties: { method: { type: string, enum: [cash, bank_transfer] }, amount: { type: integer, minimum: 1 } } } }
+      responses:
+        "200":
+          description: Transaction corrected; stock, original-day Sales/Branch fee adjustments and snapshots are committed atomically
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: '#/components/schemas/FinalTransactionCorrectionResult' }
+                  meta: { type: object, additionalProperties: true }
+                  error: { $ref: '#/components/schemas/APIError' }
+        "403": { description: "Actor lacks correction permission or branch scope"}
+        "409": { description: "Transaction is not finalized, payment does not match, or stock delta cannot be applied"}
+  /financial/accounts:
+    get:
+      operationId: api_get_financial_accounts
+      summary: List scoped cash/bank accounts with ledger balances
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Accounts and computed balances"}
+    post:
+      operationId: api_post_financial_accounts
+      summary: Create a cash or bank account
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [accountType, name]
+              properties:
+                branchId: { type: [string, "null"], format: uuid }
+                accountType: { type: string, enum: [cash, bank] }
+                name: { type: string, minLength: 1 }
+      responses:
+        "401": { description: Authentication required }
+        "201": { description: "Account created"}
+  /financial/accounts/{id}/opening-balance:
+    post:
+      operationId: api_post_financial_accounts_id_opening_balance
+      summary: Record the single opening balance movement for an account
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+        - { in: header, name: Idempotency-Key, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amountIdr]
+              properties:
+                amountIdr: { type: integer, minimum: 0 }
+      responses:
+        "201": { description: "Opening balance movement created"}
+        "409": { description: "Opening balance already exists or key was used"}
+  /financial/summary:
+    get:
+      operationId: api_get_financial_summary
+      summary: Sum current cash and bank ledger balances in actor scope
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Cash and bank balances"}
+  /financial/cash-flow:
+    get:
+      operationId: api_get_financial_cash_flow
+      summary: Aggregate cash/bank inflow, outflow and net movement by branch, account type and movement type
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: branchId, schema: { type: string, format: uuid }, description: "Central-only branch scope"}
+        - { in: query, name: fromDate, schema: { type: string, format: date } }
+        - { in: query, name: toDate, schema: { type: string, format: date } }
+      responses:
+        "200": { description: "Period-filtered cash/bank movement aggregates using Asia/Jakarta date boundaries"}
+        "400": { description: "Invalid date range or branch id"}
+  /financial/cash-flow/export:
+    get:
+      operationId: api_get_financial_cash_flow_export
+      summary: Export the same actor-scoped, Jakarta-date-filtered cash-flow report as an Excel workbook
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: branchId, schema: { type: string, format: uuid }, description: "Central-only branch scope"}
+        - { in: query, name: fromDate, schema: { type: string, format: date } }
+        - { in: query, name: toDate, schema: { type: string, format: date } }
+      responses:
+        "200": { description: "Excel workbook with movement details and cash/bank totals"}
+        "400": { description: "Invalid date range or branch id"}
+  /financial/movements:
+    get:
+      operationId: api_get_financial_movements
+      summary: List scoped cash and bank movements
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: branchId, schema: { type: string, format: uuid } }
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Immutable financial movement history"}
+  /fee-policies:
+    get:
+      operationId: api_get_fee_policies
+      summary: List fee policies visible in the current branch scope
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Fee policy scope, active state and branch binding"}
+    post:
+      operationId: api_post_fee_policies
+      summary: Create a branch-scoped progressive fee policy effective from a Jakarta calendar day
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scope, name, tiers]
+              properties:
+                scope: { type: string, enum: [BRANCH, SALES] }
+                name: { type: string, minLength: 1 }
+                branchId: { type: [string, "null"], format: uuid }
+                effectiveAt: { type: string, format: date }
+                tiers: { type: array, minItems: 1, items: { type: object, required: [minCarton, maxCarton, rateIdr], properties: { minCarton: { type: number, minimum: 0 }, maxCarton: { type: number, minimum: 0 }, rateIdr: { type: integer, minimum: 0 } } } }
+      responses:
+        "201": { description: "Policy and first effective version created"}
+        "409": { description: "Active policy already exists for scope and branch"}
+  /fee-policies/{id}/versions:
+    post:
+      operationId: api_post_fee_policies_id_versions
+      summary: Append a new effective version and progressive tiers to an active policy
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "201": { description: "Version and tiers created"}
+        "403": { description: "Policy is outside current branch scope"}
+  /fees/daily:
+    post:
+      operationId: api_post_fees_daily
+      summary: Calculate finalized daily Sales and branch fee results using the applicable historical policy version
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [branchId, date], properties: { branchId: { type: string, format: uuid }, date: { type: string, format: date } } }
+      responses:
+        "200": { description: "Sales and branch fee result rows"}
+        "409": { description: "Fee result is finalized or already paid"}
+  /fees/finalize:
+    post:
+      operationId: api_post_fees_finalize
+      summary: Finalize daily fee results after branch closing is finalized
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [branchId, date], properties: { branchId: { type: string, format: uuid }, date: { type: string, format: date } } }
+      responses:
+        "200": { description: "Daily fee results finalized"}
+        "409": { description: "Daily closing is not finalized"}
+  /branch-fee-payouts:
+    post:
+      operationId: api_post_branch_fee_payouts
+      summary: Pay the full finalized branch fee to the branch as Central
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: header, name: Idempotency-Key, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [branchId, feeDate, amountIdr, accountId]
+              properties:
+                branchId: { type: string, format: uuid }
+                feeDate: { type: string, format: date }
+                amountIdr: { type: integer, minimum: 1 }
+                accountId: { type: string, format: uuid }
+      responses:
+        "201": { description: "Branch fee payment recorded"}
+        "409": { description: "Fee is not payable or payment already exists"}
+  /fee-payouts:
+    post:
+      operationId: api_post_fee_payouts
+      summary: Pay all outstanding finalized Sales fees for one date or a selected weekly/monthly date range
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: header, name: Idempotency-Key, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [employeeId, amountIdr, accountId]
+              description: "Supply feeDate for one day, or both fromDate and toDate for an aggregate payout. All outstanding finalized daily fees in the selected range are paid atomically."
+              properties:
+                employeeId: { type: string, format: uuid }
+                feeDate: { type: string, format: date }
+                fromDate: { type: string, format: date }
+                toDate: { type: string, format: date }
+                amountIdr: { type: integer, minimum: 1 }
+                accountId: { type: string, format: uuid }
+      responses:
+        "201": { description: "Sales fee paid and financial movement recorded"}
+        "409": { description: "Fee is not payable or idempotency key was used"}
+  /fees/summary:
+    get:
+      operationId: api_get_fees_summary
+      summary: Read daily fees or weekly/monthly/yearly accumulation of daily fees by employee, branch and scope
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: period, schema: { type: string, enum: [week, month, year] }, description: "Omit for daily rows; supplied values sum daily fee, payout and outstanding amounts."}
+        - { in: query, name: fromDate, schema: { type: string, format: date } }
+        - { in: query, name: toDate, schema: { type: string, format: date } }
+      responses:
+        "200": { description: "Daily current historical fee position or aggregated daily fee totals with payout, adjustment and outstanding amount"}
+        "400": { description: "Invalid period or date filter"}
+  /sales-remittances/{id}/verify:
+    post:
+      operationId: api_post_sales_remittances_id_verify
+      summary: Verify pending Sales daily remittance as same-branch Admin or Central
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [accountId], properties: { accountId: { type: string, format: uuid } } }
+      responses:
+        "200": { description: "Remittance verified"}
+        "409": { description: "Remittance is not pending"}
+  /sales-remittances:
+    post:
+      operationId: api_post_sales_remittances
+      summary: Record a current Sales user's daily cash/bank remittance to branch
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: header, name: Idempotency-Key, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [amountIdr], properties: { remittanceDate: { type: string, format: date }, amountIdr: { type: integer, minimum: 1 } } }
+      responses:
+        "401": { description: Authentication required }
+        "201": { description: "Pending Sales remittance recorded"}
+    get:
+      operationId: source_listSalesRemittances
+      summary: List sales remittances
+      description: >-
+        Route registered by the canonical API handler `listSalesRemittances`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /branch-remittances:
+    get:
+      operationId: api_get_branch_remittances
+      summary: Preview cumulative branch remittance obligation and verified/pending deposits
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: branchId, schema: { type: string, format: uuid }, description: "Central-only branch selector"}
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Corrected finalized sales less verified BIOP and paid Sales fee, with cumulative branch remittance balances"}
+    post:
+      operationId: api_post_branch_remittances
+      summary: Record a partial branch remittance to Central
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: header, name: Idempotency-Key, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [amountIdr], properties: { amountIdr: { type: integer, minimum: 1 } } }
+      responses:
+        "401": { description: Authentication required }
+        "201": { description: "Pending branch remittance recorded"}
+  /branch-remittances/{id}/verify:
+    post:
+      operationId: api_post_branch_remittances_id_verify
+      summary: Verify a pending branch remittance as Central
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [accountId], properties: { accountId: { type: string, format: uuid } } }
+      responses:
+        "200": { description: "Remittance verified"}
+        "409": { description: "Remittance is not pending"}
+  /expenses/{id}/reimburse:
+    post:
+      operationId: api_post_expenses_id_reimburse
+      summary: Reimburse a verified BIOP once and record the receiving branch bank/cash movement
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+        - { in: header, name: Idempotency-Key, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [accountId], properties: { accountId: { type: string, format: uuid } } }
+      responses:
+        "201": { description: "BIOP reimbursement and financial movement recorded"}
+        "409": { description: "BIOP is not verified or already reimbursed"}
+  /expenses/{id}/sales-liability:
+    post:
+      operationId: api_post_expenses_id_sales_liability
+      summary: Record the verified BIOP amount as a Branch liability to the Sales employee who recorded it
+      description: "Branch Admin only. Mutually exclusive with reimbursement; one idempotent liability per expense."
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+        - { in: header, name: Idempotency-Key, required: true, schema: { type: string } }
+      responses:
+        "201": { description: "Liability recorded and visible on the scoped BIOP list"}
+        "403": { description: "Branch Admin or matching branch context required"}
+        "409": { description: "BIOP is unverified, Sales recorder is unavailable, or expense already settled"}
+  /routing/capabilities:
+    get:
+      operationId: api_get_routing_capabilities
+      summary: KMSITRouting integration status
+      security: [{ bearerAuth: [] }]
+  /routing/directions:
+    post:
+      operationId: api_post_routing_directions
+      summary: Route an ordered list of coordinates with OSRM
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RoutingRequest' }
+      responses:
+        "200": { description: "Ordered route geometry, distance, duration and legs"}
+        "400": { description: "Invalid profile or coordinates"}
+        "502": { description: "Routing provider failure"}
+  /routing/optimize:
+    post:
+      operationId: api_post_routing_optimize
+      summary: Approximate multi-stop optimization using OSRM Trip
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RoutingRequest' }
+      responses:
+        "200": { description: "Stop permutation, route geometry, distance, duration and legs"}
+        "400": { description: "Invalid profile or coordinates"}
+        "502": { description: "Routing provider failure"}
+  /sales-routes/templates:
+    get:
+      operationId: api_get_sales_routes_templates
+      summary: List recurring route templates in the active branch scope
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Route templates, weekdays and ordered customers"}
+    post:
+      operationId: api_post_sales_routes_templates
+      summary: Create a recurring route template for the current Sales employee
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RouteTemplateCreate' }
+      responses:
+        "401": { description: Authentication required }
+        "201": { description: "Template created"}
+  /sales-routes/templates/{id}/generate:
+    post:
+      operationId: api_post_sales_routes_templates_id_generate
+      summary: Generate an idempotent route from a scheduled recurring template
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [routeDate]
+              properties:
+                routeDate: { type: string, format: date }
+      responses:
+        "200": { description: "Generated route, or existing route on retry"}
+        "409": { description: "Template inactive or not scheduled on the date"}
+  /sales-routes/templates/{id}/deactivate:
+    post:
+      operationId: api_post_sales_routes_templates_id_deactivate
+      summary: Deactivate a recurring route template owned by the current Sales employee
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Template deactivated"}
+        "404": { description: "Template not found in actor scope"}
+  /visits:
+    get:
+      operationId: api_get_visits
+      summary: List visits in the active role and branch scope
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: customerId, schema: { type: string, format: uuid } }
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Visit history and GPS warning metadata"}
+  /visits/check-in:
+    post:
+      operationId: api_post_visits_check_in
+      summary: Check in at a customer with GPS validation
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId, latitude, longitude]
+              properties:
+                customerId: { type: string, format: uuid }
+                latitude: { type: number, minimum: -90, maximum: 90 }
+                longitude: { type: number, minimum: -180, maximum: 180 }
+                gpsWarningReason: { type: string }
+      responses:
+        "201": { description: "Check-in accepted; outside-radius warning is recorded with its required reason"}
+        "400": { description: "Invalid location or missing outside-radius reason"}
+        "503": { description: "Central GPS radius setting is not configured"}
+  /visits/check-out:
+    post:
+      operationId: api_post_visits_check_out
+      summary: Check out of an open visit owned by the current Sales employee
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [visitId]
+              properties:
+                visitId: { type: string, format: uuid }
+      responses:
+        "200": { description: "Visit checked out"}
+        "404": { description: "Open visit not found in the actor scope"}
+  /reports/visits:
+    get:
+      operationId: api_get_reports_visits
+      summary: Visit, completion and planned-target report
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: from, required: true, schema: { type: string, format: date } }
+        - { in: query, name: to, required: true, schema: { type: string, format: date } }
+      responses:
+        "200": { description: "Target, visited/unvisited customer, visit and duration aggregates by Sales employee"}
+        "400": { description: "Invalid date range"}
+  /reports/sales/summary:
+    get:
+      operationId: api_get_reports_sales_summary
+      summary: Sales omzet and per-SKU carton/PCS summary
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: period, schema: { type: string, enum: [day, week, month, year, custom], default: day } }
+        - { in: query, name: fromDate, schema: { type: string, format: date } }
+        - { in: query, name: toDate, schema: { type: string, format: date } }
+      responses:
+        "200": { description: "Finalized turnover and role-scoped quantities by SKU"}
+        "400": { description: "Invalid period or date range"}
+  /reports/exports/download:
+    get:
+      operationId: api_get_reports_exports_download
+      summary: Download role-scoped sales summary workbook
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: period, schema: { type: string, enum: [day, week, month, year, custom], default: day } }
+        - { in: query, name: fromDate, schema: { type: string, format: date } }
+        - { in: query, name: toDate, schema: { type: string, format: date } }
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Excel workbook with summary and per-SKU detail"}
+  /returns:
+    get:
+      operationId: api_get_returns
+      summary: List role-scoped return requests with exchange item history
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Scoped return requests and items"}
+    post:
+      operationId: api_post_returns
+      summary: Create exchange-only return request
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerId, items]
+              properties:
+                customerId: { type: string, format: uuid }
+                items:
+                  type: array
+                  items:
+                    type: object
+                    required: [productId, qtyPcs, exchangeProductId, exchangeQtyPcs]
+                    properties:
+                      productId: { type: string, format: uuid }
+                      qtyPcs: { type: integer, minimum: 1 }
+                      exchangeProductId: { type: string, format: uuid }
+                      exchangeQtyPcs: { type: integer, minimum: 1 }
+      responses:
+        "401": { description: Authentication required }
+        "201": { description: "Return request created"}
+  /returns/{id}/verify:
+    post:
+      operationId: api_post_returns_id_verify
+      summary: Central verifies a return request
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Return verified"}
+        "403": { description: "Central role required"}
+  /returns/{id}/exchange:
+    post:
+      operationId: api_post_returns_id_exchange
+      summary: Central executes the stored exchange item movements
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Return and replacement stock movements applied atomically"}
+        "403": { description: "Central role required"}
+  /dashboard/admin:
+    get:
+      operationId: api_get_dashboard_admin
+      summary: Branch Admin and Finance dashboard
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Branch-scoped pending operations and finalized sales"}
+        "403": { description: "Branch Admin role required"}
+  /notifications:
+    get:
+      operationId: api_get_notifications
+      summary: List notifications for the authenticated user
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: query, name: unread, schema: { type: boolean } }
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100 } }
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "User-scoped notifications with read state and deep link"}
+  /notifications/{id}/read:
+    post:
+      operationId: api_post_notifications_id_read
+      summary: Mark one own notification read
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: "Notification marked read"}
+        "404": { description: "Notification missing or outside user scope"}
+  /notifications/read-all:
+    post:
+      operationId: api_post_notifications_read_all
+      summary: Mark all own notifications read
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Own unread notifications marked read"}
+  /announcements:
+    get:
+      operationId: api_get_announcements
+      summary: List announcements matching role and branch scope
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: "Role-scoped announcements"}
+    post:
+      operationId: api_post_announcements
+      summary: Publish scoped announcement and create internal notifications
+      security: [{ bearerAuth: [] }]
+      responses:
+        "401": { description: Authentication required }
+        "201": { description: "Announcement published with notification fan-out"}
+  /system/settings/gps-validation-radius:
+    put:
+      operationId: api_put_system_settings_gps_validation_radius
+      summary: Configure the GPS validation radius in meters (Central only)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [radiusMeters]
+              properties:
+                radiusMeters: { type: number, exclusiveMinimum: 0 }
+      responses:
+        "200": { description: "Radius saved and audit event recorded"}
+        "403": { description: "Central role required"}
+  /system/backups:
+    get:
+      operationId: api_get_system_backups
+      summary: Backup records
+      security: [{ bearerAuth: [] }]
+    post:
+      operationId: source_createBackup
+      summary: Create backup
+      description: >-
+        Route registered by the canonical API handler `createBackup`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "202": { description: "Request accepted or queued" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /audit-logs:
+    get:
+      operationId: source_listAuditLogs
+      summary: List audit logs
+      description: >-
+        Route registered by the canonical API handler `listAuditLogs`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /auth/contexts:
+    get:
+      operationId: source_authContexts
+      summary: Auth contexts
+      description: >-
+        Route registered by the canonical API handler `authContexts`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /auth/sessions:
+    get:
+      operationId: source_listSessions
+      summary: List sessions
+      description: >-
+        Route registered by the canonical API handler `listSessions`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /branch-remittances/preview:
+    get:
+      operationId: source_branchRemittancePreview
+      summary: Branch remittance preview
+      description: >-
+        Route registered by the canonical API handler `branchRemittancePreview`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /branches/{id}/profile:
+    get:
+      operationId: source_getBranchProfile
+      summary: Get branch profile
+      description: >-
+        Route registered by the canonical API handler `getBranchProfile`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    put:
+      operationId: source_updateBranchProfile
+      summary: Update branch profile
+      description: >-
+        Route registered by the canonical API handler `updateBranchProfile`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","additionalProperties":false,"properties":{"displayName":{"type":["string","null"]},"settings":{"type":["object","null"],"additionalProperties":true}}}
+      responses:
+        "200": { description: "Updated resource returned by the handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /company:
+    get:
+      operationId: source_getCompany_get_company
+      summary: Get company
+      description: >-
+        Route registered by the canonical API handler `getCompany`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /company/profile:
+    get:
+      operationId: source_getCompany_get_company_profile
+      summary: Get company
+      description: >-
+        Route registered by the canonical API handler `getCompany`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    put:
+      operationId: source_updateCompany
+      summary: Update company
+      description: >-
+        Route registered by the canonical API handler `updateCompany`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type":"object","additionalProperties":false,"properties":{"legalName":{"type":["string","null"]},"tradeName":{"type":["string","null"]},"tagline":{"type":["string","null"]},"motto":{"type":["string","null"]},"npwp":{"type":["string","null"]},"address":{"type":["string","null"]},"phone":{"type":["string","null"]},"email":{"type":["string","null"]}}}
+      responses:
+        "200": { description: "Updated resource returned by the handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /customers:
+    get:
+      operationId: source_listCustomers
+      summary: List customers
+      description: >-
+        Route registered by the canonical API handler `listCustomers`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createCustomer
+      summary: Create customer
+      description: >-
+        Route registered by the canonical API handler `createCustomer`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"address":{"type":"string"},"latitude":{"type":"number"},"longitude":{"type":"number"},"name":{"type":"string"},"phone":{"type":"string"},"photoFileId":{"format":"uuid","type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /customers/map:
+    get:
+      operationId: source_customersMap
+      summary: Customers map
+      description: >-
+        Route registered by the canonical API handler `customersMap`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /customers/search:
+    get:
+      operationId: source_searchCustomers
+      summary: Search customers
+      description: >-
+        Route registered by the canonical API handler `searchCustomers`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /customers/{id}:
+    get:
+      operationId: source_getCustomer
+      summary: Get customer
+      description: >-
+        Route registered by the canonical API handler `getCustomer`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    patch:
+      operationId: source_updateCustomer
+      summary: Update customer
+      description: >-
+        Route registered by the canonical API handler `updateCustomer`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"address":{"type":["string","null"]},"latitude":{"type":["number","null"]},"longitude":{"type":["number","null"]},"name":{"type":["string","null"]},"phone":{"type":["string","null"]},"photoFileId":{"format":"uuid","type":["string","null"]}},"type":"object"}
+      responses:
+        "200": { description: "Updated resource returned by the handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /dashboard/partner:
+    get:
+      operationId: source_dashboardPartner
+      summary: Dashboard partner
+      description: >-
+        Route registered by the canonical API handler `dashboardPartner`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /distribution/requests:
+    get:
+      operationId: source_listDistRequests
+      summary: List dist requests
+      description: >-
+        Route registered by the canonical API handler `listDistRequests`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createDistRequest
+      summary: Create dist request
+      description: >-
+        Route registered by the canonical API handler `createDistRequest`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"items":{"items":{"additionalProperties":false,"properties":{"productId":{"format":"uuid","type":"string"},"qtyPcs":{"type":"integer"}},"type":"object"},"type":"array"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /employees:
+    get:
+      operationId: source_listEmployees
+      summary: List employees
+      description: >-
+        Route registered by the canonical API handler `listEmployees`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createEmployee
+      summary: Create employee
+      description: >-
+        Route registered by the canonical API handler `createEmployee`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"branchId":{"format":"uuid","type":"string"},"email":{"type":"string"},"employeeCode":{"type":"string"},"fullName":{"type":"string"},"password":{"type":"string"},"phone":{"type":"string"},"roleCode":{"type":"string"},"username":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /employees/{id}:
+    get:
+      operationId: source_getEmployee
+      summary: Get employee
+      description: >-
+        Route registered by the canonical API handler `getEmployee`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    patch:
+      operationId: source_updateEmployee
+      summary: Update employee
+      description: >-
+        Route registered by the canonical API handler `updateEmployee`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"employeeCode":{"type":["string","null"]},"fullName":{"type":["string","null"]}},"type":"object"}
+      responses:
+        "200": { description: "Updated resource returned by the handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /employees/{id}/history:
+    get:
+      operationId: source_employeeHistory
+      summary: Employee history
+      description: >-
+        Route registered by the canonical API handler `employeeHistory`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /expense-categories:
+    get:
+      operationId: source_listBiopCategories
+      summary: List biop categories
+      description: >-
+        Route registered by the canonical API handler `listBiopCategories`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createBiopCategory
+      summary: Create biop category
+      description: >-
+        Route registered by the canonical API handler `createBiopCategory`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"code":{"type":"string"},"name":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /expenses:
+    get:
+      operationId: source_listBiop
+      summary: List biop
+      description: >-
+        Route registered by the canonical API handler `listBiop`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createBiop
+      summary: Create biop
+      description: >-
+        Route registered by the canonical API handler `createBiop`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"amountIdr":{"type":"integer"},"categoryId":{"format":"uuid","type":"string"},"description":{"type":"string"},"expenseDate":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /goods-receipts:
+    get:
+      operationId: source_listGoodsReceipts
+      summary: List goods receipts
+      description: >-
+        Route registered by the canonical API handler `listGoodsReceipts`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createGoodsReceipt
+      summary: Create goods receipt
+      description: >-
+        Route registered by the canonical API handler `createGoodsReceipt`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"branchId":{"format":"uuid","type":["string","null"]},"items":{"items":{"additionalProperties":false,"properties":{"productId":{"format":"uuid","type":"string"},"qtyPcs":{"type":"integer"}},"type":"object"},"type":"array"},"supplierId":{"format":"uuid","type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /healthz:
+    get:
+      operationId: healthz
+      summary: Service liveness
+      security: []
+      servers: [{ url: / }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: API process is alive }
+  /inventory/balances:
+    get:
+      operationId: source_listBalances
+      summary: List balances
+      description: >-
+        Route registered by the canonical API handler `listBalances`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /inventory/import-template:
+    get:
+      operationId: source_inventoryImportTemplate_get_inventory_import_template
+      summary: Inventory import template
+      description: >-
+        Route registered by the canonical API handler `inventoryImportTemplate`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+  /inventory/imports/import-template:
+    get:
+      operationId: source_inventoryImportTemplate_get_inventory_imports_import_template
+      summary: Inventory import template
+      description: >-
+        Route registered by the canonical API handler `inventoryImportTemplate`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+  /inventory/movements:
+    get:
+      operationId: source_listMovements
+      summary: List movements
+      description: >-
+        Route registered by the canonical API handler `listMovements`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /notifications/push-status:
+    get:
+      operationId: source_pushStatus
+      summary: Push status
+      description: >-
+        Route registered by the canonical API handler `pushStatus`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+  /partner-accounts:
+    get:
+      operationId: source_listPartnerAccounts
+      summary: List partner accounts
+      description: >-
+        Route registered by the canonical API handler `listPartnerAccounts`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_activatePartnerAccount
+      summary: Activate partner account
+      description: >-
+        Route registered by the canonical API handler `activatePartnerAccount`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"customerId":{"format":"uuid","type":"string"},"email":{"type":"string"},"temporaryPassword":{"type":"string"},"username":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /partner-orders:
+    get:
+      operationId: source_listPartnerOrders
+      summary: List partner orders
+      description: >-
+        Route registered by the canonical API handler `listPartnerOrders`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createPartnerOrder
+      summary: Create partner order
+      description: >-
+        Route registered by the canonical API handler `createPartnerOrder`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"items":{"items":{"additionalProperties":false,"properties":{"productId":{"format":"uuid","type":"string"},"qtyPcs":{"type":"integer"}},"type":"object"},"type":"array"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /partner-orders/{id}:
+    get:
+      operationId: source_getPartnerOrder
+      summary: Get partner order
+      description: >-
+        Route registered by the canonical API handler `getPartnerOrder`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /products/brands:
+    get:
+      operationId: source_listBrands
+      summary: List brands
+      description: >-
+        Route registered by the canonical API handler `listBrands`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createBrand
+      summary: Create brand
+      description: >-
+        Route registered by the canonical API handler `createBrand`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"name":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /products/categories:
+    get:
+      operationId: source_listCategories
+      summary: List categories
+      description: >-
+        Route registered by the canonical API handler `listCategories`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createCategory
+      summary: Create category
+      description: >-
+        Route registered by the canonical API handler `createCategory`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"name":{"type":"string"},"parentId":{"format":"uuid","type":["string","null"]}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /products/search:
+    get:
+      operationId: source_searchProducts
+      summary: Search products
+      description: >-
+        Route registered by the canonical API handler `searchProducts`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /readyz:
+    get:
+      operationId: readyz
+      summary: Service readiness
+      security: []
+      servers: [{ url: / }]
+      responses:
+        "401": { description: Authentication required }
+        "200": { description: API and database are ready }
+        "503": { description: Database is unavailable }
+  /reports/sales:
+    get:
+      operationId: source_reportSales
+      summary: Report sales
+      description: >-
+        Route registered by the canonical API handler `reportSales`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /returns/history:
+    get:
+      operationId: source_listReturns
+      summary: List returns
+      description: >-
+        Route registered by the canonical API handler `listReturns`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /roles:
+    get:
+      operationId: source_listRoles
+      summary: List roles
+      description: >-
+        Route registered by the canonical API handler `listRoles`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /roles/permissions:
+    get:
+      operationId: source_listPermissions
+      summary: List permissions
+      description: >-
+        Route registered by the canonical API handler `listPermissions`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /sales-routes:
+    get:
+      operationId: source_listRoutes
+      summary: List routes
+      description: >-
+        Route registered by the canonical API handler `listRoutes`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createRoute
+      summary: Create route
+      description: >-
+        Route registered by the canonical API handler `createRoute`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"customerIds":{"items":{"format":"uuid","type":"string"},"type":"array"},"routeDate":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /sales-routes/{id}:
+    get:
+      operationId: source_getRoute
+      summary: Get route
+      description: >-
+        Route registered by the canonical API handler `getRoute`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /sales-verifications/pending:
+    get:
+      operationId: source_pendingVerifications
+      summary: Pending verifications
+      description: >-
+        Route registered by the canonical API handler `pendingVerifications`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /stock-opnames:
+    get:
+      operationId: source_listOpnames
+      summary: List opnames
+      description: >-
+        Route registered by the canonical API handler `listOpnames`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createOpname
+      summary: Create opname
+      description: >-
+        Route registered by the canonical API handler `createOpname`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"items":{"items":{"additionalProperties":false,"properties":{"manifestCarryQtyPcs":{"type":"integer"},"physicalQtyPcs":{"type":"integer"},"productId":{"format":"uuid","type":"string"}},"type":"object"},"type":"array"},"opnameDate":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /suppliers:
+    get:
+      operationId: source_listSuppliers
+      summary: List suppliers
+      description: >-
+        Route registered by the canonical API handler `listSuppliers`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+    post:
+      operationId: source_createSupplier
+      summary: Create supplier
+      description: >-
+        Route registered by the canonical API handler `createSupplier`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"code":{"type":"string"},"name":{"type":"string"},"phone":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /system/metrics:
+    get:
+      operationId: source_systemMetrics
+      summary: System metrics
+      description: >-
+        Route registered by the canonical API handler `systemMetrics`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+  /system/settings:
+    get:
+      operationId: source_getSettings
+      summary: Get settings
+      description: >-
+        Route registered by the canonical API handler `getSettings`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+  /system/status:
+    get:
+      operationId: source_systemStatus
+      summary: System status
+      description: >-
+        Route registered by the canonical API handler `systemStatus`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+  /auth/context:
+    post:
+      operationId: source_authSetContext
+      summary: Auth set context
+      description: >-
+        Route registered by the canonical API handler `authSetContext`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"branchId":{"format":"uuid","type":["string","null"]},"roleCode":{"type":"string"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /auth/logout:
+    post:
+      operationId: source_logout
+      summary: Logout
+      description: >-
+        Route registered by the canonical API handler `logout`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "204": { description: "Action completed with no response body" }
+        "401": { description: "Authentication required" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /auth/password/change:
+    post:
+      operationId: source_changeOwnPassword
+      summary: Change own password
+      description: >-
+        Route registered by the canonical API handler `changeOwnPassword`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"currentPassword":{"type":"string"},"newPassword":{"type":"string"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /branches/{id}/activate:
+    post:
+      operationId: source_setBranchActive_branches_id_activate
+      summary: Set branch active
+      description: >-
+        Route registered by the canonical API handler `setBranchActive`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /branches/{id}/deactivate:
+    post:
+      operationId: source_setBranchActive_branches_id_deactivate
+      summary: Set branch active
+      description: >-
+        Route registered by the canonical API handler `setBranchActive`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /customers/{id}/activate:
+    post:
+      operationId: source_setCustomerActive_customers_id_activate
+      summary: Set customer active
+      description: >-
+        Route registered by the canonical API handler `setCustomerActive`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /customers/{id}/deactivate:
+    post:
+      operationId: source_setCustomerActive_customers_id_deactivate
+      summary: Set customer active
+      description: >-
+        Route registered by the canonical API handler `setCustomerActive`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /daily-closings/finalize:
+    post:
+      operationId: source_closingFinalize
+      summary: Closing finalize
+      description: >-
+        Route registered by the canonical API handler `closingFinalize`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"closingDate":{"type":"string"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /daily-closings/preview:
+    post:
+      operationId: source_closingPreview
+      summary: Closing preview
+      description: >-
+        Route registered by the canonical API handler `closingPreview`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"closingDate":{"type":"string"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /distribution/shipments/dispatch:
+    post:
+      operationId: source_dispatchShipment
+      summary: Dispatch shipment
+      description: >-
+        Route registered by the canonical API handler `dispatchShipment`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"items":{"items":{"additionalProperties":false,"properties":{"productId":{"format":"uuid","type":"string"},"qtyPcs":{"type":"integer"}},"type":"object"},"type":"array"},"requestId":{"format":"uuid","type":["string","null"]}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /distribution/shipments/{id}/receive:
+    post:
+      operationId: source_receiveShipment
+      summary: Receive shipment
+      description: >-
+        Route registered by the canonical API handler `receiveShipment`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /employees/{id}/activate:
+    post:
+      operationId: source_setEmployeeActive_employees_id_activate
+      summary: Set employee active
+      description: >-
+        Route registered by the canonical API handler `setEmployeeActive`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /employees/{id}/deactivate:
+    post:
+      operationId: source_setEmployeeActive_employees_id_deactivate
+      summary: Set employee active
+      description: >-
+        Route registered by the canonical API handler `setEmployeeActive`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /employees/{id}/password-reset:
+    post:
+      operationId: source_resetEmployeePassword
+      summary: Reset employee password
+      description: >-
+        Route registered by the canonical API handler `resetEmployeePassword`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"temporaryPassword":{"type":"string"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /employees/{id}/roles:
+    post:
+      operationId: source_assignEmployeeRole
+      summary: Assign employee role
+      description: >-
+        Route registered by the canonical API handler `assignEmployeeRole`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"roleCode":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /employees/{id}/transfer:
+    post:
+      operationId: source_transferEmployee
+      summary: Transfer employee
+      description: >-
+        Route registered by the canonical API handler `transferEmployee`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"branchId":{"format":"uuid","type":"string"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "422": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /expenses/{id}/verify:
+    post:
+      operationId: source_verifyBiop
+      summary: Verify biop
+      description: >-
+        Route registered by the canonical API handler `verifyBiop`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /files/upload:
+    post:
+      operationId: source_uploadFile
+      summary: Upload file
+      description: >-
+        Route registered by the canonical API handler `uploadFile`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /goods-receipts/{id}/confirm:
+    post:
+      operationId: source_confirmGoodsReceipt
+      summary: Confirm goods receipt
+      description: >-
+        Route registered by the canonical API handler `confirmGoodsReceipt`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /inventory/imports/confirm:
+    post:
+      operationId: source_inventoryImportConfirm
+      summary: Inventory import confirm
+      description: >-
+        Route registered by the canonical API handler `inventoryImportConfirm`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /inventory/imports/preview:
+    post:
+      operationId: source_inventoryImportPreview
+      summary: Inventory import preview
+      description: >-
+        Route registered by the canonical API handler `inventoryImportPreview`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /inventory/opening-stock:
+    post:
+      operationId: source_openingStock
+      summary: Opening stock
+      description: >-
+        Route registered by the canonical API handler `openingStock`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"branchId":{"format":"uuid","type":"string"},"items":{"items":{"additionalProperties":false,"properties":{"productId":{"format":"uuid","type":"string"},"qtyPcs":{"type":"integer"}},"type":"object"},"type":"array"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /partner-orders/{id}/assign:
+    post:
+      operationId: source_assignPartnerOrder
+      summary: Assign partner order
+      description: >-
+        Route registered by the canonical API handler `assignPartnerOrder`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"employeeId":{"format":"uuid","type":"string"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /partner-orders/{id}/claim:
+    post:
+      operationId: source_claimPartnerOrder
+      summary: Claim partner order
+      description: >-
+        Route registered by the canonical API handler `claimPartnerOrder`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /partner-orders/{id}/realize:
+    post:
+      operationId: source_realizePartnerOrder
+      summary: Realize partner order
+      description: >-
+        Route registered by the canonical API handler `realizePartnerOrder`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"payments":{"items":{"additionalProperties":false,"properties":{"amount":{"type":"integer"},"attachmentFileId":{"format":"uuid","type":["string","null"]},"method":{"type":"string"}},"type":"object"},"type":"array"}},"type":"object"}
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /sales-routes/{id}/complete:
+    post:
+      operationId: source_completeRoute
+      summary: Complete route
+      description: >-
+        Route registered by the canonical API handler `completeRoute`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /sales-routes/{id}/start:
+    post:
+      operationId: source_startRoute
+      summary: Start route
+      description: >-
+        Route registered by the canonical API handler `startRoute`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "403": { description: "Handler-specific client error" }
+        "404": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /sales-transactions/{id}/verify:
+    post:
+      operationId: source_verifyTransactionByID
+      summary: Verify transaction by i d
+      description: >-
+        Route registered by the canonical API handler `verifyTransactionByID`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /sales-verifications/{id}/verify:
+    post:
+      operationId: source_verifyTransaction
+      summary: Verify transaction
+      description: >-
+        Route registered by the canonical API handler `verifyTransaction`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "403": { description: "Handler-specific client error" }
+        "409": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /stock-adjustments:
+    post:
+      operationId: source_createAdjustment
+      summary: Create adjustment
+      description: >-
+        Route registered by the canonical API handler `createAdjustment`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"additionalProperties":false,"properties":{"adjustmentType":{"type":"string"},"productId":{"format":"uuid","type":"string"},"qtyPcs":{"type":"integer"},"reason":{"type":"string"}},"type":"object"}
+      responses:
+        "201": { description: "Resource created" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /stock-adjustments/{id}/confirm:
+    post:
+      operationId: source_confirmAdjustment
+      summary: Confirm adjustment
+      description: >-
+        Route registered by the canonical API handler `confirmAdjustment`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /stock-opnames/{id}/confirm:
+    post:
+      operationId: source_confirmOpname
+      summary: Confirm opname
+      description: >-
+        Route registered by the canonical API handler `confirmOpname`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /stock-opnames/{id}/submit:
+    post:
+      operationId: source_submitOpname
+      summary: Submit opname
+      description: >-
+        Route registered by the canonical API handler `submitOpname`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "409": { description: "Handler-specific client error" }
+        "5XX": { description: "Handler or dependency error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+  /system/backups/{id}/verify:
+    post:
+      operationId: source_verifyBackup
+      summary: Verify backup
+      description: >-
+        Route registered by the canonical API handler `verifyBackup`. Request and response fields are
+        governed by the handler implementation; this operation is included to keep route coverage complete.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Successful response from the canonical handler" }
+        "401": { description: "Authentication required" }
+        "400": { description: "Handler-specific client error" }
+        "4XX": { description: "Handler validation, authorization, or state error" }
+components:
+  schemas:
+    SalesTransactionCreate:
+      type: object
+      required: [customerId, items, payments]
+      properties:
+        customerId: { type: string, format: uuid }
+        manifestId: { type: [string, 'null'], format: uuid }
+        transactionType: { type: string, enum: [canvassing, taking_order, mitra_realization] }
+        items:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [productId, qtyPcs]
+            properties:
+              productId: { type: string, format: uuid }
+              qtyPcs: { type: integer, minimum: 0 }
+              qtyCartons: { type: integer, minimum: 0 }
+        payments:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [method, amount]
+            properties:
+              method: { type: string, enum: [cash, bank_transfer] }
+              amount: { type: integer, minimum: 1 }
+              attachmentFileId: { type: [string, 'null'], format: uuid }
+    SalesTransactionCreateEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [id]
+          properties:
+            id: { type: string, format: uuid }
+            transactionNumber: { type: string }
+            subtotal: { type: integer, minimum: 0 }
+            deduplicated: { type: boolean }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    SalesTransactionSummary:
+      type: object
+      required: [id, transactionNumber, status, subtotal, transactionAt]
+      properties:
+        id: { type: string, format: uuid }
+        transactionNumber: { type: string }
+        status: { type: string }
+        subtotal: { type: integer, minimum: 0 }
+        transactionAt: { type: string, format: date-time }
+    SalesTransactionDetail:
+      type: object
+      required: [id, transactionNumber, status, subtotal, items, payments]
+      properties:
+        id: { type: string, format: uuid }
+        transactionNumber: { type: string }
+        status: { type: string }
+        subtotal: { type: integer, minimum: 0 }
+        items:
+          type: array
+          items:
+            type: object
+            required: [productId, sku, productName, qtyPcs, unitPricePcs, lineTotal]
+            properties:
+              productId: { type: string, format: uuid }
+              sku: { type: string }
+              productName: { type: string }
+              qtyPcs: { type: integer, minimum: 0 }
+              unitPricePcs: { type: integer, minimum: 0 }
+              lineTotal: { type: integer, minimum: 0 }
+        payments:
+          type: array
+          items:
+            type: object
+            required: [id, method, amount, attachmentFileId, paidAt]
+            properties:
+              id: { type: string, format: uuid }
+              method: { type: string, enum: [cash, bank_transfer] }
+              amount: { type: integer, minimum: 0 }
+              attachmentFileId: { type: [string, 'null'], format: uuid }
+              paidAt: { type: string, format: date-time }
+    FinalTransactionCorrectionResult:
+      type: object
+      required: [status, subtotal, originalTransactionDate, feeAdjustments]
+      properties:
+        status: { type: string, const: corrected }
+        subtotal: { type: integer, minimum: 0 }
+        originalTransactionDate: { type: string, format: date }
+        feeAdjustments:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            type: object
+            required: [scope, employeeId, beforeIdr, correctedIdr, deltaIdr, policyVersionId]
+            properties:
+              scope: { type: string, enum: [SALES, BRANCH] }
+              employeeId: { type: [string, 'null'], format: uuid }
+              beforeIdr: { type: integer }
+              correctedIdr: { type: integer }
+              deltaIdr: { type: integer }
+              policyVersionId: { type: [string, 'null'], format: uuid }
+    APIError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: {}
+    UUIDResultEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [id]
+          properties:
+            id: { type: string, format: uuid }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    Product:
+      type: object
+      required: [id, sku, name, pcsPerCarton, isActive, brandId, brand, categoryId, category, barcode, pricePcs, priceCarton, photoFileId, displayUnit]
+      properties:
+        id: { type: string, format: uuid }
+        sku: { type: string }
+        name: { type: string }
+        pcsPerCarton: { type: integer, minimum: 1 }
+        isActive: { type: boolean }
+        brandId: { type: [string, 'null'], format: uuid }
+        brand: { type: [string, 'null'] }
+        categoryId: { type: [string, 'null'], format: uuid }
+        category: { type: [string, 'null'] }
+        barcode: { type: [string, 'null'] }
+        pricePcs: { type: [integer, 'null'], minimum: 1 }
+        priceCarton: { type: [integer, 'null'], minimum: 1 }
+        photoFileId: { type: [string, 'null'], format: uuid }
+        displayUnit:
+          type: object
+          required: [cartons, pcs]
+          properties:
+            cartons: { type: integer, minimum: 0 }
+            pcs: { type: integer, minimum: 0 }
+    ProductDetail:
+      type: object
+      required: [id, sku, name, pcsPerCarton, isActive, brandId, categoryId, barcode]
+      properties:
+        id: { type: string, format: uuid }
+        sku: { type: string }
+        name: { type: string }
+        pcsPerCarton: { type: integer, minimum: 1 }
+        isActive: { type: boolean }
+        brandId: { type: [string, 'null'], format: uuid }
+        categoryId: { type: [string, 'null'], format: uuid }
+        barcode: { type: [string, 'null'] }
+    ProductListEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/Product' } }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    ProductDetailEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: '#/components/schemas/ProductDetail' }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    PricingCatalogItem:
+      type: object
+      required: [id, sku, name, pcsPerCarton, pricePcs, priceCarton, effectiveAt, photoFileId]
+      properties:
+        id: { type: string, format: uuid }
+        sku: { type: string }
+        name: { type: string }
+        pcsPerCarton: { type: integer, minimum: 1 }
+        pricePcs: { type: integer, minimum: 1 }
+        priceCarton: { type: integer, minimum: 1 }
+        effectiveAt: { type: string, format: date-time }
+        photoFileId: { type: [string, 'null'], format: uuid }
+    PricingCatalogEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/PricingCatalogItem' } }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    PriceVersion:
+      type: object
+      required: [id, versionCode, effectiveAt, createdAt, pricePcs, priceCarton, pcsPerCarton]
+      properties:
+        id: { type: string, format: uuid }
+        versionCode: { type: string }
+        effectiveAt: { type: string, format: date-time }
+        createdAt: { type: string, format: date-time }
+        pricePcs: { type: integer, minimum: 1 }
+        priceCarton: { type: integer, minimum: 1 }
+        pcsPerCarton: { type: integer, minimum: 1 }
+    PriceHistoryEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { type: array, maxItems: 200, items: { $ref: '#/components/schemas/PriceVersion' } }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    ProductPhoto:
+      type: object
+      required: [id, fileId, sortOrder, mimeType, sizeBytes, downloadUrl]
+      properties:
+        id: { type: string, format: uuid }
+        fileId: { type: string, format: uuid }
+        sortOrder: { type: integer, minimum: 0 }
+        mimeType: { type: [string, 'null'] }
+        sizeBytes: { type: [integer, 'null'], minimum: 0 }
+        sha256: { type: [string, 'null'], pattern: '^[0-9a-f]{64}$', description: "Content hash of the stored media; null only for rows written before migration 00019" }
+        downloadUrl: { type: string }
+    ProductPhotoListEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/ProductPhoto' } }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    ProductPhotoMutationEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [id, fileId, sortOrder]
+          properties:
+            id: { type: string, format: uuid }
+            fileId: { type: string, format: uuid }
+            sortOrder: { type: integer, minimum: 0 }
+            deduplicated: { type: boolean, description: "True when the posted bytes already matched a photo linked to this product, so no new media was created" }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    ProductPhotoRemovedEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [removed, fileId]
+          properties:
+            removed: { type: boolean, const: true }
+            fileId: { type: string, format: uuid }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    SyncBootstrapProduct:
+      type: object
+      required: [id, sku, name, pcsPerCarton, pricePcs, priceCarton]
+      properties:
+        id: { type: string, format: uuid }
+        sku: { type: string }
+        name: { type: string }
+        pcsPerCarton: { type: integer, minimum: 1 }
+        pricePcs: { type: integer, minimum: 1 }
+        priceCarton: { type: integer, minimum: 1 }
+    SyncBootstrapCustomer:
+      type: object
+      required: [id, name, phone, address]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        phone: { type: string }
+        address: { type: string }
+    SyncExpenseCategory:
+      type: object
+      required: [id, code, name]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        name: { type: string }
+    SyncBootstrapEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [products, customers, expenseCategories, serverTime]
+          properties:
+            products: { type: array, items: { $ref: '#/components/schemas/SyncBootstrapProduct' } }
+            customers: { type: array, items: { $ref: '#/components/schemas/SyncBootstrapCustomer' } }
+            expenseCategories: { type: array, items: { $ref: '#/components/schemas/SyncExpenseCategory' } }
+            serverTime: { type: string, format: date-time }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    SyncChange:
+      type: object
+      required: [id, entityType, idempotencyKey, payload, status, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        entityType: { type: string }
+        idempotencyKey: { type: string }
+        payload: { type: object, additionalProperties: true }
+        status: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    SyncChangesEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [changes, serverTime]
+          properties:
+            changes: { type: array, maxItems: 200, items: { $ref: '#/components/schemas/SyncChange' } }
+            serverTime: { type: string, format: date-time }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    SyncPushEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [status]
+          properties:
+            status: { type: string, enum: [already_queued, pending, applied, conflict, late_after_closing] }
+            result: { type: [object, 'null'], additionalProperties: true }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    SyncConflict:
+      type: object
+      required: [id, deviceId, outboxId, entityType, clientPayload, serverPayload, status, resolvedAt, resolvedBy]
+      properties:
+        id: { type: string, format: uuid }
+        deviceId: { type: string, format: uuid }
+        outboxId: { type: [string, 'null'], format: uuid }
+        entityType: { type: string }
+        clientPayload: { type: object, additionalProperties: true }
+        serverPayload: { type: object, additionalProperties: true }
+        status: { type: string }
+        resolvedAt: { type: [string, 'null'], format: date-time }
+        resolvedBy: { type: [string, 'null'], format: uuid }
+    SyncConflictListEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { type: array, maxItems: 200, items: { $ref: '#/components/schemas/SyncConflict' } }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    SyncConflictResolutionEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [status, syncStatus, result]
+          properties:
+            status: { type: string, const: resolved }
+            syncStatus: { type: string, const: applied }
+            result: { type: object, additionalProperties: true }
+        meta: { type: object, additionalProperties: true }
+        error: { $ref: '#/components/schemas/APIError' }
+    DashboardMonthlyPoint:
+      type: object
+      required: [period, salesIdr, salesPCS]
+      properties:
+        period: { type: string, pattern: '^\\d{4}-\\d{2}$' }
+        salesIdr: { type: integer, minimum: 0 }
+        salesPCS: { type: integer, minimum: 0 }
+    Coordinate:
+      type: object
+      required: [longitude, latitude]
+      properties:
+        longitude: { type: number, minimum: -180, maximum: 180 }
+        latitude: { type: number, minimum: -90, maximum: 90 }
+    RoutingRequest:
+      type: object
+      required: [profile, coordinates]
+      properties:
+        profile: { type: string, enum: [car, motorcycle] }
+        coordinates:
+          type: array
+          minItems: 2
+          maxItems: 100
+          items: { $ref: '#/components/schemas/Coordinate' }
+    RouteTemplateCreate:
+      type: object
+      required: [name, daysOfWeek, customerIds]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        daysOfWeek:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: { type: integer, minimum: 1, maximum: 7 }
+        customerIds:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: { type: string, format: uuid }
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

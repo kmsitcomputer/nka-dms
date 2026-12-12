@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-144",
+  "scope": "Current installed iOS simulator app display metadata only",
+  "simulator": "iPhone 17 Pro / iOS 26.5",
+  "installed_app_bundle": "NKADMS.app (current-source local Release simulator install; build evidence linked below)",
+  "installed_app_binary_sha256": "683620788ad69e0ddc95be790d8aa5ed2f994c894d9f6f012307531dbfe394fb",
+  "verified_plist": {
+    "CFBundleDisplayName": "Niaga Kita",
+    "CFBundleIdentifier": "com.niaga.kitaabadi.dms"
+  },
+  "source_config": {
+    "display_name": "Niaga Kita",
+    "technical_slug": "nka-dms",
+    "bundle_identifier": "com.niaga.kitaabadi.dms",
+    "android_application_id": "com.niaga.kitaabadi.dms"
+  },
+  "source_config_file": "apps/mobile/app.config.ts",
+  "prior_build_evidence": "evidence/imp011/cp134-ios-current-runtime/ios-current-source-build-launch-20261212.json",
+  "result": "PASS for iOS simulator display-name metadata and preserved bundle identity only.",
+  "limit": "Does not prove physical-device install, Apple distribution signing, App Store metadata submission, fresh login, SecureStore entitlement, or role workflows. CP-144 remains PARTIAL because this Mac has no valid Apple signing identity."
+}

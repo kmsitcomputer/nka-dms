@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "isolated API and disposable DB cloned from local DEV canonical database",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "warehouse first login with owner-set password",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "forced-password gate blocks auth context before change",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "forced password change succeeds",
+      "status": 200,
+      "statusValue": "ok",
+      "result": "PASS"
+    },
+    {
+      "check": "warehouse role context after forced password change",
+      "status": 200,
+      "roleCode": "WAREHOUSE",
+      "hasBranch": true,
+      "result": "PASS"
+    },
+    {
+      "check": "warehouse product catalog read",
+      "status": 200,
+      "rowCount": 26,
+      "result": "PASS"
+    },
+    {
+      "check": "warehouse cannot create central product master",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "check": "warehouse stock adjustment write on its branch in disposable clone",
+      "status": 201,
+      "errorCode": null,
+      "result": "PASS"
+    },
+    {
+      "check": "warehouse confirms own-branch adjustment in disposable clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "warehouse new password persists in disposable clone",
+      "status": 200,
+      "result": "PASS"
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "result": "PASS"
+}

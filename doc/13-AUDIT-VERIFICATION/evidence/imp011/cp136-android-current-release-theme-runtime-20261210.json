@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-136",
+  "platform": "Android",
+  "result": "PASS for dark-mode toggle and persistence on tested Sales dashboard/account screens; checkpoint remains PARTIAL",
+  "device": {
+    "avd": "Medium_Phone_API_37.0",
+    "adbSerial": "emulator-5556",
+    "apiLevel": 37,
+    "mode": "read-only AVD overlay; emulator stopped after test"
+  },
+  "app": {
+    "package": "com.niaga.kitaabadi.dms",
+    "versionName": "0.1.0",
+    "artifact": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "sha256": "f0f103ea31d8d2fc370066e108e158c699549ee96e2ad1e73a10ab6a9856cda6",
+    "apiBase": "http://10.0.2.2:19080",
+    "role": "SALES / Sales Uji / TST1"
+  },
+  "steps": [
+    "Installed current Release APK; installed base.apk matched the artifact hash.",
+    "Authenticated to canonical DEV API and opened Account & Sync.",
+    "Enabled dark mode and observed the dark palette and checked preference control.",
+    "Force-stopped and relaunched the application; preference remained enabled and Sales dashboard rendered dark.",
+    "Dashboard map rendered dark tiles and the DEV customer marker."
+  ],
+  "evidence": [
+    {"path": "evidence/imp011/cp136-android-secondary-current-dark-account-20261210.png"},
+    {"path": "evidence/imp011/cp136-android-secondary-current-dark-persisted-20261210.png"},
+    {"path": "evidence/imp011/cp136-android-secondary-current-dark-dashboard-20261210.png"}
+  ],
+  "businessMutations": 0,
+  "limitations": [
+    "Only Account & Sync and Sales dashboard/map were visually verified.",
+    "iOS Simulator theme toggle/persistence and full-screen cross-platform dark-mode parity remain unverified.",
+    "This evidence does not close CP-136."
+  ]
+}

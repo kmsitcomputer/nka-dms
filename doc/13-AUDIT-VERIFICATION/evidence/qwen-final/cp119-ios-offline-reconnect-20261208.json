@@ -1,0 +1,24 @@
+{
+  "checkpoint": "CP-119",
+  "date": "2026-12-08",
+  "platform": "iOS Simulator — iPhone 17 Pro",
+  "environment": "NKA-DMS DEV only; Release-configured simulator build pointed to isolated local proxy on 127.0.0.1:19081 forwarding to DEV API 127.0.0.1:19080",
+  "scenario": [
+    "Authenticated Sales account and loaded the customer registration form with simulator GPS.",
+    "Selected an isolated QA photo from the native iOS photo picker.",
+    "Forced only the photo upload request to fail at the local test proxy while other API requests continued to DEV.",
+    "Saved a new uniquely named QA customer; the app showed its offline outbox confirmation.",
+    "SQLite showed a customer pending in local outbox with latitude, longitude, photo URI and idempotency key.",
+    "Restored the upload route; manually synchronized. Upload returned 201, device registration returned 200, initial push required device registration (403), retry push returned 202, and changes returned 200.",
+    "SQLite then showed the same customer as synced/server applied. Authenticated DEV API readback found the customer and linked photo; photo download returned image/jpeg (24,129 bytes), SHA-256 bc1cc211e4afa7ea0f28557cc52c8d54964fd37f49795ef77960a0703f29dd45.",
+    "Removed only the exact QA customer, linked media row/blob, applied sync outbox row, matching audit row, and local outbox row after checking related customer tables, conflicts, and product photo references had zero references. Post-cleanup counts for those exact DEV IDs and local idempotency key are zero."
+  ],
+  "qa_customer_id": "83406f9b-5c5d-4446-ae2b-bd083f63ffb0",
+  "qa_file_id": "f88c16ba-9489-48ee-b2dc-717be4d489da",
+  "qa_server_sync_outbox_id": "e11728a3-0f7b-4f94-ad23-46e89e63be05",
+  "qa_audit_id": "d752544d-10ba-40c7-856a-63488c05fa6b",
+  "qa_idempotency_key": "customer-1796687101539",
+  "cleanup": "Exact QA fixture and linked DEV media removed; local outbox row removed; no unrelated data touched.",
+  "screenshot": "sync-applied-cleaned.png",
+  "result": "iOS offline customer photo save/reconnect/sync path verified. CP-119 remains PARTIAL pending the remaining CP-level platform and lifecycle coverage; this run alone is not acceptance of the entire checkpoint."
+}

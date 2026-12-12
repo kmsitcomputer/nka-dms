@@ -1,0 +1,50 @@
+{
+  "checkpoint": "CP-025",
+  "recordedAt": "2026-12-07 Asia/Jakarta",
+  "simulator": "iPhone 17 Pro FA929BE3-3453-492E-8634-B5C2FF6A7288",
+  "sourceChange": "apps/mobile/app/product-management.tsx accessibility labels and modal/tree scoping",
+  "arm64Build": {
+    "result": "BUILD SUCCEEDED",
+    "architecture": "arm64",
+    "binarySha256": "8acdd7fb5dc9ae78baa0b025bf777d8e837624772d88c16b75819bcdc5d96b47",
+    "bundleSha256": "8a9248aed6ef7ed5d89bbb36bfd66fed205c18b359872451a8d19218a32d4b81",
+    "runtimeInstall": "Failed: host simulator requires x86_64; CoreSimulator reported no matching architecture. No runtime or acceptance is claimed."
+  },
+  "x86_64Build": {
+    "commandLog": "/tmp/nka-cp025-ios-x86_64-jobs8-20261207.log",
+    "result": "BUILD SUCCEEDED",
+    "architecture": "x86_64",
+    "binarySha256": "cdd74987c92cdc2a828aefa2010c5b6a9c3a7ad0a4b16e30201c631bdbb3b134",
+    "bundleSha256": "7cf526890faf449f11bb71d66390f1b9561f62b8c35ed755e710f5a0cbb01e7f"
+  },
+  "qaData": "A temporary inactive QA product was created through the DEV API for the scheduled-price UI attempt. After exact-SKU identity check and zero operational-reference preflight across stock, sales item, manifest, distribution, receipt, partner order, return and adjustment tables, the product, INIT price row and price version were deleted. Postcondition counts are all zero. No price submission or business transaction occurred.",
+  "checkpointStatus": "PARTIAL; the iOS scheduled-price submit was not completed. UI automation input appended 26000 to the existing 24000 and displayed 2400026000; save was not tapped. No incorrect price was written. Fixture was then removed.",
+  "runtime": {
+    "simulator": "iPhone 17 Pro FA929BE3-3453-492E-8634-B5C2FF6A7288",
+    "installation": "succeeded",
+    "launch": "succeeded, pid 17081 then 17848 on relaunch",
+    "launchScreenshot": "ios-cp025-x86_64-launch-20261207.png",
+    "afterApiRecoveryScreenshot": "ios-cp025-x86_64-api-live-20261207.png",
+    "initialFinding": "App displayed Network request failed because the isolated NKA DEV Compose project was stopped; it was not an application-form defect."
+  },
+  "devApi": {
+    "action": "Rebuilt only NKA DEV API image from current source, then started NKA DEV postgres, redis, migrate and api services only. Other Compose projects were not touched.",
+    "image": "sha256:e98c175934baeb740dc2011df1a605cdba08cf5eb3e983ae1a77705c8d8a8372",
+    "containerBinarySha256": "61e2db2c939f8fec98cf3660f1b44ed5b12826ab0e5169d13a99e2e6a9f87d54",
+    "readyz": "HTTP 200 at http://127.0.0.1:19080/readyz; /app/nka-api SHA-256 61e2db2c939f8fec98cf3660f1b44ed5b12826ab0e5169d13a99e2e6a9f87d54",
+    "migrations": "no migrations to run; DEV schema version 20",
+    "vhost": "HTTPS nkadms.kmsit.localhost HTTP 200 after rebuilding/recreating the NKA Web container. Served JavaScript SHA-256 matches the built image asset. Product API proxy returns JSON 401 without bearer token, as expected."
+  },
+  "automation": {
+    "status": "XCUITest driver 13.8.6 installed into isolated /tmp; Appium 4.0.2 ran on 127.0.0.1:4725 for only simulator FA929BE3-3453-492E-8634-B5C2FF6A7288. The form opened and displayed schedule control. Input appended instead of replacing the existing carton price, so no save was attempted. Appium session/server were stopped after fixture cleanup; simulator was shut down and its Library/Caches cleared."
+  },
+  "devWeb": {
+    "build": "Dockerfile.web now installs python3 and copies scripts/ before npm ci, fixing the two observed build failures. Vite production build passed (2253 modules).",
+    "image": "sha256:0de8ee40442f8c893b7a9a0f01db7a1db7d15a536d84519e9a180d5a9df62471",
+    "vhost": "HTTPS nkadms.kmsit.localhost HTTP 200",
+    "servedJs": "assets/index-C81IS423.js",
+    "sha256": "bdd392553e8c4f97a66ee92dcf2b2db61517f0fbe932a626d3468da2f35e4624",
+    "imageAssetSha256": "bdd392553e8c4f97a66ee92dcf2b2db61517f0fbe932a626d3468da2f35e4624",
+    "apiProxy": "GET /api/v1/products without auth returns JSON 401 UNAUTHORIZED; expected backend reachability/authorization behavior."
+  }
+}

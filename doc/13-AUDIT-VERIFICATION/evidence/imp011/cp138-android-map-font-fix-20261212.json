@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-12",
+  "checkpoint": "CP-138 / Android map rendering",
+  "environment": "NKA-CP022-Isolated-20261206; Android API 37 x86_64; DEV API through 10.0.2.2:19080",
+  "source": {
+    "file": "apps/mobile/src/dashboard/MobileDashboard.tsx",
+    "sha256": "706837b426d325f060c6f14a9ae2cfcdf51f3918729fb33cb21fc331edb08e89",
+    "change": "Replaced two MobileDashboard symbol textFont values Open Sans Bold with Noto Sans Bold."
+  },
+  "fontEvidence": {
+    "previousRuntimeError": "Open Sans Bold glyph request returned 404",
+    "currentStyleUrl": "https://tiles.openfreemap.org/styles/bright",
+    "currentStyleFontStacks": [
+      "Noto Sans Regular",
+      "Noto Sans Italic",
+      "Noto Sans Bold"
+    ],
+    "notoSansBoldGlyphRangeStatus": 200,
+    "openSansBoldGlyphRangeStatus": 404
+  },
+  "build": {
+    "command": "EXPO_PUBLIC_API_URL=http://10.0.2.2:19080 NODE_ENV=production ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon",
+    "result": "BUILD SUCCESSFUL",
+    "appBundleSha256": "d7d9e388a8c6d44b632b4c2a26e30b96118cc17ce5c0dfe13104d4ad70d72ddc",
+    "apkSha256": "ba633dd7721c7818e3c6324dd0ca0c1ab2ed746274e0e986461096350802a8e5"
+  },
+  "runtime": {
+    "install": "Success",
+    "loggedInRole": "CENTRAL",
+    "mapCard": "Peta distribusi cabang",
+    "branchLocations": "2 lokasi cabang tersimpan",
+    "mapLabelsVisible": true,
+    "MapLibreGlyph404AfterFix": 0,
+    "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp138-android-central-dashboard-map-current-20261212.png",
+    "screenshotSha256": "1cc2ca4f4a57885fb3d802ab0373d554c073f8f0d24670a6a22bcedbb2c44d87",
+    "salesRoleMap": {
+      "role": "SALES",
+      "customerLocations": "1 lokasi tersedia",
+      "mapLabelsVisible": true,
+      "MapLibreGlyph404AfterFix": 0,
+      "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp138-android-sales-map-current-20261212.png",
+      "screenshotSha256": "7bf6e8b0993bd35c3b6e6165d8397a28e65a68a6286ee26aa7d354148e1d35f7"
+    }
+  },
+  "scope": "Current-source Android Central distribution map and Sales customer route map tiles/labels/glyph requests only. No full cross-role dashboard/design acceptance is claimed; iOS remains unverified here. No business records were changed. Production untouched."
+}

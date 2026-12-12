@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-09T18:35:42+07:00",
+  "checkpoint": "CP-138",
+  "scope": "Web Partner dashboard latest-order progress UI; isolated Playwright browser with mocked API responses; screenshot captured and visually reviewed.",
+  "source": {
+    "file": "apps/web/src/components/dashboard/PartnerDashboard.tsx",
+    "features": [
+      "fetches latest scoped partner order from /api/v1/partner-orders",
+      "maps submitted/assigned/claimed/realized to progress stages",
+      "loading, error/retry, and empty states",
+      "clickable order status card navigates to /orders",
+      "active catalog cards show product image, SKU, PCS/carton, PCS and carton prices, and add-to-order navigation"
+    ]
+  },
+  "verification": {
+    "web_lint": "PASS",
+    "vite_production_build": "PASS",
+    "playwright_mocked_api": "PASS",
+    "assertions": [
+      "PO-QA-138 rendered",
+      "claimed status displayed as Sedang diproses",
+      "progress stage labels rendered",
+      "status card links to /orders"
+    ],
+    "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/cp138-web-partner-latest-order-mock-api-20261209.png"
+  },
+  "limitations": [
+    "API responses were mocked; this does not prove live DEV runtime/data",
+    "No order mutation was performed",
+    "No Android/iOS runtime or cross-role design acceptance is claimed",
+    "CP-138 remains PARTIAL pending real DEV runtime and six-role/platform parity evidence"
+  ]
+}

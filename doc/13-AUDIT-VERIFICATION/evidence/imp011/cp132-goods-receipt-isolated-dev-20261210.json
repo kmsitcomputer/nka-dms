@@ -1,0 +1,148 @@
+{
+  "date_local": "2026-12-10",
+  "checkpoint": "CP-132",
+  "scenario": "VG-009 focused Branch Admin supplier receipt lifecycle",
+  "environment": "Disposable database nka_test_cp132 restored from canonical DEV snapshot; source API run bound to 127.0.0.1:19081; no production services or DEV business rows mutated.",
+  "role": "BRANCH_ADMIN scoped to branch TST1",
+  "result": "PASS for this focused scenario",
+  "checks": [
+    {
+      "check": "authenticated Branch Admin login and GET branches/products/suppliers/goods-receipts",
+      "result": "PASS",
+      "http": 200
+    },
+    {
+      "check": "create unique QA supplier",
+      "result": "PASS",
+      "http": 201
+    },
+    {
+      "check": "create draft receipt for active SKU UJ-SAJ-250 at branch TST1, qty 2 PCS",
+      "result": "PASS",
+      "http": 201
+    },
+    {
+      "check": "draft leaves branch/product balance unchanged",
+      "result": "PASS"
+    },
+    {
+      "check": "confirm draft receipt",
+      "result": "PASS",
+      "http": 200
+    },
+    {
+      "check": "receipt lifecycle status",
+      "result": "PASS",
+      "value": "confirmed"
+    },
+    {
+      "check": "stock effect",
+      "result": "PASS",
+      "delta_pcs": 2
+    },
+    {
+      "check": "ledger effect",
+      "result": "PASS",
+      "movement_count": 1,
+      "movement_type": "supplier_receipt",
+      "reference_type": "goods_receipt",
+      "qty_pcs": 2
+    },
+    {
+      "check": "repeat confirmation rejected",
+      "result": "PASS",
+      "http": 400,
+      "second_stock_effect": 0
+    },
+    {
+      "check": "disposable schema constraints/idempotency integration test",
+      "result": "PASS",
+      "command": "NKA_TEST_DATABASE_URL=... go test ./internal/db -run TestSchemaConstraintsAndIdempotencyRace -count=1"
+    }
+  ],
+  "database_cleanup": "PASS; nka_test_cp132 database dropped; temporary dump and media directory removed.",
+  "notes": [
+    "Initial runner assertion expected referenceId in the list API response; that projection omits it. The receipt-linked movement was verified directly against stock_movements in the isolated database.",
+    "This does not establish Central receipt workflow, other roles/platforms, finance write workflows, distribution/opname lifecycle, or full CP-132 acceptance. No completion claim for CP-132."
+  ],
+  "test_ids": {
+    "supplier_code": "unique QA-CP132 code",
+    "receipt_id": "f91a73da-2f86-469f-9eb4-bb21b8f5dc7b",
+    "product_id": "db16f4f4-89c4-4567-af23-40e90895e468",
+    "branch_id": "10b14382-e3b8-4c2a-8bb9-c032af1a33de"
+  },
+  "additional_isolated_scenario": {
+    "scenario": "VG-026 focused branch finance account and opening balance",
+    "database": "nka_test_cp132 disposable restored copy of canonical DEV; dropped after test",
+    "role": "BRANCH_ADMIN scoped to TST1",
+    "results": [
+      {
+        "check": "create branch bank account",
+        "http": 201,
+        "result": "PASS"
+      },
+      {
+        "check": "set opening balance with Idempotency-Key",
+        "http": 201,
+        "amount_idr": 250000,
+        "result": "PASS"
+      },
+      {
+        "check": "second opening balance on same account with a new key rejected",
+        "http": 409,
+        "result": "PASS"
+      },
+      {
+        "check": "account balance and movement ledger",
+        "balance_idr": 250000,
+        "opening_balance_movement_count": 1,
+        "result": "PASS"
+      }
+    ],
+    "limits": "This does not verify Central account creation, Sales remittance, partial Branch remittance, Web/mobile UI runtime, or full reconciliation acceptance."
+  },
+  "distribution_and_opname_isolated_scenario": {
+    "scenario": "VG-010 distribution lifecycle and VG-011 stock opname",
+    "database": "Disposable nka_test_cp132 restored from current DEV snapshot; test-only Central identity was created only in this clone by reusing the test Branch Admin password hash; clone dropped after test.",
+    "product_sku": "UJ-SAJ-250",
+    "distribution": {
+      "central_opening_stock_via_api_pcs": 10,
+      "branch_request_pcs": 4,
+      "central_dispatch_http": 201,
+      "central_stock_after_dispatch_pcs": 6,
+      "branch_stock_before_receive_pcs": 239,
+      "branch_receive_http": 200,
+      "shipment_status": "received",
+      "branch_stock_after_receive_pcs": 243,
+      "duplicate_receive_http": 400,
+      "movement_rows": [
+        {
+          "type": "opening_stock",
+          "qty_pcs": 10
+        },
+        {
+          "type": "distribution_dispatch",
+          "qty_pcs": -4
+        },
+        {
+          "type": "branch_receipt",
+          "qty_pcs": 4
+        }
+      ],
+      "result": "PASS"
+    },
+    "stock_opname": {
+      "draft_http": 201,
+      "submit_http": 200,
+      "confirm_http": 200,
+      "system_qty_before": 243,
+      "physical_qty": 244,
+      "stock_after": 244,
+      "movement_delta_pcs": 1,
+      "duplicate_confirm_http": 400,
+      "result": "PASS"
+    },
+    "cleanup": "PASS; scratch API process stopped; database, dump, and temporary storage removed.",
+    "limits": "This does not verify UI flows on Web/Android/iOS, Central acceptance with an existing Owner account, Sales or finance remittance/reconciliation, or full six-role acceptance."
+  }
+}

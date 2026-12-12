@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-140",
+  "platform": "Android",
+  "result": "PASS for enrolled-fingerprint success path on current Release build; checkpoint remains PARTIAL",
+  "device": {
+    "avd": "Medium_Phone_API_37.0",
+    "adbSerial": "emulator-5556",
+    "apiLevel": 37,
+    "mode": "read-only overlay; shutdown after test"
+  },
+  "app": {
+    "package": "com.niaga.kitaabadi.dms",
+    "artifact": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "sha256": "f0f103ea31d8d2fc370066e108e158c699549ee96e2ad1e73a10ab6a9856cda6",
+    "role": "SALES",
+    "screen": "Peta & Kunjungan / Uji biometrik"
+  },
+  "steps": [
+    "Started secondary API 37 AVD using a read-only disk overlay; Owner emulator-5554 was not used.",
+    "Installed current Android Release APK and authenticated as a Sales test role against DEV.",
+    "Enrolled one simulator fingerprint in the disposable AVD overlay and confirmed the app displayed Biometrik aktif.",
+    "Tapped Uji biometrik; Android system prompt showed app label NKA DMS and reason Konfirmasi identitas Sales.",
+    "Simulated the enrolled fingerprint through the emulator sensor; the app rendered Biometrik berhasil."
+  ],
+  "screenshots": [
+    {
+      "path": "evidence/imp011/cp140-android-biometric-prompt-20261210.png",
+      "sha256": "f1cac2c20151f4bbaff0182180faa219bdc31487d04d219794159ef7b6a2944b"
+    },
+    {
+      "path": "evidence/imp011/cp140-android-biometric-success-20261210.png",
+      "sha256": "ce1cd79b2f610062597a63eeb7f37b2563fa8336a051786054c4065b46795ee9"
+    }
+  ],
+  "businessMutations": 0,
+  "limitations": [
+    "Only Android fingerprint success path was exercised.",
+    "iOS biometric acceptance and cancellation/lockout paths remain unverified.",
+    "This evidence does not close CP-140."
+  ]
+}

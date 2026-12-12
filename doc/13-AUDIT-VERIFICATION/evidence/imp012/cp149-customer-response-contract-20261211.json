@@ -1,0 +1,27 @@
+{
+  "recorded_at_local": "2026-12-11T01:30+0700",
+  "checkpoint": "CP-149",
+  "scope": "Handler-derived OpenAPI contract for customer list/create/map/search/detail/update.",
+  "source": "apps/api/internal/server/handlers_sales.go and apps/api/internal/server/handlers_customer_map.go",
+  "changed_artifact": "contracts/openapi/nka-api-v1.yaml",
+  "response_schemas": {
+    "GET /customers": "CustomerListEnvelope -> CustomerSummary[]; includes branch, active, photo and nullable coordinates",
+    "POST /customers": "UUIDResultEnvelope; create requires name, address, phone, latitude, longitude, and caller-owned photoFileId",
+    "GET /customers/map": "CustomerMapListEnvelope -> CustomerMapMarker[]; active, located customers scoped by branch",
+    "GET /customers/search": "CustomerSearchEnvelope -> CustomerSearchItem[]; id/name/phone",
+    "GET /customers/{id}": "CustomerDetailEnvelope -> CustomerDetail",
+    "PATCH /customers/{id}": "CustomerDetailEnvelope -> CustomerDetail; nullable pointer fields and paired coordinates represented"
+  },
+  "verification": {
+    "redocly": "Valid, 0 errors; 3 warnings (missing license metadata and two pre-existing ambiguous product paths)",
+    "yaml_parse_and_customer_contract_assertions": "PASS, 7/7 assertions in isolated Node 22 container; network disabled",
+    "route_coverage": "PASS, source route-method pairs 195, OpenAPI route-method pairs 195, missing 0",
+    "business_api_mutation": "None"
+  },
+  "limitations": [
+    "This improves the customer API contract slice only; other response schemas remain generic or partial.",
+    "No runtime API response probe was performed for this documentation-only change.",
+    "CP-149 and FAV-T10 remain PARTIAL."
+  ],
+  "production_changed": false
+}

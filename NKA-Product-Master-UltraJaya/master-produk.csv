@@ -1,0 +1,27 @@
+﻿sku_usulan,merek,produk,ukuran,varian,pcs_per_karton,harga_karton_idr,harga_pcs_idr,asset,status_asset
+UJ-UM-1000-FULL-CREAM,Ultra Jaya,Susu Ultra UHT,1 Liter,Full Cream,12,217500,,assets-reference/UJ-UM-1000-FULL-CREAM.png,REFERENCE_ONLY
+UJ-UM-1000-COKLAT,Ultra Jaya,Susu Ultra UHT,1 Liter,Coklat,12,217500,,assets-reference/UJ-UM-1000-COKLAT.png,REFERENCE_ONLY
+UJ-UM-250-FULL-CREAM,Ultra Jaya,Susu Ultra UHT,250 ml,Full Cream,24,145000,,assets-reference/UJ-UM-250-FULL-CREAM.png,REFERENCE_ONLY
+UJ-UM-250-COKLAT,Ultra Jaya,Susu Ultra UHT,250 ml,Coklat,24,145000,,assets-reference/UJ-UM-250-COKLAT.png,REFERENCE_ONLY
+UJ-UM-250-STROBERI,Ultra Jaya,Susu Ultra UHT,250 ml,Stroberi,24,145000,,assets-reference/UJ-UM-250-STROBERI.png,REFERENCE_ONLY
+UJ-UM-200-FULL-CREAM,Ultra Jaya,Susu Ultra UHT,200 ml,Full Cream,24,112500,,assets-reference/UJ-UM-200-FULL-CREAM.png,REFERENCE_ONLY
+UJ-UM-200-COKLAT,Ultra Jaya,Susu Ultra UHT,200 ml,Coklat,24,112500,,assets-reference/UJ-UM-200-COKLAT.png,REFERENCE_ONLY
+UJ-UM-200-STROBERI,Ultra Jaya,Susu Ultra UHT,200 ml,Stroberi,24,112500,,assets-reference/UJ-UM-200-STROBERI.png,REFERENCE_ONLY
+UJ-UM-200-CARAMEL,Ultra Jaya,Susu Ultra UHT,200 ml,Caramel,24,112500,,assets-reference/UJ-UM-200-CARAMEL.png,REFERENCE_ONLY
+UJ-UM-200-TARO,Ultra Jaya,Susu Ultra UHT,200 ml,Taro,24,112500,,assets-reference/UJ-UM-200-TARO.png,REFERENCE_ONLY
+UJ-UM-200-BLUEBERRY,Ultra Jaya,Susu Ultra UHT,200 ml,Blueberry,24,112500,,assets-reference/UJ-UM-200-BLUEBERRY.png,REFERENCE_ONLY
+UJ-UM-200-BUTTERSCOTCH,Ultra Jaya,Susu Ultra UHT,200 ml,Butterscotch,24,112500,,assets-reference/UJ-UM-200-BUTTERSCOTCH.png,REFERENCE_ONLY
+UJ-UM-125-FULL-CREAM,Ultra Jaya,Susu Ultra UHT,125 ml,Full Cream,40,117500,,assets-reference/UJ-UM-125-FULL-CREAM.png,REFERENCE_ONLY
+UJ-UM-125-COKLAT,Ultra Jaya,Susu Ultra UHT,125 ml,Coklat,40,117500,,assets-reference/UJ-UM-125-COKLAT.png,REFERENCE_ONLY
+UJ-UM-125-STROBERI,Ultra Jaya,Susu Ultra UHT,125 ml,Stroberi,40,117500,,assets-reference/UJ-UM-125-STROBERI.png,REFERENCE_ONLY
+UJ-MIMI-125-FULL-CREAM,Ultra Jaya,Ultra Mimi UHT,125 ml,Full Cream,40,119000,,assets-reference/UJ-MIMI-125-FULL-CREAM.png,REFERENCE_ONLY
+UJ-MIMI-125-COKLAT,Ultra Jaya,Ultra Mimi UHT,125 ml,Coklat,40,119000,,assets-reference/UJ-MIMI-125-COKLAT.png,REFERENCE_ONLY
+UJ-MIMI-125-STROBERI,Ultra Jaya,Ultra Mimi UHT,125 ml,Stroberi,40,119000,,assets-reference/UJ-MIMI-125-STROBERI.png,REFERENCE_ONLY
+UJ-TK-200-JASMINE,Ultra Jaya,Teh Kotak UHT,200 ml,Jasmine,24,78000,,assets-reference/UJ-TK-200-JASMINE.png,REFERENCE_ONLY
+UJ-TK-200-LECI,Ultra Jaya,Teh Kotak UHT,200 ml,Leci,24,78000,,assets-reference/UJ-TK-200-LECI.png,REFERENCE_ONLY
+UJ-TK-200-MANGGA,Ultra Jaya,Teh Kotak UHT,200 ml,Mangga,24,78000,,assets-reference/UJ-TK-200-MANGGA.png,REFERENCE_ONLY
+UJ-TK-200-LEMON,Ultra Jaya,Teh Kotak UHT,200 ml,Lemon,24,78000,,assets-reference/UJ-TK-200-LEMON.png,REFERENCE_ONLY
+UJ-TK-200-APEL,Ultra Jaya,Teh Kotak UHT,200 ml,Apel,24,78000,,assets-reference/UJ-TK-200-APEL.png,REFERENCE_ONLY
+UJ-TK-200-BLACKCURRANT,Ultra Jaya,Teh Kotak UHT,200 ml,Blackcurrant,24,78000,,assets-reference/UJ-TK-200-BLACKCURRANT.png,REFERENCE_ONLY
+UJ-SKH-250,Ultra Jaya,Sari Kacang Hijau,250 ml,,24,98500,,assets-reference/UJ-SKH-250.png,REFERENCE_ONLY
+UJ-SAJ-250,Ultra Jaya,Sari Asem Jawa,250 ml,,24,123000,,assets-reference/UJ-SAJ-250.png,REFERENCE_ONLY

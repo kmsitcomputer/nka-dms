@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-10",
+  "checkpoints": ["CP-125", "CP-127"],
+  "environment": {
+    "device": "isolated emulator-5558, Android API 37",
+    "primaryUserEmulator": "emulator-5554 untouched",
+    "api": "nka-imp010-clone-api-current at 10.0.2.2:19081",
+    "database": "nka_imp010_continue_20261208",
+    "primaryDevOrProduction": false
+  },
+  "implementation": {
+    "files": ["apps/mobile/src/offline/sync.ts", "apps/mobile/src/api.ts"],
+    "change": "Process durable outbox items before catalog refresh; make catalog bootstrap best effort; add AbortSignal support and bounded timeouts to sync push, bootstrap, changes, and conflict requests.",
+    "typecheck": "TypeScript --noEmit passed",
+    "releaseBuild": "Android Release BUILD SUCCESSFUL",
+    "apkSha256": "bb01d3f9c2c0708064906182a437f1723fc53150f1a0e1c196ed919a5e520d03",
+    "installedOnQaAvd": true
+  },
+  "observations": [
+    "With the previous APK, an OS worker callback started while the app process was absent. The callback reached the authenticated bootstrap request (clone API HTTP 200), but did not advance to an outbox push and the worker timed out. This exposed that catalog refresh could block durable outbox delivery.",
+    "With the new APK, one already-queued sale was applied by current-source synchronization after the application UI was reopened: one HTTP 202 push, one changes response, one canonical pending_verification sale, one applied outbox entry, one matching sales.offline_applied audit and one stock movement. A BackgroundTask callback overlapped the foreground run, so this is recorded as recovery evidence, not a headless-only pass.",
+    "A subsequent isolated sale was stored locally while the clone API was stopped. A forced run using the visible WorkManager JobScheduler ID returned 'Job didn't exist in JobStore'; no canonical transaction was created. This invocation is inconclusive and is not counted as an OS-triggered retry pass."
+  ],
+  "cleanup": {
+    "qaTransactionAndSideEffectsRemoved": true,
+    "qaLoginSessionsAndAuditsRemoved": true,
+    "avdAppDataCleared": true,
+    "cloneApiHealth": "healthy",
+    "cloneBaseline": {
+      "sales": 3,
+      "syncOutbox": 15,
+      "stockMovements": 29,
+      "audits": 840,
+      "UJ-SAJ-250BalancePcs": 238
+    },
+    "qaAvdWifi": "connected",
+    "freeDisk": "9.6 GiB"
+  },
+  "result": {
+    "CP-125": "PARTIAL. Source hardening and foreground retry are verified. OS-triggered Android retry with the current build, remaining entity lifecycles, and physical iOS background execution are not proven.",
+    "CP-127": "PARTIAL. Sale foreground recovery is verified. The stale WorkManager invocation and broader cross-entity/platform retry matrix remain open.",
+    "acceptedOwnerFlows": "CP-122 offline radius/visit sync and accepted Android/iOS photo and visit sync evidence were not retested."
+  }
+}

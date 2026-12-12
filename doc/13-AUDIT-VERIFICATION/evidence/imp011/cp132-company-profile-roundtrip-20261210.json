@@ -1,0 +1,18 @@
+{
+  "checkpoint": "CP-132",
+  "date": "2026-12-10",
+  "role": "CENTRAL",
+  "environment": "local DEV only",
+  "test": "Headless authenticated Web profile save and exact data restoration",
+  "result": {
+    "apiRead": 200,
+    "uiTemporaryUpdateAndSuccessState": "PASS",
+    "apiRestoreOfOriginalMotto": 200,
+    "optionalFieldsRestoredToOriginalNullState": true,
+    "finalProfileEqualsCapturedSnapshot": true,
+    "browserErrors": [],
+    "screenshot": "cp132-company-profile-restored-central-20261210.png"
+  },
+  "mutation": "One temporary motto update was saved through the UI, then restored. Empty optional DEV seed fields were restored to SQL NULL after the form's empty-string serialization. No final company profile values differ from the captured pre-test snapshot; one test audit event remains.",
+  "acceptance": "This verifies the Central Web company profile action only. CP-132 remains PARTIAL."
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "checkpoint": "CP-161",
+  "scope": "Corrected Mobile Owner/Admin BIOP menu destinations",
+  "change": "Owner Cabang and Admin Cabang BIOP menu entries now route to /biop instead of the offline drafts screen. BIOP role guard allows read for BRANCH_OWNER and BRANCH_ADMIN; write/settlement actions remain governed by existing role checks and backend permissions.",
+  "sha256": {
+    "apps/mobile/app/(tabs)/more.tsx": "6e5ff3353d5bb1f4213366008db1326be19745a6d1be6dbaed8c8cedd807c008",
+    "apps/mobile/app/biop.tsx": "4e4f279c4e008eff7b8490b49a8765e623bde0868d8084b12c34bcf15e0da5e2"
+  },
+  "verification": {
+    "mobile_typescript": "npx tsc --noEmit PASS",
+    "runtime": "not exercised; no UI acceptance inferred"
+  },
+  "limits": "Cross-platform full action map, all six roles, and Web/Android/iOS runtime acceptance remain PARTIAL."
+}

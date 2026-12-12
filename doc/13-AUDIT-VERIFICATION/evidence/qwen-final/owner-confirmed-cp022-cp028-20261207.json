@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "acceptance": {
+    "CP-022": {
+      "status": "PASS",
+      "web": "PASS per Owner-provided acceptance matrix",
+      "ios": "Owner confirms CP-022 tested and working on iOS",
+      "android": "Owner confirms all Android roles passed CP-022",
+      "owner_scope": "Owner confirmation is recorded as attestation; no claim of independent retest for every listed action.",
+      "runtime_evidence": [
+        "cp022-android-central-inactive-manager-20261207.png",
+        "cp022-android-branch-owner-inactive-filter-20261207.png",
+        "android-cp022-role-catalog-20261207.json",
+        "owner-confirmed-ios-cp022-20261207.json"
+      ],
+      "covered_actions": [
+        "create product",
+        "edit product",
+        "deactivate product",
+        "reactivate product",
+        "reject duplicate SKU",
+        "hide inactive product from catalog/order flows for non-Central roles",
+        "restrict product management to Central"
+      ]
+    },
+    "CP-028": {
+      "status": "PASS",
+      "platforms": "Owner confirms product catalog/search/media are aligned on Web, Android and iOS.",
+      "runtime_evidence": [
+        "android-cp022-role-catalog-20261207.json",
+        "cp022-028-six-role-product-api-20261206.json",
+        "cp022-android-branch-owner-inactive-filter-20261207.png"
+      ],
+      "limitation": "Platform completion for Web and iOS is Owner-confirmed; Android role UI evidence and API evidence are retained separately."
+    }
+  },
+  "product_state_restored": {
+    "sku": "UJ-SAJ-250",
+    "before": "inactive; absent from active pricing catalog (25 items)",
+    "action": "After the inactive visibility check, Central activated this SKU to honor the existing instruction that all official products be active.",
+    "api": "POST /api/v1/products/{id}/activate -> HTTP 200; GET /api/v1/products and /api/v1/pricing/catalog -> HTTP 200",
+    "after": "26/26 official SKUs active; active catalog 26/26; UJ-SAJ-250 present.",
+    "qa_fixture": "none; earlier exact temporary QA fixture and its unique uploaded file were removed with zero business references."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-149",
+  "contract": "contracts/openapi/nka-api-v1.yaml",
+  "change": "Quoted the PartnerOrderCreateRequest.qtyCartons description as a YAML string so the clause containing apostrophes/identifier text is parsed as description, not a malformed property. No API path or business behavior changed. Also changed the canonical product-search handler to initialize its result slice so no-match search returns [] rather than null. Added typed ProductSearchItem/ProductSearchEnvelope and q query parameter to OpenAPI.",
+  "validation": {
+    "redocly": "PASS; API description valid; 5 warnings remain (missing license metadata, two ambiguous route template pairs, two operations without explicit numeric 4XX responses).",
+    "sourceRouteMethodPairs": 195,
+    "openApiRouteMethodPairs": 195,
+    "missingRouteMethodPairs": 0,
+    "diffCheck": "PASS",
+    "apiServerTests": "PASS: go test ./internal/server -count=1",
+    "devRuntime": {
+      "apiImage": "sha256:3c880090e30b439b1c01b43ec6ff92517d0bd65efc3f1a7b708dcd2f447c00f3",
+      "apiBinarySha256": "3da124d1f6567eddd95b67fe07739988f97fb060495e367ab804dd690b4aef35",
+      "healthz": 200,
+      "authenticatedProductSearchNoMatch": 200,
+      "dataShape": "[] (0 rows)",
+      "webVhost": 200,
+      "role": "BRANCH_ADMIN/TST1",
+      "businessMutation": false,
+      "session": "Logged out after read probe"
+    }
+  },
+  "limitations": "This fixes one contract syntax/lint error only. Generic/partial schemas still remain; CP-149 stays PARTIAL."
+}

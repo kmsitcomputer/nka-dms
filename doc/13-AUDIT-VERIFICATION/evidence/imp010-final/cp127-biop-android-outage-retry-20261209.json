@@ -1,0 +1,36 @@
+{
+  "checkpoint": "CP-127",
+  "date": "2026-12-09",
+  "scope": "Android Sales BIOP local queue retained through API outage and applied once after API recovery; isolated cloned DEV only.",
+  "device": "NKA-CP125-Background-QA, Android API 37, emulator-5558",
+  "app": {
+    "package": "com.niaga.kitaabadi.dms",
+    "version": "0.1.0",
+    "apkSha256": "a801fc72e21479b76865a66292e4fb048ab989a802dd87ff1b6fe764f2e80be1"
+  },
+  "api": {
+    "base": "http://10.0.2.2:19081",
+    "container": "nka-imp010-clone-api-current",
+    "image": "sha256:8b01b75dbf1311896574778164fa1299a0d3e3d814e92839424b25c59f976e7a",
+    "binarySha256": "cea1aa955a11ce5dbe60c3e46ceb75f8decef01c296b8b2b67e75c6a320a5472",
+    "database": "nka_imp010_continue_20261208"
+  },
+  "scenario": [
+    "Stopped only the isolated cloned-DEV API container. Android remained connected to the emulator host and the app had cached product/customer/category data.",
+    "Saved a BIOP expense of Rp43,210 using the offline form. The app confirmed it was saved on-device; sync status showed one waiting item, and the item displayed biop pending with attempt 0. No API request or canonical write occurred while the API container was stopped.",
+    "Tapped manual sync while the clone API was unavailable. The app displayed Network request failed and retained one waiting item; no server-side write was possible.",
+    "Restarted the same clone API container; /healthz returned HTTP 200. Tapped manual sync again. App displayed 1 data dikirim ke antrean server and 0 gagal; waiting and failed counts returned to zero.",
+    "Clone API log at 2026-12-09T16:46:33.905Z records bootstrap HTTP 200, sync push HTTP 202 at 16:46:34.626Z and changes HTTP 200 at 16:46:34.758Z.",
+    "Clone DB contains exactly one matching expense id fd930bdb-5a12-4133-a4a8-0216dbf1b480, amount 43210, description CP127_RETRY_RECONNECT_ANDROID_2026, normal pending review status; one matching BIop outbox row id 3d470ec4-99e0-4f7b-ad44-8b55d0fec7fa is applied; one biop.offline_applied audit references that expense."
+  ],
+  "screenshots": [
+    "cp127-biop-api-down-pending-android-20261209.png",
+    "cp127-biop-api-down-error-android-20261209.png",
+    "cp127-biop-reconnected-android-20261209.png"
+  ],
+  "limitations": [
+    "This is Android foreground retry/reconnect evidence. It does not prove OS-triggered retry after the outage for every entity type or iOS OS-triggered execution.",
+    "The test expense and matching audit/outbox remain only in the disposable cloned DEV database. Primary DEV and production were not mutated."
+  ],
+  "result": "PASS for Android BIOP offline persistence through a foreground sync outage and one canonical application after reconnect. CP-127 remains PARTIAL for broader cross-entity retry/dependency lifecycle and platform background acceptance."
+}

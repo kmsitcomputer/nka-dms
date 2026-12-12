@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-134 / CP-144",
+  "scope": "Current-source iOS Release Simulator rebuild and installation.",
+  "simulator": { "name": "iPhone 17 Pro", "ios": "26.5", "udid": "FA929BE3-3453-492E-8634-B5C2FF6A7288" },
+  "build": {
+    "configuration": "Release",
+    "sdk": "iphonesimulator",
+    "result": "xcodebuild BUILD SUCCEEDED",
+    "apiBase": "http://localhost:19080",
+    "bundleIdentifier": "com.niaga.kitaabadi.dms",
+    "builtExecutableSha256": "6ca921b8b9696d4775790852575bf769c0cec0b04790387ab92e30e89487384a",
+    "installedExecutableSha256": "6ca921b8b9696d4775790852575bf769c0cec0b04790387ab92e30e89487384a",
+    "builtMainBundleSha256": "f09506dd526af4f04cf61a6b56ecd8cc016b952835cc3364815f3aeedb0d7e02",
+    "installedMainBundleSha256": "f09506dd526af4f04cf61a6b56ecd8cc016b952835cc3364815f3aeedb0d7e02"
+  },
+  "runtime": {
+    "result": "App launched to login screen after resetting the isolated Simulator keychain. Authenticated workflow and product-photo rendering were not completed.",
+    "screenshot": "cp134-ios-current-release-login-20261210.png",
+    "screenshotSha256": "c5add5265168a687e7fa63881e03bba2c1f02aebfa624b976db28affb67a1d67"
+  },
+  "signing": "Simulator ad-hoc build only; this does not provide physical-device distribution or release-signing acceptance.",
+  "status": "PARTIAL; no checkpoint promotion claimed."
+}

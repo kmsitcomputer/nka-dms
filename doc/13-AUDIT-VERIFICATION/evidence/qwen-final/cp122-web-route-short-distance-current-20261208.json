@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-08",
+  "environment": "NKA DEV vhost after current-source Web image rebuild; isolated Chromium; Sales test user and geolocation simulation",
+  "result": {
+    "http": 200,
+    "geometryType": "LineString",
+    "coordinateCount": 2,
+    "distanceMeters": 0.8,
+    "uiLines": [
+      "Rute berurutan",
+      "<1 m · <1 menit · GPS hampir sama dengan titik pelanggan"
+    ],
+    "mapTilesVisuallyRendered": true,
+    "visibleMapContent": "Bandung street map, road labels, selected customer/GPS markers; route result summary above map"
+  },
+  "webContainerImage": "sha256:c5647954563d4c8a724ec4535e19b775ea1dac31508282f00a9cc68175422a3e",
+  "businessDataMutation": false,
+  "limitations": "Only Web route planning is covered. Near-coincident GPS/customer route is sub-meter after OSRM road snapping and visually overlaps markers. Mobile runtime and visit check-in/out lifecycle remain unaccepted."
+}

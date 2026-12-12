@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-135",
+  "scope": "Current DEV Web role dashboard login/render and desktop-to-mobile viewport overflow, read-only.",
+  "environment": {
+    "url": "https://nkadms.kmsit.localhost",
+    "webImage": "sha256:1c485d213a2d845626a41c98b3215b66b7fe145ddf70d122d0b006eb44673341",
+    "bundle": "index-CLIsvFfl.js",
+    "browser": "Playwright headless Chromium",
+    "apiHealth": 200
+  },
+  "roleResults": [
+    {
+      "role": "CENTRAL",
+      "login": "PASS",
+      "errors": [],
+      "dashboardApiErrors": [],
+      "desktop": {
+        "width": 1440,
+        "client": 1440,
+        "overflow": false
+      },
+      "mobile390": {
+        "width": 390,
+        "client": 390,
+        "overflow": false
+      }
+    },
+    {
+      "role": "BRANCH_OWNER",
+      "login": "PASS",
+      "errors": [],
+      "dashboardApiErrors": [],
+      "desktop": {
+        "width": 1440,
+        "client": 1440,
+        "overflow": false
+      },
+      "mobile390": {
+        "width": 390,
+        "client": 390,
+        "overflow": false
+      }
+    },
+    {
+      "role": "BRANCH_ADMIN",
+      "login": "PASS",
+      "errors": [],
+      "dashboardApiErrors": [],
+      "desktop": {
+        "width": 1440,
+        "client": 1440,
+        "overflow": false
+      },
+      "mobile390": {
+        "width": 390,
+        "client": 390,
+        "overflow": false
+      }
+    },
+    {
+      "role": "WAREHOUSE",
+      "login": "PASS",
+      "errors": [],
+      "dashboardApiErrors": [],
+      "desktop": {
+        "width": 1440,
+        "client": 1440,
+        "overflow": false
+      },
+      "mobile390": {
+        "width": 390,
+        "client": 390,
+        "overflow": false
+      }
+    },
+    {
+      "role": "SALES",
+      "login": "PASS",
+      "errors": [],
+      "dashboardApiErrors": [],
+      "desktop": {
+        "width": 1440,
+        "client": 1440,
+        "overflow": false
+      },
+      "mobile390": {
+        "width": 390,
+        "client": 390,
+        "overflow": false
+      }
+    },
+    {
+      "role": "PARTNER",
+      "login": "PASS",
+      "errors": [],
+      "dashboardApiErrors": [],
+      "desktop": {
+        "width": 1440,
+        "client": 1440,
+        "overflow": false
+      },
+      "mobile390": {
+        "width": 390,
+        "client": 390,
+        "overflow": false
+      }
+    }
+  ],
+  "mobileContextSelection": {
+    "BRANCH_ADMIN": "Admin",
+    "SALES": "Sales",
+    "WAREHOUSE": "Gudang"
+  },
+  "result": "Six roles authenticated; all dashboards rendered; 0 browser errors; 0 observed dashboard API errors; desktop width 1440 and mobile width 390 both fit without horizontal overflow after viewport resize.",
+  "change": "AdminDashboard constrains responsive grid tracks and ECharts container with min-width 0/100%, and uses a responsive axis label interval/angle so chart retains no desktop intrinsic width after resizing.",
+  "validation": {
+    "webTypescript": "PASS",
+    "viteBuild": "PASS",
+    "devContainerRebuilt": "PASS",
+    "postBuildSixRoleMatrix": "PASS"
+  },
+  "limitations": "Dashboard landing screen only. No claim for every feature/page/action, theme comparison against locked design, native platform parity, or full CP-135/VG acceptance. No business mutations; test sessions closed with browser contexts.",
+  "screenshots": [
+    "central-1440.png",
+    "central-390.png",
+    "branch_owner-1440.png",
+    "branch_owner-390.png",
+    "branch_admin-1440.png",
+    "branch_admin-390.png",
+    "warehouse-1440.png",
+    "warehouse-390.png",
+    "sales-1440.png",
+    "sales-390.png",
+    "partner-1440.png",
+    "partner-390.png"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "timestamp_local": "2026-12-11 Asia/Jakarta",
+  "change": "ProductImage now shares only an in-flight SecureStore token read across simultaneously mounted thumbnails; it clears the promise after completion so later auth changes read the current token.",
+  "verification": {
+    "mobile_typescript": "PASS, tsc --noEmit exit 0",
+    "metro_android_bundle": "HTTP 200; bundle contains readImageToken and source comment; SHA-256 6fd80e91df4e97b44d775f2ab620b903e08a18638f0e1b5563bd5c6b3ec08dda",
+    "android_runtime": "Dev menu Reload caused JS runtime to restart; fresh Android Sales Retur picker shows 26 product rows with real photos and official prices in dark mode."
+  },
+  "screenshot": "doc/13-AUDIT-VERIFICATION/evidence/imp011/android-returns-picker-fresh-bundle-shared-token-20261211.png",
+  "screenshot_sha256": "593dc83bd5e8759288169848cdbbac9d5d66c51096d314b5af8139b42c928bd9",
+  "mutation": "No return or other business mutation.",
+  "limit": "No timing benchmark was performed; this verifies bundle/source presence and rendered UI, not full acceptance."
+}

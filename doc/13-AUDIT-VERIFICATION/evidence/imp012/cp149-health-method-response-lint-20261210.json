@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-149",
+  "change": "Documented the router's method-not-allowed response for /healthz and /readyz as HTTP 405, without inventing a JSON body.",
+  "verification": {
+    "redoclyLint": "PASS, 0 errors, 3 advisories",
+    "remainingAdvisories": [
+      "License metadata is absent from the existing API specification; no license was invented.",
+      "Existing /products/{id}/photos path ambiguously overlaps the literal /products/brands/{id} route.",
+      "Existing /products/{id}/photos path ambiguously overlaps the literal /products/categories/{id} route."
+    ],
+    "sourceRouteMethodPairs": 195,
+    "openapiRouteMethodPairs": 195,
+    "missingRouteMethodPairs": 0,
+    "gitDiffCheck": "PASS"
+  },
+  "runtimeOrBusinessDataChanged": false,
+  "status": "Documentation finding reduced; CP-149 remains PARTIAL because payload-accurate response schemas are not complete."
+}

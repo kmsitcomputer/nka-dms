@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-06",
+  "source": "DEV Postgres docker-postgres-1; canonical media volume docker-api-1; owner-confirmed photo-upload statement",
+  "database": {
+    "ultraSkuProducts": 26,
+    "activeProducts": 26,
+    "productsWithAtLeastOnePhoto": 26,
+    "photoLinksBeforeCleanup": 28,
+    "photoLinksAfterCleanup": 27,
+    "skuWithMultipleValidPhotos": "UJ-SAJ-250",
+    "validPhotoLinksForThatSku": 2,
+    "removedUnrelatedPhoto": {
+      "fileId": "c9bcc17d-8ca4-463a-b0e8-e8ef53e1745a",
+      "sha256": "51bd9fa51d26bf355467821a1d7c6e65fd93101e2a00ea20d324655d1846f837",
+      "visualInspection": "4032x3024 JPEG shows a flower garden, not product packaging; its only FK was the product_photos row for UJ-SAJ-250",
+      "action": "deleted exact photo link and unreferenced files row in one DEV transaction, then removed exact blob; confirmed absent"
+    }
+  },
+  "retainedPhotos": {
+    "fileId": "aac76074-04e5-4238-ad6d-9ce5baebcd81",
+    "sha256": "d0238c6bf376e2de542c5c5091f4a5038e7aa669c6a08b58345329c509422a3d",
+    "visualInspection": "Ultra Sari Asem Asli Tamarind Juice 250 ml package; retained",
+    "otherCorrectPackagePhotoFileId": "537639ac-4e83-4b7d-acc1-2eae46bf6bcd"
+  },
+  "manifest": {
+    "path": "doc/08-IMPLEMENTATION/master-data/NKA-PRODUCT-MASTER-001/NKA-PRODUCT-PHOTO-MANIFEST.json",
+    "skuCount": 26,
+    "visualMatchCount": 26,
+    "producerSourceHashVerified": 4,
+    "ownerProvidedFinalAsset": 22,
+    "problems": [],
+    "selection": "one canonical first catalog photo per SKU; extra valid links remain attached in DEV"
+  },
+  "ownerConfirmation": "Current catalog product photos were uploaded by Owner through Web; platform display evidence already exists for Web, Android, and iOS. No per-client upload requirement was added.",
+  "result": "Invalid unrelated image removed without deleting correct product packaging or any other file; all 26 active Ultra Jaya SKUs remain linked to verified matching photos.",
+  "scopedChecks": {
+    "webTypecheck": "PASS: PATH with Node 22; npm run lint --workspace @nka/web; exit 0, 2026-12-06.",
+    "webBuild": "PASS: PATH with Node 22; npm run build --workspace @nka/web; Vite 6.4.6 transformed 2253 modules and completed in 20.12s. Bundle-size advisory (>500 kB) remains; not acceptance evidence.",
+    "mobileTypecheck": "PASS: PATH with Node 22; npm exec --workspace @nka/mobile -- tsc --noEmit -p tsconfig.json; exit 0, 2026-12-06.",
+    "scope": "Scoped compile/type checks only; no full test suite, simulator UI action, DEV rebuild, or acceptance claim."
+  }
+}

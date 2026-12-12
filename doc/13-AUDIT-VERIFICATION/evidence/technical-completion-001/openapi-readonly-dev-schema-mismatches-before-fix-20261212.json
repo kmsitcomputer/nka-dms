@@ -1,0 +1,578 @@
+{
+  "checkedAt": "2026-12-11T18:29:43.434Z",
+  "environment": "DEV localhost API, authenticated read-only GET calls",
+  "identity": "admin@niagakitaabadi.com",
+  "credentialValuesStored": false,
+  "productionTouched": false,
+  "successfulPayloadChecks": 62,
+  "passed": 60,
+  "failed": 2,
+  "notChecked": 9,
+  "results": [
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/central",
+      "status": 200,
+      "checked": true,
+      "valid": false,
+      "errors": [
+        "GET /dashboard/central.data.monthlyTrend[0].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[1].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[2].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[3].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[4].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[5].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[6].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[7].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[8].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[9].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[10].period: string does not match pattern",
+        "GET /dashboard/central.data.monthlyTrend[11].period: string does not match pattern"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/branch",
+      "status": 403,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/sales",
+      "status": 403,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/warehouse",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/branches",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sync/bootstrap",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sync/changes",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sync/conflicts",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/pricing/catalog",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/pricing/versions",
+      "status": 400,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/sales-transactions",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/financial/accounts",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/financial/summary",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/financial/cash-flow",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/financial/movements",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/fee-policies",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/fees/summary",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sales-remittances",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/branch-remittances",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/routing/capabilities",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sales-routes/templates",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/visits",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/reports/visits",
+      "status": 400,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/reports/sales/summary",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/returns",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/admin",
+      "status": 403,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/announcements",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/system/backups",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/audit-logs",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/auth/contexts",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/auth/sessions",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/branch-remittances/preview",
+      "status": 400,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/company",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/company/profile",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/customers",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/customers/map",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/customers/search",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/partner",
+      "status": 403,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/distribution/requests",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/distribution/shipments",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/employees",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/expense-categories",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/expenses",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/goods-receipts",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/healthz",
+      "status": 404,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/inventory/balances",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/inventory/movements",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/notifications/push-status",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/partner-accounts",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/partner-orders",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/products/brands",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/products/categories",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/products/search",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/readyz",
+      "status": 404,
+      "checked": false
+    },
+    {
+      "method": "GET",
+      "path": "/reports/sales",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/returns/history",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/roles",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/roles/permissions",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sales-routes",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sales-verifications/pending",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/stock-opnames",
+      "status": 200,
+      "checked": true,
+      "valid": false,
+      "errors": [
+        "GET /stock-opnames.data: expected array, got null"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/suppliers",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/system/metrics",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/system/settings",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/system/status",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sales-manifests",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sales-manifests/sales-options",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "method": "GET",
+      "path": "/sync/status",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    }
+  ]
+}

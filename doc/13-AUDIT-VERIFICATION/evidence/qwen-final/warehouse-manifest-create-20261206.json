@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "check": "picker returns 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "check": "picker returns at least one Sales",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "check": "picker rows carry an id and code",
+      "pass": true,
+      "detail": [
+        [
+          "branchId",
+          "employeeCode",
+          "fullName",
+          "id"
+        ]
+      ]
+    },
+    {
+      "check": "WAREHOUSE manifest create accepted",
+      "pass": true,
+      "detail": {
+        "status": 201,
+        "body": {
+          "data": {
+            "id": "c11a006d-b3ee-49e3-ab63-8e04b2bb8dcb",
+            "manifestNumber": "MF-1796516536648093040"
+          }
+        }
+      }
+    },
+    {
+      "check": "created manifest has an id",
+      "pass": true,
+      "detail": "c11a006d-b3ee-49e3-ab63-8e04b2bb8dcb"
+    },
+    {
+      "check": "new manifest visible to WAREHOUSE",
+      "pass": true,
+      "detail": [
+        "c11a006d-b3ee-49e3-ab63-8e04b2bb8dcb"
+      ]
+    },
+    {
+      "check": "detail returns items",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "items": 1
+      }
+    },
+    {
+      "check": "carry qty converted to PCS",
+      "pass": true,
+      "detail": 24
+    },
+    {
+      "check": "fixture removed, count back to baseline",
+      "pass": true,
+      "detail": {
+        "before": 0,
+        "now": 0
+      }
+    }
+  ],
+  "failures": [],
+  "result": "PASS"
+}

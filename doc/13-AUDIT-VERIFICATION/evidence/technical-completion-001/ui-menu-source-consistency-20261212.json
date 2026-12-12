@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-12",
+  "result": "PASS",
+  "webCurrentSourceMenuEntries": 93,
+  "mobileCurrentSourceMenuEntries": 98,
+  "sourceAndRegisterMenuEntrySetsEqual": true,
+  "unregisteredCurrentSourceEntries": [],
+  "staleRegisterEntries": [],
+  "allMenuRoutesResolveToCurrentScreenSource": true,
+  "hashes": {
+    "apps/web/src/config/roleMenusStructured.ts": "7611c587daede9a907b406f7b578223462f6d2b8d5a731d05942995383c29327",
+    "apps/mobile/app/(tabs)/more.tsx": "854c34d204dc8ff59a391c5e9925c023877be1a3b3a53328a2a1749f376412b8",
+    "apps/web/src/App.tsx": "b877f4c80053bff95927c885c95770ce392dcb62caf0ee20bac6eb336d4e11cf",
+    "apps/mobile/app/(tabs)/_layout.tsx": "7932ea59eb1ddb497a7533afad2f986bee032df1c98e48b6662394072de65ddc",
+    "doc/13-AUDIT-VERIFICATION/UI-MENU-SOURCE-MAP.csv": "6abd0d15c64b24f3cbe4f3a349f55b4af9ca2e88839fb3810a261e6b44dcb988"
+  },
+  "scope": "Static menu inventory equality; screen source/action/runtime and visual acceptance are tracked separately."
+}

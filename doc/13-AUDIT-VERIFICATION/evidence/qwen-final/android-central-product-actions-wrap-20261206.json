@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-06",
+  "environment": "DEV API localhost:19080; isolated Android AVD NKA-CP022-Isolated-20261206 (emulator-5554); no user emulator or production service used",
+  "change": "Product manager action row now uses flexWrap=wrap to keep all actions inside narrow mobile cards.",
+  "source": "apps/mobile/app/product-management.tsx",
+  "validation": {
+    "mobile_typescript": "PASS — tsc --noEmit -p apps/mobile/tsconfig.json",
+    "android_release_build": "PASS — Gradle :app:assembleRelease",
+    "apk_sha256": "1fd54802b598aba181d1defe163295b418bb255c3d038a482282abf6c3bf2fc6",
+    "runtime": "Installed newly built release APK on isolated AVD, authenticated as Central, opened Master Produk; DEV API loaded 26 products with photos and carton/PCS prices.",
+    "visual": "Screenshot shows the four product-card actions wrapped inside the card: three on the first row and status action on the next; no right-edge clipping.",
+    "screenshot": "android-central-product-actions-wrap-20261206.png"
+  },
+  "limitations": [
+    "This verifies the Android layout only; iOS layout recheck is not claimed.",
+    "No product data was written by this check.",
+    "All other business workflows and cross-role parity remain tracked by their checkpoints."
+  ]
+}

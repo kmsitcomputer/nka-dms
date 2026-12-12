@@ -1,0 +1,21 @@
+{
+  "checkpoint": "CP-129",
+  "verifiedAtLocal": "2026-12-08 23:01 Asia/Jakarta",
+  "scope": "Canonical Android Debug build and install; build/runtime identity only",
+  "project": "apps/mobile/android",
+  "build": {
+    "command": "./gradlew :app:assembleDebug",
+    "result": "BUILD SUCCESSFUL",
+    "apk": "apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "bf194043a98c887b0e76e8843e5f6164586d6b3094df667116848de2ed54f40f",
+    "applicationId": "com.niaga.kitaabadi.dms",
+    "versionName": "0.1.0"
+  },
+  "runtime": {
+    "device": "Android API 37 emulator emulator-5554",
+    "install": "successful",
+    "installedApkSha256": "bf194043a98c887b0e76e8843e5f6164586d6b3094df667116848de2ed54f40f",
+    "launch": "MainActivity resumed; React Native main component started",
+    "scopeLimit": "This build/install check does not independently exercise camera capture or upload. Camera capture and offline persistence evidence is recorded separately in cp129-android-inapp-camera-offline-20261208.json."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-133",
+  "scope": "iOS product catalog and media runtime after DEV environment recovery; read-only business verification.",
+  "environment": {
+    "api_container": "docker-api-1",
+    "api_base": "http://localhost:19080",
+    "api_status": "running",
+    "web_vhost_http": 200,
+    "production_touched": false,
+    "recovery": "Started only NKA-DMS DEV compose project after finding its API, web, PostgreSQL, Redis and worker containers exited.",
+    "api_healthz_http": 200,
+    "api_healthz_json": {
+      "data": {
+        "status": "ok"
+      }
+    },
+    "api_image_id": "sha256:9a9ee8bc25383e1c2c0587c1b2698b59e9e89f47ec5303d5468e454afc48ccd4",
+    "api_container_id": "f57ce7cda70ec57fb4a0b4b5825d234341376aecab5ad7a6a42a72a43649e524",
+    "web_image_id": "sha256:7715bb86e772e8f8dd980dfea28df2eec036d61dd226cf696fba1d2ccba4f14f",
+    "started_containers": [
+      "docker-postgres-1",
+      "docker-redis-1",
+      "docker-api-1",
+      "docker-web-1",
+      "docker-worker-1"
+    ],
+    "restart_policy": "unless-stopped applied to DEV postgres, redis, api, web and worker; one-shot migrate service unchanged.",
+    "restart_policy_verified": true
+  },
+  "session_diagnosis": {
+    "previous_stored_token_auth_me_http": 401,
+    "cause": "The persisted simulator token did not authenticate against the restored canonical DEV API; catalog error occurred while DEV stack was unavailable/stale session remained.",
+    "fresh_auth_api_probe_http": 200,
+    "offline_outbox_before_recovery": {
+      "synced": 3,
+      "pending": 0
+    },
+    "recovery": "After the DEV stack was restarted, the authenticated iOS app session made auth/me and catalog requests successfully; screenshot and server logs confirm photo rendering."
+  },
+  "ios_runtime": {
+    "simulator": "iPhone 17 Pro · iOS 26.5",
+    "app_bundle_id": "com.niaga.kitaabadi.dms",
+    "role_context": "Authenticated session; BRANCH_ADMIN dashboard endpoint had returned 200 before opening catalog.",
+    "catalog_endpoint_http": 200,
+    "visible": "Actual Ultra Jaya package photos rendered on catalog rows (at least five visible); no Network request failed message in the captured screen.",
+    "app_executable_sha256": "df7098b6c36d4c58cf26ae0baab1a3b0584eb4b51c0b4201a8d737647494d5da",
+    "screenshot": {
+      "path": "cp133-ios-catalog-photos-current-20261210.png",
+      "sha256": "921076e6e477c75b7a27f8f6a91cb377f2f71084ebf6ac66b5ae68b5e8a6051d"
+    },
+    "auth_me_http": 200,
+    "catalog_response_http": 200,
+    "network_error_visible": false
+  },
+  "media_runtime": {
+    "mobile_file_downloads_http_200": 3,
+    "sample_products": [
+      "UJ-SAJ-250",
+      "UJ-SKH-250",
+      "UJ-UM-125-COKLAT"
+    ]
+  },
+  "api_probe": {
+    "test_account_role": "Sales test account",
+    "login_http": 200,
+    "auth_me_http": 200,
+    "catalog_http": 200,
+    "active_skus": 26,
+    "skus_with_photo_file_id": 26,
+    "sample_file_downloads": [
+      {
+        "sku": "UJ-SAJ-250",
+        "http": 200,
+        "content_type": "image/png"
+      },
+      {
+        "sku": "UJ-SKH-250",
+        "http": 200,
+        "content_type": "image/png"
+      },
+      {
+        "sku": "UJ-UM-125-COKLAT",
+        "http": 200,
+        "content_type": "image/png"
+      }
+    ]
+  },
+  "source_build": {
+    "current_source_ios_release_xcodebuild_exit": 0,
+    "app_executable_sha256": "bb2d6ac47d674ad80bc7caed489de46936fbcc29e67d5abc8ab4db07f7f978f4",
+    "js_bundle_sha256": "cd00edb82c13fb982b1d467120648ae34cdc51e06285ba85579b14c89c10faa1",
+    "ad_hoc_install": "Not accepted: replacement could not read SecureStore token; prior installed app binary was restored. Current visual evidence is from the restored Owner-tested app."
+  },
+  "business_mutations": false,
+  "result": "Authenticated iOS catalog photo rendering is visually confirmed on the restored Owner-tested app after DEV recovery. Latest-source iOS simulator install remains blocked by ad-hoc SecureStore access; cross-platform six-role acceptance remains open."
+}

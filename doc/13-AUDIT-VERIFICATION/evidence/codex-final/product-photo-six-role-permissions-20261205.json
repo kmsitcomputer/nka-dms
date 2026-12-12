@@ -1,0 +1,15 @@
+{
+  "tested_at": "2026-12-05",
+  "environment": "local DEV API localhost:19080; inactive QA-only product QA-CORR-20261204164256; no production or active catalog data touched.",
+  "role_upload_results": {
+    "CENTRAL": 201,
+    "BRANCH_OWNER": 403,
+    "BRANCH_ADMIN": 403,
+    "WAREHOUSE": 403,
+    "SALES": 403,
+    "PARTNER": 403
+  },
+  "expectation": "Pusat may upload; the five non-Central roles may not change catalog photos.",
+  "fixture": "one synthetic 1x1 PNG; central upload succeeded and returned HTTP 201; uploaded photo and media row were removed through the canonical delete endpoint (HTTP 200). No sample image was retained or used as a product packshot.",
+  "limitation": "Authorization only; does not replace the 22 exact verified Ultra Jaya packshots still required for activation."
+}

@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-09T17:10:00+07:00",
+  "checkpoint": "CP-149",
+  "scope": "Replace generic OpenAPI contracts for canonical Partner order list, create and detail endpoints",
+  "sourceHandlers": [
+    "apps/api/internal/server/handlers_sales.go:listPartnerOrders",
+    "apps/api/internal/server/handlers_sales.go:createPartnerOrder",
+    "apps/api/internal/server/handlers_sales.go:getPartnerOrder"
+  ],
+  "contractChanges": {
+    "GET /partner-orders": "Typed summary list with nullable assignee and persisted order status; describes branch/customer scoping and 50-row limit.",
+    "POST /partner-orders": "Typed bounded 1..200-item request using productId, total qtyPcs and optional qtyCartons; typed create envelope with id and orderNumber.",
+    "GET /partner-orders/{id}": "Typed detail envelope with scope IDs, assignedToMe and line quantity, stored PCS/carton prices, total and currentPricePcs fields.",
+    "statusEnum": ["submitted", "assigned", "claimed", "realized"]
+  },
+  "verification": {
+    "yamlParser": "js-yaml parse PASS",
+    "focusedSchemaAssertions": "6/6 PASS",
+    "sourceRouteMethodCoverage": "194/194, 0 missing",
+    "gitDiffCheck": "PASS",
+    "runtimePayloadProbe": "NOT RUN",
+    "redoclyLint": "NOT RUN"
+  },
+  "result": "Typed Partner order list/create/detail contracts now match the handler response shapes and current Mobile fields. CP-149 remains PARTIAL because other operations still use generic/partial schemas and broader runtime contract validation and lint remain outstanding."
+}

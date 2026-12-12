@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-06T18:02:20.959618+07:00",
+  "source": "Owner confirmation in this conversation; no retest requested",
+  "ownerStatement": "Foto-foto produk yang saat ini terpasang merupakan hasil upload Owner melalui Web.",
+  "scope": "Web is the Owner-used canonical product-photo upload path. Existing DEV media links and product-photo manifest remain the linked catalog records. Photos are shown in Web/Android/iOS catalog evidence; no claim is made that upload controls must be used from every client.",
+  "supportingExistingEvidence": [
+    "evidence/qwen-final/product-photo-manifest-20261206.json",
+    "evidence/qwen-final/web-central-product-all-photos-20261206.json",
+    "evidence/qwen-final/android-central-product-manager-runtime-20261206.json",
+    "evidence/qwen-final/ios-central-product-ui-20261206.json",
+    "evidence/qwen-final/cp024-dev-media-idempotency-runtime-20261206.json"
+  ],
+  "result": "OWNER_CONFIRMED_WEB_UPLOAD; existing product media display and API storage evidence retained"
+}

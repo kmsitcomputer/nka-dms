@@ -1,0 +1,11 @@
+{
+  "mode": "dry-run",
+  "filesRows": 27,
+  "hashedAfterRun": 27,
+  "blobsMissingOnDisk": [],
+  "duplicatePhotoGroups": [],
+  "orphanBlobsOnDisk": [
+    "6124b4ab-0e95-41dd-97fd-df1ab8a999e6",
+    "95fcb905-3e08-4eaa-8fae-4ef123a4ae01"
+  ]
+}

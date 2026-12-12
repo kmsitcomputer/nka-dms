@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-06",
+  "scope": "Current source checks for IMP-003 product pricing/media; no production access and no DEV catalog writes.",
+  "checks": [
+    {
+      "command": "cd apps/api && go test ./internal/server -run Test(ProductUnitPriceRoundsToNearestRupiahHalfUp|MediaDigestHexMatchesSHA256Vectors)$ -count=1",
+      "result": "PASS",
+      "output": "ok github.com/kmsitcomputer/nka-dms/apps/api/internal/server 1.019s",
+      "scope": "PCS rounding half-up cases and SHA-256 test vectors."
+    },
+    {
+      "command": "cd apps/web && npm run lint",
+      "result": "PASS",
+      "output": "tsc -b --pretty false; exit 0",
+      "scope": "Web TypeScript build check."
+    },
+    {
+      "command": "cd apps/mobile && node_modules/.bin/tsc --noEmit",
+      "result": "PASS",
+      "output": "exit 0",
+      "scope": "Mobile TypeScript check."
+    }
+  ],
+  "limits": [
+    "No price edit or scheduled price was submitted from iOS/Web in this check.",
+    "No full test suite was run.",
+    "These compile/unit checks do not constitute cross-platform product workflow acceptance."
+  ],
+  "relatedCleanupEvidence": "ios-price-schedule-fixture-cleanup-20261206.json"
+}

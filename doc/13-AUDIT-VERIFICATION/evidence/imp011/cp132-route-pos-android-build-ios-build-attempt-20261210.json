@@ -1,0 +1,42 @@
+{
+  "checkpoint": "CP-132",
+  "date": "2026-12-10",
+  "scope": "Daily Sales route stop to POS order or no-order reason; native build evidence",
+  "route_order_e2e": {
+    "result": "PASS on disposable DEV clone",
+    "evidence": "cp132-visit-order-outcome-isolated-dev-20261210.json",
+    "cases": [
+      "GPS check-in accepted",
+      "checkout without sale and without reason rejected with NO_ORDER_REASON_REQUIRED",
+      "checkout without sale and with reason accepted and reason persisted in visit history",
+      "POS sale in pending_verification state counted as order and checkout required no no-order reason",
+      "clone and test data removed; canonical DEV unchanged"
+    ]
+  },
+  "android": {
+    "build": "Release assembleRelease PASS",
+    "artifact": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "sha256": "f0f103ea31d8d2fc370066e108e158c699549ee96e2ad1e73a10ab6a9856cda6",
+    "runtime_installed": false,
+    "runtime_acceptance": "NOT_VERIFIED"
+  },
+  "ios_simulator": {
+    "release_project_build": "FAILED: Xcode Swift module maps for Expo targets were absent because the project was built directly instead of via CocoaPods workspace",
+    "workspace_debug_build": "FAILED after CocoaPods install and clean build: ExpoSQLite Swift target cannot resolve vendored exsqlite3_* declarations. Setting SWIFT_ENABLE_EXPLICIT_MODULES=NO did not resolve it. Attempting a bridging header is invalid for this framework target and was reverted. No package/node_modules patch retained.",
+    "runtime_installed": false,
+    "runtime_acceptance": "NOT_VERIFIED",
+    "physical_device_signing": "NOT_TESTED",
+    "javascript_bundle_export": {
+      "result": "PASS: Expo iOS bundle export from current shared source",
+      "bundle": "/tmp/nka-cp132-ios-current-export/_expo/static/js/ios/index-d5a6e2e31280d9830fd3c6f7d06462b3.hbc",
+      "sha256": "2ac8f921448ac9185dfc443eb3e878f1aaae5ffc16a901b2f6c37d7a78bcd17b",
+      "bytes": 3970117,
+      "native_runtime": "NOT_VERIFIED"
+    }
+  },
+  "disk": {
+    "available_after_build": "16 GiB",
+    "cleanup": "No simulator/cache data deleted; currently used iPhone and Android emulators preserved"
+  },
+  "acceptance": "CP-132 remains PARTIAL. Android build success does not constitute runtime acceptance; iOS native build blocker remains open; wider role/platform acceptance remains open."
+}

@@ -1,0 +1,25 @@
+{
+  "checkpoint": "CP-135",
+  "date": "2026-12-10",
+  "scope": "Dashboard KPI visual improvement across role dashboards and Central interactive runtime check",
+  "change": "Shared KpiCard now displays an accent-matched domain icon, consistent card hierarchy, compact mobile stacking, and preserved full-width numeric values. Each dashboard role supplies an icon for its metrics.",
+  "validation": {
+    "webTypeScript": "PASS",
+    "viteProductionBuild": "PASS",
+    "dockerWebImageBuild": "PASS",
+    "devWebImage": "sha256:f84a58c61a82b728879bd9eacfbdd62fcd4450db2ded2fb4b489bfb951886942",
+    "devWebContainer": "c42c68a27bdbf3187847296e73d41f1b8cb410efa485bb83c83c19d0f9b1602b",
+    "vhost": "HTTP 200; serves index-Da0N6NWo.js and index-CPPehQTM.css",
+    "headlessCentral": {
+      "login": "PASS",
+      "dashboard": "PASS",
+      "kpiCards": 5,
+      "iconKpiCards": 5,
+      "firstKpiNavigation": "/sales",
+      "browserErrors": 0,
+      "dashboardApiFailures": 0,
+      "screenshot": "cp135-central-kpi-icons-dev-20261210.png"
+    }
+  },
+  "limitations": "Only Central runtime was opened for this visual change. Other role icons are covered by the TypeScript/project build but were not separately opened. The detailed locked dashboard mockups still contain broader header, composition and metric-density differences. Full role, page, dark/light, Web/Android/iOS visual parity remains open; CP-135 remains PARTIAL. No business transaction or mutation was performed."
+}

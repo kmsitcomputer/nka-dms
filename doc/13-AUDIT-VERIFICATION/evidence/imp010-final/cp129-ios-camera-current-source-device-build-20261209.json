@@ -1,0 +1,44 @@
+{
+  "checkpoint": "CP-129",
+  "date": "2026-12-09",
+  "scope": "Current-source iOS camera path build verification only",
+  "implementation": {
+    "capturePath": "Field camera action on iOS calls expo-image-picker launchCameraAsync, persists the returned image into the app document directory, then uses the existing offline photo queue.",
+    "recovery": "Picker errors offer the in-app CameraView fallback and iOS Settings guidance; CameraView mount has an explicit timeout and error state.",
+    "permissions": "Camera and photo library descriptions are present in app config and the packaged iPhoneOS Info.plist."
+  },
+  "verification": {
+    "typescript": "PASS: node_modules/typescript/bin/tsc --noEmit -p apps/mobile/tsconfig.json",
+    "ios_export": {
+      "command": "EXPO_PUBLIC_API_URL=https://nkadms.kmsit.localhost node_modules/expo/bin/cli export --platform ios --output-dir /tmp/nka-imp129-ios-export-current-20261209 (run from apps/mobile)",
+      "result": "PASS",
+      "bundle": "/tmp/nka-imp129-ios-export-current-20261209/_expo/static/js/ios/index-e43a139730987fe61fc3e798f031259f.hbc",
+      "sha256": "69206ff5cbe21c49837d24ac82b8fe131891293d58aef2dcf27441541d939af6",
+      "cameraRecoveryStringsPresent": [
+        "Kamera iPhone tidak terdeteksi",
+        "Kamera perangkat tidak merespons",
+        "Coba kamera aplikasi",
+        "Buka Pengaturan",
+        "onCameraReady"
+      ]
+    },
+    "iphoneosReleaseBuild": {
+      "command": "xcodebuild -workspace NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath /tmp/NKA-CP129-current-iphoneos-20261209 CODE_SIGNING_ALLOWED=NO build",
+      "result": "BUILD SUCCEEDED",
+      "artifact": "/tmp/NKA-CP129-current-iphoneos-20261209/Build/Products/Release-iphoneos/NKADMS.app",
+      "size": "42 MiB",
+      "signed": false,
+      "executableSha256": "174bf4ca5976f35a9e717cbcc243ee696adfc15ca9aff3896c3d6ef76954ad06",
+      "mainJsBundleSha256": "c73f8847133bb3859881cde7acffdf1d456a39eb109c89ef723fda658bbd8d67",
+      "builtCameraPermission": "NKA-DMS memerlukan kamera untuk mengambil foto bukti kunjungan dan transaksi.",
+      "builtPhotoPermission": "NKA-DMS memerlukan akses foto untuk memilih bukti kunjungan dan transaksi."
+    }
+  },
+  "physicalDevice": {
+    "devicectl": "No devices found.",
+    "availableCodeSigningIdentities": 0,
+    "physicalCameraCapture": "NOT VERIFIED: no connected iPhone and no signing identity are available to install this device build."
+  },
+  "scopeGuard": "No Android camera, Android/iOS visit sync, Android/iOS photo sync, primary DEV data, or production service was retested or changed.",
+  "status": "PARTIAL"
+}

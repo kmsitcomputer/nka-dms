@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-12",
+  "environment": "NKA-DMS DEV API localhost:19080",
+  "method": "authenticated POST /api/v1/routing/directions",
+  "role": "SALES",
+  "profile": "motorcycle",
+  "httpStatus": 200,
+  "requestCoordinates": [
+    {
+      "longitude": 107.6737671,
+      "latitude": -6.9467449
+    },
+    {
+      "longitude": 107.6747,
+      "latitude": -6.9468
+    }
+  ],
+  "routeGeometry": {
+    "coordinates": [
+      [
+        107.673767,
+        -6.946811
+      ],
+      [
+        107.673929,
+        -6.946812
+      ],
+      [
+        107.674652,
+        -6.946814
+      ],
+      [
+        107.674652,
+        -6.946799
+      ]
+    ],
+    "type": "LineString"
+  },
+  "distance_m": 99.5,
+  "duration_s": 19.6,
+  "warnings": [],
+  "request_id": "req_f13f146dac972bd1",
+  "sessionLoggedOut": true,
+  "credentialsOmitted": true,
+  "productionTouched": false
+}

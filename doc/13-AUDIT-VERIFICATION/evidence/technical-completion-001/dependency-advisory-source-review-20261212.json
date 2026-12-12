@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "scope": "Fresh npm advisory report and source/lockfile compatibility inspection; no dependency mutation.",
+  "npmAuditCounts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 36,
+    "high": 7,
+    "critical": 1,
+    "total": 44
+  },
+  "npmAuditOmitDevCounts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 36,
+    "high": 7,
+    "critical": 1,
+    "total": 44
+  },
+  "criticalAndHigh": [
+    {
+      "package": "@expo/cli",
+      "reason": "npm fix proposes Expo 58.1.3, a major upgrade from the locked Expo 52 line."
+    },
+    {
+      "package": "@xmldom/xmldom",
+      "reason": "transitive through Expo; same major Expo remediation."
+    },
+    {
+      "package": "cacache",
+      "reason": "transitive through Expo; same major Expo remediation."
+    },
+    {
+      "package": "postcss",
+      "reason": "transitive Expo Metro configuration; same major Expo remediation."
+    },
+    {
+      "package": "tar",
+      "reason": "critical transitive Expo tooling advisory; npm fix proposes Expo 58.1.3."
+    },
+    {
+      "package": "query-string",
+      "reason": "direct package used by expo-router runtime; npm proposes 10.0.1 major migration. Existing source/current lock depend on 7.1.3."
+    },
+    {
+      "package": "image-size",
+      "installed": "1.2.1",
+      "parent": "metro 0.81.5",
+      "parentRange": "^1.0.2",
+      "reason": "Metro pins the 1.x API, while patched 2.x removes the synchronous API used by the parent; override is not treated as safe without a compatible Metro upgrade."
+    }
+  ],
+  "decision": "No npm audit fix --force and no major Expo upgrade. No dependency/lockfile changed. Track the unresolved high/critical advisories as an Owner-input/architecture-lock limitation, not as a technical CP-149 completion blocker.",
+  "sources": [
+    "https://github.com/advisories/GHSA-5p2g-fcmc-qvqq",
+    "https://www.npmjs.com/package/image-size?activeTab=versions",
+    "https://github.com/image-size/image-size/releases",
+    "https://docs.expo.dev/versions/latest/sdk/securestore/"
+  ],
+  "rawAuditSha256": "a2886d80fc4f53e5ae42106e706bf0adccb325312e80e673242422d1ab7a4980",
+  "packageLockSha256": "de098961b75750e1ad114dd70b65bcd5c1b5780ce4819a0a7585756b568cc33d"
+}

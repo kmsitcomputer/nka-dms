@@ -1,0 +1,40 @@
+{
+  "checkpoint": "CP-129",
+  "date": "2026-12-09",
+  "status": "PARTIAL",
+  "scope": "iOS camera report follow-up: app startup recovery and physical-device camera diagnostics",
+  "rootCause": {
+    "observed": "The newly built iOS app displayed a black screen and terminated its React tree with Cannot find native module ExpoTaskManager.",
+    "nativeProject": "apps/mobile/ios Podfile.lock did not include EXTaskManager or ExpoBackgroundFetch although expo-task-manager and expo-background-fetch are declared dependencies and used by the app.",
+    "remediation": "Ran pod install in apps/mobile/ios. CocoaPods installed EXTaskManager 12.0.6 and ExpoBackgroundFetch 13.0.6; Podfile.lock and generated Pods were refreshed."
+  },
+  "cameraRecoveryChange": "If the iOS native camera picker throws, the field photo flow now presents options to try the in-app CameraView path or open iPhone Settings. Successful capture still uses persistent local photo storage and the existing offline queue.",
+  "verification": {
+    "mobileTypescript": "PASS: npm exec -- tsc --noEmit -p apps/mobile/tsconfig.json (exit 0)",
+    "podInstall": "PASS: pod install; 92 dependencies and 92 pods installed; EXTaskManager and ExpoBackgroundFetch present in lockfile.",
+    "iosReleaseSimulatorBuild": "PASS: xcodebuild Release iphonesimulator build exited 0 after CocoaPods sync; built binary and JS bundle hashes recorded below.",
+    "isolatedSimulatorInstallAndLaunch": "PASS: installed and launched on EFC290EC-1B47-4F46-8F71-2106F7A048AE; screenshot shows NKA-DMS login screen rather than black screen.",
+    "runtimeCrashLog": "PASS: scoped last-30-second simulator log query returned no Cannot find native module or Unhandled JS Exception entries.",
+    "recoveryBundleStrings": "PASS: release main.jsbundle contains “Kamera iPhone tidak terdeteksi” and “Coba kamera aplikasi”. This validates packaged recovery copy, not camera capture.",
+    "builtCameraUsageDescription": "NKA-DMS memerlukan kamera untuk mengambil foto bukti kunjungan dan transaksi.",
+    "simulatorScreenshot": "evidence/imp010-final/cp129-ios-launch-after-taskmanager-pods-20261209.png",
+    "iosReleaseIphoneOsGenericBuild": "PASS: xcodebuild Release generic/platform=iOS exited 0 after Pod sync; CODE_SIGNING_ALLOWED=NO; this is a compile artifact only and was not installed on hardware."
+  },
+  "sha256": {
+    "fieldSource": "15c16616a52367ae773dc73ffaed2d00a3d99f83d3ff2d02598b1f629f662a33",
+    "podfileLock": "8e11c67137a5148e5513827d513491c4abe31dda1a38334a31c4d5fd515854ac",
+    "simulatorExecutable": "9a2a634e0317bcfeefa79dd8628a3f1b80764357479df129e279e14440cc874d",
+    "mainJsBundle": "c90afe5f9f2518e327103a3fe86fe733e79a51e091c78b738c78a3f1aedabac0",
+    "launchScreenshot": "2d92c9eb83a666e1f5c522592a664164e8737797d75df8565af235047c57742f",
+    "iphoneOsExecutable": "a1538d0df8093334f61fc2e890374a2d04460b57cf60ad128e2620044f3b2397",
+    "iphoneOsMainJsBundle": "543c4a0ed6ffc9a977a39b3f049d6fc1f2d43064d7ddfcdc3ba665d1c508dced"
+  },
+  "limitations": [
+    "iOS Simulator has no physical iPhone camera; the recovery prompt and capture callback were not exercised there.",
+    "xcrun devicectl list devices reports No devices found.",
+    "security find-identity reports 0 valid code-signing identities, so this environment cannot install the build on a physical iPhone.",
+    "Physical iPhone camera detection/capture therefore remains unverified; Android OS background retry remains separately open."
+  ],
+  "productionOrPrimaryDevMutation": false,
+  "iphoneOsArtifact": "/Volumes/Data/Developer/NKA-DMS-CP122-QA-Device/Build/Products/Release-iphoneos/NKADMS.app (unsigned)"
+}

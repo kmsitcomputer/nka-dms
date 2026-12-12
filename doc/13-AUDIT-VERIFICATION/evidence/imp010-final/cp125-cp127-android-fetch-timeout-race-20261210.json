@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-10",
+  "checkpoints": [
+    "CP-125",
+    "CP-127"
+  ],
+  "purpose": "Verify current-source Android background retry after correcting a React Native fetch timeout that did not settle on AbortController abort.",
+  "sourceChanges": {
+    "backgroundTask": "Transient failures return BackgroundTaskResult.Success so the periodic WorkManager request remains scheduled.",
+    "networkTimeout": "withSyncRequestTimeout now races the request against a rejecting timer and aborts the signal; this enforces a wall-clock upper bound even if React Native fetch ignores abort.",
+    "typecheck": "TypeScript --noEmit passed.",
+    "releaseBuild": "Android Release BUILD SUCCESSFUL; APK installed on isolated emulator-5558.",
+    "sha256": {
+      "apps/mobile/src/offline/backgroundSyncTask.ts": "6313def8fddab2390a689cbaae1128ab29aea3c88f3398386bcc5c30022db68f",
+      "apps/mobile/src/offline/sync.ts": "0d843ad5016408335f6d0b6cbe809c4b873e5133f8a1b00cc9a83bd9328059a6",
+      "apps/mobile/src/api.ts": "a1c63b8872991e8ec1b091385dc6b24f771ce08605ea968d92de721dee072e58",
+      "apps/mobile/android/app/build/outputs/apk/release/app-release.apk": "faa03a6b27f5dd922674f625415b1448fc489866628e6324dda9eb610c23cc8b",
+      "apps/mobile/android/app/build/generated/assets/createBundleReleaseJsAndAssets/index.android.bundle": "0d029cd7a983b86764e33412802d175ae5aed465a1a77f1071610674d9f5bbf0"
+    }
+  },
+  "runtime": {
+    "environment": "Android API 37 emulator-5558; cloned DEV API container nka-imp010-clone-api-current; emulator-5554 untouched.",
+    "scheduler": "JobScheduler started Expo BackgroundTaskWork for task nka-offline-sync while app Activity was backgrounded; BackgroundTaskConsumer logged Executing task.",
+    "apiOutage": "Clone API stopped briefly and restored; healthz returned HTTP 200 after restoration.",
+    "jsCallback": "No [NKA-BG-SYNC] task-start or worker completion marker appeared in the isolated run. Worker remained active after >3 minutes; native callback invocation is not equivalent to JS task completion.",
+    "assessment": "INCONCLUSIVE. This does not verify offline retry, timeout race completion, or rescheduling after a failed sync. It identifies a remaining native-to-JS headless execution hang on this AVD path.",
+    "businessData": "No sale, visit, photo, or other QA business record was created in this attempt."
+  },
+  "cleanup": {
+    "cloneApi": "restored and /healthz returned HTTP 200.",
+    "avdWifi": "left enabled and validated.",
+    "production": "not accessed.",
+    "ownerAcceptedVisitPhotoFlows": "not retested."
+  },
+  "status": {
+    "CP-125": "PARTIAL",
+    "CP-127": "PARTIAL"
+  }
+}

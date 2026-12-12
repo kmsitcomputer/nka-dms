@@ -1,0 +1,45 @@
+{
+  "verified_at": "2026-12-05 Asia/Jakarta",
+  "environment": "local DEV API; source-built image currently running; GET-only checks; no prices changed",
+  "api_image_id": "sha256:4c3c9b4feeb759123f74958753f547c67acac85aefcfd1584ed231c4c8ba537e",
+  "running_binary_sha256": "a264b6a33b0e18541f64afbf5439f72db30f8d5de506b1d7f3fc39a03b2ac81b",
+  "roles": [
+    {
+      "role": "CENTRAL",
+      "valid_product_id_http": 200,
+      "history_count": 1,
+      "missing_product_id_http": 400
+    },
+    {
+      "role": "BRANCH_OWNER",
+      "valid_product_id_http": 200,
+      "history_count": 1,
+      "missing_product_id_http": 400
+    },
+    {
+      "role": "BRANCH_ADMIN",
+      "valid_product_id_http": 200,
+      "history_count": 1,
+      "missing_product_id_http": 400
+    },
+    {
+      "role": "WAREHOUSE",
+      "valid_product_id_http": 200,
+      "history_count": 1,
+      "missing_product_id_http": 400
+    },
+    {
+      "role": "SALES",
+      "valid_product_id_http": 200,
+      "history_count": 1,
+      "missing_product_id_http": 400
+    },
+    {
+      "role": "PARTNER",
+      "valid_product_id_http": 200,
+      "history_count": 1,
+      "missing_product_id_http": 400
+    }
+  ],
+  "notes": "Six authorized roles read an existing product price history; missing productId was rejected with 400. No mutation endpoints called."
+}

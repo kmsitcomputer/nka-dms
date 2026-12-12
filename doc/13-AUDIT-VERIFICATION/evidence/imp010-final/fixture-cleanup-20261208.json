@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-08T09:06:04.299444+00:00",
+  "environment": "DEV-only QA cleanup; camera test used an isolated clone and was removed after evidence capture",
+  "removedResources": [
+    "container nka-imp010-test-api",
+    "database nka_imp010_test",
+    "volume nka_imp010_media",
+    "container nka-imp010-android-api",
+    "database nka_imp010_androidqa",
+    "volume nka_imp010_android_media",
+    "Android emulator QA app local data com.niaga.kitaabadi.dms",
+    "container nka-imp010-cam-api",
+    "database nka_imp010_camqa",
+    "volume nka_imp010_cam_media",
+    "container nka-imp010-radius-api",
+    "database nka_imp010_radiusqa",
+    "volume nka_imp010_radius_media"
+  ],
+  "verification": {
+    "testApiContainerAbsent": true,
+    "testDatabaseAbsent": true,
+    "testMediaVolumeAbsent": true,
+    "androidApiContainerAbsent": true,
+    "androidDatabaseAbsent": true,
+    "androidMediaVolumeAbsent": true,
+    "androidAppLocalDataCleared": true,
+    "primaryDevApiHealth": "HTTP 200 /healthz; authenticated Sales login probe HTTP 401, bootstrap not verified",
+    "cameraApiContainerAbsent": true,
+    "cameraDatabaseAbsent": true,
+    "cameraMediaVolumeAbsent": true,
+    "radiusApiContainerAbsent": true,
+    "radiusDatabaseAbsent": true,
+    "radiusMediaVolumeAbsent": true
+  },
+  "production": "untouched"
+}

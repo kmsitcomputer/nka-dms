@@ -1,0 +1,16 @@
+{
+  "built_at": "2026-12-11T17:05:40.858113+00:00",
+  "scope": "Latest-source iOS simulator Release build/install and launch only; no distribution signing, no Owner/business workflow acceptance claimed",
+  "command": "NODE_ENV=production EXPO_PUBLIC_API_URL=http://localhost:19080 xcodebuild -workspace apps/mobile/ios/NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphonesimulator -destination id=FA929BE3-3453-492E-8634-B5C2FF6A7288 -derivedDataPath /Volumes/Data/Developer/DerivedData/NKA-DMS-current-20261211 CODE_SIGNING_ALLOWED=NO build",
+  "build": "PASS",
+  "build_log": "/tmp/nka-ios-build-20261212.log",
+  "installed": "PASS",
+  "simulator": "iPhone 17 Pro, iOS 26.5, FA929BE3-3453-492E-8634-B5C2FF6A7288",
+  "display_name": "Niaga Kita",
+  "bundle_identifier": "com.niaga.kitaabadi.dms",
+  "binary_sha256": "683620788ad69e0ddc95be790d8aa5ed2f994c894d9f6f012307531dbfe394fb",
+  "embedded_js_sha256": "fc5cd39a4ccea2eea4f1b38bb5e5fb61cfc47029a9b87ae6ed454cc35114b699",
+  "launch": "PASS; current-source Niaga Kita login screen rendered",
+  "screenshot": "iphone17pro-latest-release-launch-20261212.png",
+  "signing": "CODE_SIGNING_ALLOWED=NO simulator artifact; distribution certificate/signature not tested."
+}

@@ -1,0 +1,12 @@
+{
+  "verified_at": "2026-12-11T17:09:39.445463+00:00",
+  "scope": "Read-only latest-source Android Warehouse dashboard, Light/Dark theme display and basic DEV login/bootstrap",
+  "apk_sha256": "0e6ced99d31f6cecdba13b786b9ed5181c5a5052797e89e698b0fea0411a8ade",
+  "account": "warehouse@niagakitaabadi.com",
+  "login": "PASS; WAREHOUSE \u00b7 TST1 rendered with 26 SKUs and 8,335 PCS",
+  "theme_toggle": "PASS; account theme control switched Dark to Light and reloaded dashboard",
+  "dark_screenshot": "evidence/imp011/cp132-password-change/android-warehouse-dashboard-20261211.png",
+  "light_screenshot": "evidence/imp011/cp135-android-warehouse-light-20261211.png",
+  "server_mutations": "No business data writes; login/device registration/bootstrap only",
+  "limits": "One role and dashboard only; no all-role/all-screen mobile visual parity claimed."
+}

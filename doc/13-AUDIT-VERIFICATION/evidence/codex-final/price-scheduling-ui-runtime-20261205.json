@@ -1,0 +1,33 @@
+{
+  "verified_at": "2026-12-05 Asia/Jakarta",
+  "scope": "Central product master scheduled-effective-price UI source/runtime readiness",
+  "web": {
+    "vite_build": "PASS",
+    "dev_image_id": "sha256:d7816328391777a55666c641585b906505664757b6250c80a803be7d79838ce8",
+    "running_image_matches_built_image": true,
+    "local_https_vhost_http": 200,
+    "served_bundle": "index-CywdMNgk.js",
+    "schedule_label_in_source": "Jadwalkan harga (opsional)"
+  },
+  "android": {
+    "gradle_assembleRelease": "PASS",
+    "apk_sha256": "13e7762ba0bf27512f0944c9ff23d92bc7a1634e0404903c46f7c7327ecf8a7d",
+    "installed_base_apk_sha256": "13e7762ba0bf27512f0944c9ff23d92bc7a1634e0404903c46f7c7327ecf8a7d",
+    "installed_hash_matches_build": true,
+    "emulator": "emulator-5556 / Android API 37",
+    "authenticated_role": "CENTRAL",
+    "form_screen_visible": true,
+    "screenshot": "android-central-product-schedule-form-20261205.png",
+    "form_submitted": false
+  },
+  "catalog_integrity": {
+    "sku": "UJ-SAJ-250",
+    "price_carton": 123000,
+    "price_pcs": 5125,
+    "history_rows": 1,
+    "unchanged_from_baseline": true
+  },
+  "mobile_typescript": "PASS",
+  "web_typescript": "PASS",
+  "limitations": "Form render verified on Android Central; an interactive scheduled-price form submission was intentionally not made from the existing active catalog SKU. Future scheduling and six-role history behavior are separately verified via temporary DEV API fixture and cleaned."
+}

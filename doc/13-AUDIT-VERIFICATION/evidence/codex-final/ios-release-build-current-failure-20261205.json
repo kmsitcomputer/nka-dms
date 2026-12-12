@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Jakarta",
+  "checkpoint": "CP-144",
+  "imp": "IMP-011",
+  "status": "PARTIAL",
+  "command": "xcodebuild -workspace ios/NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphonesimulator -destination id=FA929BE3-3453-492E-8634-B5C2FF6A7288 -derivedDataPath /Users/kmsitcomputer/Library/Developer/Xcode/DerivedData/NKADMS-fiaacpuiqlfbyhgtedzbdodragyb ARCHS=x86_64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build -quiet",
+  "exit_code": 65,
+  "result": "BUILD FAILED",
+  "errors": [
+    "expo-sqlite SQLiteModule.swift cannot resolve exsqlite3_open/exsqlite3_exec/exsqlite3_step and related declarations"
+  ],
+  "pod_install": "success; restored missing expo-sqlite vendored sqlite3.c and sqlite3.h, but rebuild still failed",
+  "runtime_claim": "No iOS install, launch, authenticated workflow, or acceptance claimed",
+  "disk": {
+    "volume_gib": 240,
+    "used_gib": 200,
+    "available_gib": 14,
+    "capacity_percent": 94
+  },
+  "docker": {
+    "containers_total": 48,
+    "containers_active": 42,
+    "images_total": 35,
+    "images_size_gib": 12.65,
+    "volumes_total": 105,
+    "volumes_size_gib": 1.548,
+    "build_cache_entries": 60,
+    "build_cache_size_gib": 4.101,
+    "build_cache_reclaimable_mib": 687.4,
+    "cleanup_performed": false
+  }
+}

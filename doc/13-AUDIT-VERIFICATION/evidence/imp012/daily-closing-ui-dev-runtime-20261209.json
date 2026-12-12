@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-09",
+  "scope": "Daily closing UI and DEV runtime continuation for CP-132/133/134; CP status remains PARTIAL.",
+  "implementation": {
+    "web": "Added Closing Harian to the actual roleMenuGroups used by AppShell for BRANCH_OWNER and BRANCH_ADMIN. Web route and screen are wired.",
+    "mobile": "Added Closing Harian to BRANCH_ADMIN More menu; BRANCH_OWNER menu already routed to the screen. Removed the misleading CENTRAL menu item because the closing endpoint is branch-scoped.",
+    "api": "Rebuilt local docker-api image and recreated only docker-api-1 using the current container NKA_* environment values, preserving routing/provider credentials and media volume."
+  },
+  "verification": {
+    "web_build": "PASS: Vite 6.4.6 production build, 20.02s; existing large-chunk warning only.",
+    "mobile_typescript": "PASS: npx tsc --noEmit.",
+    "mobile_export": "PASS: Expo Metro export for Android and iOS; produced current-source HBC bundles.",
+    "web_browser": "PASS against the served local HTTPS DEV vhost with mocked auth/preview: BRANCH_ADMIN and BRANCH_OWNER both show their active menu entry; blocked state disables finalization; ready state enables it; JS errors 0; finalization calls 0. Screenshots attached.",
+    "dev_api_image": {
+      "image": "sha256:f6764d37b194c5bfc1858aac956bc3be879e1c6d0c4587825829e5054dd243c6",
+      "container_image_matches_tag": true,
+      "binary_sha256": "cea1aa955a11ce5dbe60c3e46ceb75f8decef01c296b8b2b67e75c6a320a5472",
+      "container_binary_matches_image": true
+    },
+    "dev_api_runtime": "PASS read-only preview against rebuilt DEV API for cabang1@niagakitaabadi.com (BRANCH_OWNER) and adm1@niagakitaabadi.com (BRANCH_ADMIN): login/auth/me/preview 200, closingFinalized=false and ready=true, logout 204. No finalize or transaction mutation.",
+    "dev_health": "PASS: local vhost /healthz and / both HTTP 200; PostgreSQL and Redis healthy.",
+    "physical_acceptance": "NOT CLAIMED: no Android/iOS page runtime, finalization mutation, or six-role acceptance in this slice."
+  },
+  "screenshots": {
+    "daily-closing-branch_admin-20261209.png": "81a2abc01723ecd7cefb3ea5066e731a00b9505405f2a9d750e2167960f37ed0",
+    "daily-closing-branch_owner-20261209.png": "09d7e17f703f94bd57735d7941fd8b1686f1ac25f8de30c0862a4e7998949562"
+  },
+  "source_sha256": {
+    "web_role_menu": "59417756dd8e2d2b5e71776a4a7f64368a6402f3db6750cfdb7467b813dc5a3a",
+    "web_route": "48870c3cdf8d9d1315ebfa780089d789811ba4961fb23c1f544eb306a45cb1c7",
+    "web_screen": "36043967b51f9ae82d55e9e39e6056d7219970a1589e594f05dd15c19c750d3e",
+    "mobile_role_menu": "43a0678e5e9e9d612cce0041d2b0ba4199db7c7f680e288c11a3d206f2d02c61",
+    "mobile_screen": "66032db0af46b16ec4c62ad0bdb99e076a271b75561d1ba6fac7ba552e12cfc6",
+    "api_handler": "16abe32c261b5703224c547faa1caff5e697e365801ba69cca9dc5d5299aea12",
+    "api_routes": "8fd7f921b4b71c43b7bb0070a8b1a5ba2b6f5975130b4e3d5af7a749b542bf24",
+    "openapi": "fda93e5a014adea1ddc9413e8ef4e05352432ce7899dfcc2d5b6b3f62dfdbaa4"
+  },
+  "runtime_images": {
+    "api": {
+      "imageId": "sha256:f6764d37b194c5bfc1858aac956bc3be879e1c6d0c4587825829e5054dd243c6",
+      "containerId": "431d956841cf495beabb77c0c3b708f4412a7d92c166dfea5735e3c2df765aad",
+      "containerImageMatchesTag": true,
+      "binarySha256": "cea1aa955a11ce5dbe60c3e46ceb75f8decef01c296b8b2b67e75c6a320a5472"
+    },
+    "web": {
+      "imageId": "sha256:8bc51b757af1f498f7b03ead1415b9fee00638c48e40decf72a7ba2bf4d28753",
+      "containerId": "ed87b799f6616d20dcb6f5369299dd6fd560cd056882e19624b7f4e746bb9f9a",
+      "containerImageMatchesTag": true,
+      "servedBundleSha256": "d25f57529d0cc2b739d26c8f3de6fdbf46d00ffddc54ca7e39ed336a1b988002",
+      "servedBundleMatchesLocalBuild": true
+    }
+  },
+  "mobile_export_sha256": {
+    "metadata.json": "160788c8145866d63db11136c456431688fc0952002c66d83684b521102ec206",
+    "android_entry.hbc": "faa5ee4943af8e0f504e6fa3e6e8cee0677c88358bc98b6fa9058f5145b5ef8e",
+    "ios_entry.hbc": "3fe07bad9b6714fed0d986f2764d952724a0ebad1a1f96ddb5bd41a793860a25"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "scope": "IMP-010 CP-119 iOS customer registration gallery picker only",
+  "environment": "NKA DEV API and dedicated iPhone 17 Pro iOS 26.5 simulator FA929BE3-3453-492E-8634-B5C2FF6A7288",
+  "source": "apps/mobile/src/native/fieldTools.ts iOS ImagePicker path",
+  "checks": {
+    "mobile_typescript": "PATH=/Users/kmsitcomputer/.local/node/node-v22.23.4-darwin-x64/bin:$PATH npm exec -- tsc --noEmit -p apps/mobile/tsconfig.json: exit 0",
+    "ios_simulator_build": "xcodebuild workspace NKADMS.xcworkspace, scheme nkadms, Release iphonesimulator, simulator destination: BUILD SUCCEEDED with local simulator code signing enabled",
+    "app_install_and_launch": "PASS; app installed/launched from the current-source Release simulator build",
+    "sales_authentication": "PASS; DEV Sales test account authenticated and dashboard loaded",
+    "registration_map": "PASS; map tiles rendered on customer registration form",
+    "photos_permission": "PASS; iOS Photos permission prompt shown and full access granted in dedicated simulator",
+    "gallery_picker": "PASS; native iOS Photos picker opened and showed 9 simulator photo assets",
+    "asset_selection": "PASS; isolated CP-119 QA image selected and displayed as registration form preview"
+  },
+  "build_binary_sha256": "130822cbd8d3f13746ef3a0fcd37063f7254701986471983a0a07986f5fc3e8e",
+  "side_effects": "No customer form was saved; no backend upload, customer record, transaction, or other business data was created or modified. Photo assets were existing isolated simulator QA media.",
+  "screenshots": [
+    "evidence/qwen-final/cp119-ios-gallery-20261208/native-photo-picker.png",
+    "evidence/qwen-final/cp119-ios-gallery-20261208/selected-photo-preview.png"
+  ],
+  "limitations": [
+    "iOS offline customer Save, queued photo persistence, reconnection upload and canonical sync lifecycle were not run.",
+    "Background retry and full cross-platform lifecycle remain unverified."
+  ],
+  "result": "PASS for iOS gallery launch, asset selection and preview only; CP-119 remains PARTIAL."
+}

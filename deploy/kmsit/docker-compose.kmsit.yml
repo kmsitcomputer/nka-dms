@@ -1,0 +1,123 @@
+# NKA-DMS production stack adapted for the shared kmsit BT-panel server.
+# Differences vs deploy/docker/docker-compose.prod.yml:
+#   * TLS terminates at the HOST BT nginx vhost (niagakitaabadi.com.conf),
+#     so the NKA nginx container serves plain HTTP and binds ONLY to
+#     127.0.0.1:18087 (host 80/443 are owned by BT nginx).
+#   * nginx is built from Dockerfile.web (bakes the SPA + nka-dms-web.conf,
+#     which proxies /api/ to api:8080 internally).
+# Run from a checkout of this repo on the server with a root-only production
+# env file. The Owner has authorized this release; validate backup and env first.
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.api
+    restart: unless-stopped
+    environment:
+      NKA_ENV: production
+      NKA_DATABASE_URL: ${NKA_DATABASE_URL}
+      NKA_REDIS_URL: redis://redis:6379/0
+      NKA_SESSION_SECRET: ${NKA_SESSION_SECRET}
+      NKA_STORAGE_PATH: /data/media
+      NKA_CORS_ORIGINS: ${NKA_CORS_ORIGINS}
+      NKA_KMSIT_ROUTING_BASE_URL: ${NKA_KMSIT_ROUTING_BASE_URL}
+      NKA_KMSIT_ROUTING_API_KEY: ${NKA_KMSIT_ROUTING_API_KEY}
+      NKA_KMSIT_ROUTING_OSRM_CAR_URL: ${NKA_KMSIT_ROUTING_OSRM_CAR_URL}
+      NKA_KMSIT_ROUTING_OSRM_MOTORCYCLE_URL: ${NKA_KMSIT_ROUTING_OSRM_MOTORCYCLE_URL}
+      NKA_FCM_SERVICE_ACCOUNT_JSON: ${NKA_FCM_SERVICE_ACCOUNT_JSON:-}
+      NKA_FCM_SERVICE_ACCOUNT_FILE: ${NKA_FCM_SERVICE_ACCOUNT_FILE:-}
+      NKA_APNS_KEY_FILE: ${NKA_APNS_KEY_FILE:-}
+      NKA_APNS_KEY_ID: ${NKA_APNS_KEY_ID:-}
+      NKA_APNS_TEAM_ID: ${NKA_APNS_TEAM_ID:-}
+      NKA_APNS_TOPIC: ${NKA_APNS_TOPIC:-}
+      NKA_APNS_PRODUCTION: ${NKA_APNS_PRODUCTION:-false}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 15s
+    volumes:
+      - media_data:/data/media
+      - backup_data:/data/backups
+      - ${NKA_PUSH_CREDENTIALS_DIR:-./push-secrets}:/run/nka-secrets:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    networks:
+      - default
+      - kmsit-routing
+
+  migrate:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.migrate
+    environment:
+      GOOSE_DRIVER: postgres
+      GOOSE_DBSTRING: ${NKA_DATABASE_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.worker
+    restart: unless-stopped
+    environment:
+      NKA_DATABASE_URL: ${NKA_DATABASE_URL}
+      NKA_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  nginx:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18087:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  default:
+    name: nka-dms-prod
+  kmsit-routing:
+    external: true
+    name: kmsit-routing-osrm
+
+volumes:
+  pg_data:
+  media_data:
+  backup_data:

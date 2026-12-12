@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-12-09T16:45:00+07:00",
+  "checkpoint": "CP-133",
+  "scope": "Align mobile direct-sale editor visibility with role permissions",
+  "source": {
+    "files": [
+      "apps/mobile/app/(tabs)/sales.tsx",
+      "apps/web/src/pages/SalesPage.tsx"
+    ],
+    "change": "Removed WAREHOUSE from the Mobile POS allowlist and made the Web Sales page render read-only history for WAREHOUSE; the direct-sale editor is only available to CENTRAL, BRANCH_ADMIN, BRANCH_OWNER, and SALES.",
+    "before": [
+      "SALES",
+      "BRANCH_ADMIN",
+      "BRANCH_OWNER",
+      "CENTRAL",
+      "WAREHOUSE"
+    ],
+    "after": [
+      "SALES",
+      "BRANCH_ADMIN",
+      "BRANCH_OWNER",
+      "CENTRAL"
+    ]
+  },
+  "authorizationSource": {
+    "rolePermissionSeed": "database/migrations/00002_permissions_seed.sql",
+    "warehouse": [
+      "product.read",
+      "inventory.read",
+      "inventory.write",
+      "customer.read",
+      "sales.read",
+      "report.read"
+    ],
+    "salesWriteGrantedToWarehouse": false,
+    "permissionRegistry": "doc/13-AUDIT-VERIFICATION/ACTION-LEVEL-PERMISSION-REGISTRY.md"
+  },
+  "verification": {
+    "mobileTypeScriptNoEmit": "PASS",
+    "webTypeScriptLint": "PASS",
+    "webProductionBuild": "PASS (Vite 6.4.6; bundle-size advisory only)",
+    "gitDiffCheck": "PASS",
+    "webOrNativeRuntimeRoleMatrix": "NOT RUN",
+    "transactionMutation": "NOT RUN"
+  },
+  "result": "Source/UI role guard now matches existing sales.write authorization. CP-133 remains PARTIAL pending native runtime role matrix and other cross-platform acceptance."
+}

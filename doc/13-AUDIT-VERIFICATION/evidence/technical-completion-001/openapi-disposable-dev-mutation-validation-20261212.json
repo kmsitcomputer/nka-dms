@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "disposable nka_test_cp149 cloned from local DEV",
+  "checks": [
+    {
+      "check": "Central role login in isolated clone",
+      "httpStatus": 200,
+      "role": "CENTRAL",
+      "result": "PASS"
+    },
+    {
+      "check": "Central POST /products successful response",
+      "httpStatus": 201,
+      "responseKeys": [
+        "data"
+      ],
+      "dataKeys": [
+        "id"
+      ],
+      "productIdValidUUID": true,
+      "result": "PASS"
+    },
+    {
+      "check": "GET created product by path ID",
+      "httpStatus": 200,
+      "envelopeKeys": [
+        "data"
+      ],
+      "dataType": "dict",
+      "result": "PASS"
+    },
+    {
+      "check": "PATCH product successful response",
+      "httpStatus": 200,
+      "dataKeys": [
+        "barcode",
+        "brandId",
+        "categoryId",
+        "id",
+        "isActive",
+        "name",
+        "pcsPerCarton",
+        "sku"
+      ],
+      "updatedName": "QA CP149 Disposable Product Edited",
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin prohibited product create",
+      "httpStatus": 403,
+      "errorCode": "FORBIDDEN",
+      "result": "PASS"
+    }
+  ],
+  "productionTouched": false,
+  "canonicalDevBusinessDataMutated": false,
+  "result": "PASS"
+}

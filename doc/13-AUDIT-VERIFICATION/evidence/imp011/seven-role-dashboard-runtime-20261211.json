@@ -1,0 +1,135 @@
+{
+  "capturedAt": "2026-12-10T22:28:18.100Z",
+  "environment": "local DEV HTTPS",
+  "viewport": "1600x1050",
+  "theme": "light",
+  "mutations": "none",
+  "roles": [
+    {
+      "email": "admin@niagakitaabadi.com",
+      "code": "CENTRAL",
+      "login": "PASS",
+      "dashboard": "RENDERED",
+      "logout": 204,
+      "visibleLinks": 41,
+      "visibleButtons": 10,
+      "h1": [
+        "Executive Command Center"
+      ],
+      "h2": [
+        "Selamat datang, Pusat NKA"
+      ],
+      "bodyStart": "ROLE : PUSAT\nUTAMA\nDashboard Pusat\nMonitoring Cabang\nAkun Karyawan\nPenjualan & Distribusi\nFee & Insentif\nBIOP & Setoran\nRekonsiliasi Setoran\nKas, Bank & Arus Dana\nStok & Persediaan\nDistribusi Stok\nSupplier & Penerimaan\nM",
+      "errors": [],
+      "screenshot": "dashboard-central-current-20261211.png"
+    },
+    {
+      "email": "cabang1@niagakitaabadi.com",
+      "code": "BRANCH_OWNER",
+      "login": "PASS",
+      "dashboard": "RENDERED",
+      "logout": 204,
+      "visibleLinks": 30,
+      "visibleButtons": 5,
+      "h1": [
+        "Business Performance Center"
+      ],
+      "h2": [
+        "Kinerja operasional cabang"
+      ],
+      "bodyStart": "ROLE : OWNER CABANG\nKINERJA CABANG\nDashboard Cabang\nClosing Harian\nKelola Tim Cabang\nPenjualan\nPelanggan\nPesanan Mitra\nPersediaan\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nFee\nBIOP\nSetoran Cabang\nKas & Arus Da",
+      "errors": [],
+      "screenshot": "dashboard-branch_owner-current-20261211.png"
+    },
+    {
+      "email": "adm1@niagakitaabadi.com",
+      "code": "BRANCH_ADMIN",
+      "login": "PASS",
+      "dashboard": "RENDERED",
+      "logout": 204,
+      "visibleLinks": 31,
+      "visibleButtons": 5,
+      "h1": [
+        "Financial Operations Workspace"
+      ],
+      "h2": [
+        "Verifikasi transaksi dan rekonsiliasi"
+      ],
+      "bodyStart": "ROLE : ADMIN\nOPERASI KEUANGAN\nDashboard Admin\nClosing Harian\nAdmin Gudang & Sales\nVerifikasi Penjualan\nPenjualan\nPesanan Mitra\nBIOP\nSetoran & Fee\nRekonsiliasi Setoran\nKas & Arus Dana\nPelanggan\nPersediaan\nDistribusi Stok\n",
+      "errors": [],
+      "screenshot": "dashboard-branch_admin-current-20261211.png"
+    },
+    {
+      "email": "warehouse@niagakitaabadi.com",
+      "code": "WAREHOUSE",
+      "login": "PASS",
+      "dashboard": "RENDERED",
+      "logout": 204,
+      "visibleLinks": 20,
+      "visibleButtons": 5,
+      "h1": [
+        "Smart Inventory Workspace"
+      ],
+      "h2": [
+        "Penerimaan, persediaan, dan pergerakan barang"
+      ],
+      "bodyStart": "ROLE : GUDANG\nSMART INVENTORY\nDashboard Gudang\nProduk\nStok\nDistribusi Stok\nSupplier & Penerimaan\nManifest Sales\nPenjualan\nRetur\nLaporan\nNotifikasi\n\nGudang Uji\n\nTST1\n\nSmart Inventory Workspace\n\nGudang — stok, produk, dan ",
+      "errors": [],
+      "screenshot": "dashboard-warehouse-current-20261211.png"
+    },
+    {
+      "email": "sales@niagakitaabadi.com",
+      "code": "SALES",
+      "login": "PASS",
+      "dashboard": "RENDERED",
+      "logout": 204,
+      "visibleLinks": 30,
+      "visibleButtons": 8,
+      "h1": [
+        "Sales Toko & Navigation"
+      ],
+      "h2": [
+        "Aktivitas penjualan dan kunjungan"
+      ],
+      "bodyStart": "ROLE : SALES TOKO\nLAPANGAN\nDashboard Sales\nPelanggan\nPeta & Navigasi\nRencana rute mingguan\nManifest\nRegistrasi Warung\nPenjualan\nPesanan Mitra\nBIOP\nSetoran Sales\nLaporan Saya\nNotifikasi\nRetur\n\nSales Uji\n\nTST1\n\nSales Toko ",
+      "errors": [],
+      "screenshot": "dashboard-sales-current-20261211.png"
+    },
+    {
+      "email": "retail@niagakitaabadi.com",
+      "code": "SALES_RETAIL",
+      "login": "PASS",
+      "dashboard": "RENDERED",
+      "logout": 204,
+      "visibleLinks": 16,
+      "visibleButtons": 5,
+      "h1": [
+        "Sales Retail"
+      ],
+      "h2": [
+        "Penjualan langsung Retail"
+      ],
+      "bodyStart": "ROLE : SALES RETAIL\nPENJUALAN RETAIL\nDashboard Retail\nProduk & Harga\nTransaksi Retail\nManifest\nSetoran\nLaporan Saya\nNotifikasi\n\nSales Retail\n\nTST1\n\nSales Retail\n\nPenjualan langsung ke cabang — katalog, manifest, transaks",
+      "errors": [],
+      "screenshot": "dashboard-sales_retail-current-20261211.png"
+    },
+    {
+      "email": "toko@niagakitaabadi.com",
+      "code": "PARTNER",
+      "login": "PASS",
+      "dashboard": "RENDERED",
+      "logout": 204,
+      "visibleLinks": 20,
+      "visibleButtons": 5,
+      "h1": [
+        "Premium B2B Shopping"
+      ],
+      "h2": [
+        "Katalog dan pesanan toko"
+      ],
+      "bodyStart": "ROLE : MITRA\nBELANJA B2B\nBeranda Mitra\nKatalog Produk\nPesanan Saya\nNotifikasi\nRetur\n\nMitra Uji\n\nTST1\n\nPremium B2B Shopping\n\nMitra — katalog, pesanan, dan layanan pelanggan\n\nMITRA · LAYANAN PESANAN B2B\n\nKatalog dan pesana",
+      "errors": [],
+      "screenshot": "dashboard-partner-current-20261211.png"
+    }
+  ]
+}

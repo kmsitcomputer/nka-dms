@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-12-09T03:25:00+07:00",
+  "evidenceSource": "Owner-provided iPhone 17 Pro Simulator screenshot in the conversation",
+  "ownerConfirmation": "Owner asked us to inspect the iPhone visit and photo sync evidence and confirmed it had already been exercised; do not repeat the iOS run.",
+  "observedUi": {
+    "screen": "Akun & Sinkronisasi",
+    "platformLabel": "iPhone 17 Pro, iOS 26.5 Simulator",
+    "visitEntries": 2,
+    "photoEntries": 1,
+    "entryStatus": "synced",
+    "serverStatus": "applied",
+    "attempts": 1,
+    "visibleQueueCounts": {"Menunggu":0,"Dalam antrean server":0,"Terlambat setelah closing":0,"Gagal":0,"Konflik":0}
+  },
+  "limits": [
+    "This Owner screenshot is UI evidence; it does not expose request logs or database rows.",
+    "It verifies iOS simulator visit/photo sync status display, not physical-iPhone camera capture or OS background retry."
+  ],
+  "corroboratingRuntimeEvidence": [
+    "evidence/imp010-final/cp122-ios-offline-visit-20261208.json",
+    "evidence/imp010-final/cp129-ios-photo-sync-runtime-20261208.json"
+  ],
+  "sourceImage": "Owner-provided screenshot in the 2026-12-09 conversation; no local source image file or checksum was available to this workspace."
+}

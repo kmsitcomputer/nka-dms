@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-161",
+  "imp": "IMP-012",
+  "scope": "Static source trace improvement: JSX event handlers through local and relative imported named functions to API callsites.",
+  "generator": "scripts/audit/generate-ui-control-action-trace.cjs",
+  "sourceSha256": "ac19e88c3ad0aee56205438f0ef894cb4bf020154f4d770a081bd9b3600bc5f4",
+  "menuMapSha256": "6abd0d15c64b24f3cbe4f3a349f55b4af9ca2e88839fb3810a261e6b44dcb988",
+  "traceSha256": "cb413aea8140fcb4e12d22f71265ddbf3ce45977051f5b0e75385ac9ca68af62",
+  "counts": {
+    "menuRows": 191,
+    "webMenus": 93,
+    "sharedAndroidIosMenus": 98,
+    "controlEventRows": 2624,
+    "controlsWithCanonicalApi": 385,
+    "crossFileImportedApiRows": 35,
+    "distinctCrossFileControlApiPairs": 33,
+    "unresolvedMenuScreens": 0,
+    "controlsWithoutResolvedApiInStaticCallGraph": 2239
+  },
+  "crossFileExamples": [
+    {
+      "platform": "Android+iOS",
+      "role": "CENTRAL",
+      "route": "/(tabs)/catalog",
+      "event": "onPress",
+      "handler": "apps/mobile/app/(tabs)/catalog.tsx:261",
+      "method": "POST",
+      "api": "${API_BASE}/api/v1/products/${productId}/photos",
+      "definition": "apps/mobile/src/api.ts:167"
+    },
+    {
+      "platform": "Android+iOS",
+      "role": "CENTRAL",
+      "route": "/(tabs)/catalog",
+      "event": "onPress",
+      "handler": "apps/mobile/app/(tabs)/catalog.tsx:274",
+      "method": "POST",
+      "api": "${API_BASE}/api/v1/products/${productId}/photos",
+      "definition": "apps/mobile/src/api.ts:167"
+    },
+    {
+      "platform": "Android+iOS",
+      "role": "CENTRAL",
+      "route": "/product-management",
+      "event": "onPress",
+      "handler": "apps/mobile/app/product-management.tsx:70",
+      "method": "POST",
+      "api": "${API_BASE}/api/v1/products/${productId}/photos",
+      "definition": "apps/mobile/src/api.ts:167"
+    },
+    {
+      "platform": "Android+iOS",
+      "role": "CENTRAL",
+      "route": "/product-management",
+      "event": "onPress",
+      "handler": "apps/mobile/app/product-management.tsx:71",
+      "method": "POST",
+      "api": "${API_BASE}/api/v1/products/${productId}/photos",
+      "definition": "apps/mobile/src/api.ts:167"
+    },
+    {
+      "platform": "Android+iOS",
+      "role": "CENTRAL",
+      "route": "/biop",
+      "event": "onPress",
+      "handler": "apps/mobile/app/biop.tsx:134",
+      "method": "POST",
+      "api": "${API_BASE}/api/v1/files/upload",
+      "definition": "apps/mobile/src/api.ts:154"
+    }
+  ],
+  "validation": {
+    "nodeSyntaxCheck": "PASS",
+    "generatorExitCode": 0,
+    "interactiveControlStructureAudit": "PASS_STATIC_STRUCTURE_ONLY; 443 controls; 17 structural form/Link controls; 0 unresolved"
+  },
+  "limitations": [
+    "Static AST association only; it does not prove runtime reachability, handler success, or permission enforcement.",
+    "Only relative local imports with named/default functions and namespace function calls are followed. Barrel re-exports, package imports, hook-returned callbacks, dynamic calls and deep-scope name collisions are not fully resolved.",
+    "2,239 control-event rows have no API call found in the resolved static graph; these may be local state, navigation or indirect/dynamic actions, so no missing-feature conclusion is inferred.",
+    "CP-161 remains PARTIAL."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-12-06T17:39:27.251903+07:00",
+  "environment": "DEV API 127.0.0.1:19080; temporary inactive QA product, no catalog mutations",
+  "role": "CENTRAL",
+  "checks": [
+    {
+      "name": "temporary product create",
+      "pass": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "name": "baseline product price",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "row": {
+          "barcode": null,
+          "brand": null,
+          "brandId": null,
+          "category": null,
+          "categoryId": null,
+          "displayUnit": {
+            "cartons": 0,
+            "pcs": 0
+          },
+          "id": "76d4e955-ff48-4609-a58b-38ab4829dc49",
+          "isActive": false,
+          "name": "Temporary price schedule QA",
+          "pcsPerCarton": 24,
+          "photoFileId": null,
+          "priceCarton": 98500,
+          "pricePcs": 4104,
+          "sku": "TST-PRICE-CAE510F998"
+        }
+      }
+    },
+    {
+      "name": "scheduled version accepted",
+      "pass": true,
+      "detail": {
+        "status": 201,
+        "effectiveAt": "2026-12-09T10:39:27Z",
+        "versionCode": "TST-PRICE-D2A6F48DD149"
+      }
+    },
+    {
+      "name": "scheduled history readback",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "versionCount": 2,
+        "scheduled": {
+          "id": "355abe70-eaa8-4a07-9d8f-66ce168922c2",
+          "versionCode": "TST-PRICE-D2A6F48DD149",
+          "effectiveAt": "2026-12-09T10:39:27Z",
+          "createdAt": "2026-12-06T10:39:27.330573Z",
+          "pricePcs": 4167,
+          "priceCarton": 100000,
+          "pcsPerCarton": 24
+        }
+      }
+    },
+    {
+      "name": "future price does not replace current",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "currentProduct": {
+          "barcode": null,
+          "brand": null,
+          "brandId": null,
+          "category": null,
+          "categoryId": null,
+          "displayUnit": {
+            "cartons": 0,
+            "pcs": 0
+          },
+          "id": "76d4e955-ff48-4609-a58b-38ab4829dc49",
+          "isActive": false,
+          "name": "Temporary price schedule QA",
+          "pcsPerCarton": 24,
+          "photoFileId": null,
+          "priceCarton": 98500,
+          "pricePcs": 4104,
+          "sku": "TST-PRICE-CAE510F998"
+        }
+      }
+    }
+  ],
+  "fixtureCleanup": {
+    "status": 0,
+    "stdout": "DELETE 2\nDELETE 2\nDELETE 1",
+    "stderr": ""
+  },
+  "fixtureRemainingCount": "0",
+  "result": "PASS",
+  "limitation": "API schedule/version contract only; Web/Android/iOS UI submission and transition at effective time remain open."
+}

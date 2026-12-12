@@ -1,0 +1,36 @@
+{
+  "checkpoint": "CP-024",
+  "tested_at": "2026-12-05",
+  "scope": "Authenticated product-photo upload through local DEV vhost; no production services changed.",
+  "reproduction_before_fix": {
+    "path": "POST https://nkadms.kmsit.localhost/api/v1/products/{id}/photos",
+    "payload": "1.1 MiB multipart body",
+    "http_status": 413,
+    "response": "nginx HTML: 413 Request Entity Too Large",
+    "cause": "web Nginx default request-body limit was 1 MiB while API accepts product images up to 10 MiB."
+  },
+  "implementation": [
+    "Configured local NKA-DMS web Nginx client_max_body_size to 11m to allow the API 10 MiB file limit plus multipart overhead.",
+    "Product photo handler checks declared file size and writes the storage object only after the product row is locked and found.",
+    "Mobile picker requests photo-library permission and reports denied access; Web maps HTTP 413 to a readable upload message."
+  ],
+  "verification": {
+    "dev_images_rebuilt_and_restarted": true,
+    "web_image": "sha256:39563e0c2b015e428b9102ea200f4c32f74aaa19250d20c48d22270df57c1e27",
+    "api_image": "sha256:41f245ed34926a19814184272ee88179532aa8a1b5284d269bce226d5a4eac53",
+    "nginx_config": "client_max_body_size 11m",
+    "post_fix_unauthenticated_1_1_mib": "401 JSON from API (request crossed Nginx; not 413 HTML)",
+    "post_fix_authenticated_upload": {
+      "source": "generated valid RGB PNG test fixture; not a product asset",
+      "bytes": 1260763,
+      "http_status": 201,
+      "primary_thumbnail_verified": true,
+      "test_photo_and_media_file_deleted": true
+    },
+    "api_scoped_test": "go test ./internal/server PASS",
+    "web": "npm run lint PASS; npm run build PASS",
+    "mobile": "npx tsc --noEmit -p apps/mobile/tsconfig.json PASS",
+    "runtime": "local DEV API /healthz 200; local vhost / 200"
+  },
+  "remaining_for_checkpoint": "22 exact Ultra Jaya packshots are still unavailable/uncleared for reuse; this test fixture does not satisfy product master photo sourcing or activation requirements."
+}

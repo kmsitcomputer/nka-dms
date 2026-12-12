@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-149",
+  "change": "Quoted the noOrderReason OpenAPI property description. The unquoted sentence contained commas and the enum-like pending_verification status, which Redocly parsed as unexpected YAML mapping properties.",
+  "contract": "contracts/openapi/nka-api-v1.yaml",
+  "scope": "Contract syntax validation only; no API path or runtime behavior changed.",
+  "verification": {
+    "command": "npx --yes @redocly/cli lint contracts/openapi/nka-api-v1.yaml --format stylish",
+    "result": "PASS",
+    "errors_before": 2,
+    "errors_after": 0,
+    "warnings_after": 5,
+    "warnings": [
+      "Missing info.license metadata; no license decision was invented.",
+      "Two path ambiguity advisories for existing /products/{id}/photos and /products/brands/{id} or /products/categories/{id} patterns; paths were not changed.",
+      "Two health operations lack 4XX responses; health handlers are intentionally unauthenticated and their documented service failures are 5XX. No unsupported response was added."
+    ],
+    "openapi_paths": 160,
+    "operations": 195
+  },
+  "business_or_production_mutation": false,
+  "checkpoint_status": "PARTIAL",
+  "remaining_scope": "Payload-accurate success response schemas and cross-operation validation remain incomplete."
+}

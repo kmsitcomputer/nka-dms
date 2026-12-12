@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-10",
+  "scope": "Web Sales route stop to POS customer preselection; all business endpoints mocked except read-only authentication",
+  "status": "PASS",
+  "routeTarget": "/sales?customerId=cust-route-ui-fixture",
+  "selectedCustomerId": "cust-route-ui-fixture",
+  "customerNameVisible": true,
+  "pageErrors": [],
+  "businessMutations": 0
+}

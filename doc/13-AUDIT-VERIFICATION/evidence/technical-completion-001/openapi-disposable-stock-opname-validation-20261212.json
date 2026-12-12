@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "current-source isolated API image with disposable local DEV database clone",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "Warehouse login with current owner-set password in clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Clone-only forced password gate completed",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Warehouse re-login after clone-only gate",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Warehouse context resolves its branch",
+      "status": 200,
+      "result": "PASS",
+      "roleCode": "WAREHOUSE",
+      "hasBranch": true
+    },
+    {
+      "check": "Warehouse creates stock opname with physical and manifest count",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true,
+      "systemQtyPcs": 800
+    },
+    {
+      "check": "Warehouse submits draft opname",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate opname submission rejected",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin login for opname approval",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin confirms submitted opname",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Manifest carry reconciliation posts expected stock delta",
+      "status": 2,
+      "result": "PASS",
+      "before": 800,
+      "after": 802
+    },
+    {
+      "check": "Opname writes one adjustment ledger row for changed SKU",
+      "status": 1,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate opname confirmation rejected",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin history shows confirmed opname",
+      "status": "confirmed",
+      "result": "PASS"
+    },
+    {
+      "check": "Warehouse reads balance after reconciliation",
+      "status": 200,
+      "result": "PASS"
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "result": "PASS"
+}

@@ -1,0 +1,5 @@
+12-11 13:35:25.126   540   540 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:am broadcast -a com.anonymous.nkadms.RELOAD_APP_ACTION'
+12-11 13:35:25.157   697  2151 I ActivityManager: Broadcasting: Intent { act=com.anonymous.nkadms.RELOAD_APP_ACTION flg=0x400000 }
+12-11 13:35:25.158   697  2151 I ActivityManager: Enqueued broadcast Intent { act=com.anonymous.nkadms.RELOAD_APP_ACTION flg=0x400000 }: 0
+12-11 13:35:28.133 24876 31492 W unknown:ReactNative: CatalystInstanceImpl.destroy() end
+12-11 13:35:29.579 24876 31493 I ReactNativeJS: Running "main" with {"rootTag":61}

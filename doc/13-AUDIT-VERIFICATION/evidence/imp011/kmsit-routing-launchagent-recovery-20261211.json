@@ -1,0 +1,31 @@
+{
+  "evidence_id": "KMSIT-ROUTING-LAUNCHAGENT-RECOVERY-20261211",
+  "observed_local_date": "2026-12-11",
+  "scope": "NKA-DMS local DEV macOS only; no remote KMSITRouting or production changes",
+  "configuration": {
+    "launch_agent_label": "com.kmsit.nka-dms-routing-tunnel",
+    "workspace_script": "scripts/dev/kmsit-routing-tunnel.sh",
+    "plist": "deploy/dev/com.kmsit.nka-dms-routing-tunnel.plist",
+    "keep_alive": true,
+    "ssh_keepalive_seconds": 30,
+    "remote_osrm_addresses_refreshed_on_process_start": true,
+    "ports": [15000, 15001, 15002]
+  },
+  "recovery_test": {
+    "method": "Terminated only the DEV SSH forward process; macOS LaunchAgent restarted it",
+    "terminated_pid": 6737,
+    "restarted_pid": 6827,
+    "listeners_recovered": true,
+    "api_container_gateway_probe_exit": 0,
+    "response_geometry": "LineString",
+    "profile": "motorcycle",
+    "coordinates": "107.6737671,-6.9467449;107.6737595,-6.9467478",
+    "api_key_recorded": false
+  },
+  "limitations": [
+    "LaunchAgent runs in the logged-in macOS user session; it does not run before login.",
+    "The local forwards use 0.0.0.0 so Docker Desktop can reach them; host firewall should restrict access to ports 15000-15002."
+  ],
+  "production_changed": false,
+  "remote_configuration_changed": false
+}

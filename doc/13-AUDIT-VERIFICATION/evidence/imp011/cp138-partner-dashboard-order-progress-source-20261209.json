@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-09T17:05:00+07:00",
+  "checkpoint": "CP-138",
+  "scope": "Increase Partner mobile dashboard parity with the locked Mitra mockup using current API capabilities",
+  "sourceChanges": {
+    "files": [
+      "apps/mobile/app/(tabs)/home.tsx",
+      "apps/mobile/src/dashboard/MobileDashboard.tsx"
+    ],
+    "data": "Partner dashboard now loads the existing scoped GET /api/v1/partner-orders response alongside the current pricing catalog, selects the newest order, and renders its number, submitted time and progress card.",
+    "stateMapping": {
+      "submitted": "Menunggu ditugaskan",
+      "assigned": "Ditugaskan ke Sales",
+      "claimed": "Sedang diproses",
+      "realized": "Selesai"
+    },
+    "interaction": "Latest-order and Pesanan Saya actions navigate to the existing Orders screen. Empty and load-error states are rendered.",
+    "authority": "Mapping uses status values written by current partner-order handlers. GET list is scoped to the signed-in Partner, ordered by submitted_at DESC, and limited to 50."
+  },
+  "verification": {
+    "mobileTypeScriptNoEmit": "PASS",
+    "diffCheck": "PASS",
+    "nativeRuntime": "NOT RUN",
+    "mockupScreenshotComparison": "NOT RUN",
+    "orderMutation": "NOT RUN"
+  },
+  "result": "Source-level dashboard action and status progression now use existing order data; CP-138 remains PARTIAL pending runtime screenshot, all-role/platform and full visual-lock acceptance. No test order was submitted."
+}

@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-08",
+  "checkpoint": "CP-122",
+  "environment": "Disposable cloned DEV database nka_imp010_radiusqa and source-current API, isolated Android API 37 AVD; primary DEV and production untouched",
+  "api": {
+    "sourceBinarySha256": "73825dbe796217de56ab623fe20c9e1026de548cef2df781e33de7dfa6c46675",
+    "containerImage": "nka-api:imp010-radius-current",
+    "health": "HTTP 200",
+    "salesLogin": "HTTP 200; credentials omitted",
+    "syncBootstrap": "HTTP 200",
+    "gpsValidationRadius": { "radiusMeters": 100 },
+    "productsReturned": 26,
+    "customersReturned": 1
+  },
+  "android": {
+    "apkSha256": "a74cead6a7c4248309c84286c019aae20d2c51923193bb34248d912925d91984",
+    "embeddedApiUrl": "http://10.0.2.2:19081",
+    "build": "Gradle assembleRelease BUILD SUCCESSFUL",
+    "appLogin": "Sales session opened; sync/bootstrap, sync/changes and customer-map responses returned HTTP 200",
+    "offlineRadiusReasonPrompt": "Not proven in this run; no visit was accepted as cache-radius evidence."
+  },
+  "implementation": [
+    "Sync bootstrap now returns gpsValidationRadius from the existing system setting.",
+    "Mobile bootstrap cache stores the radius and server timestamp in SQLite sync_meta.",
+    "Offline visit capture measures device-to-customer distance and asks for a reason when the cached radius is exceeded.",
+    "Server radius validation remains canonical; no freshness threshold or operational radius was added."
+  ],
+  "verification": {
+    "goTests": "go test ./internal/server ./internal/syncpolicy ./internal/inventory passed",
+    "mobileTypeScript": "tsc --noEmit passed",
+    "primaryDevHealthAfterQa": "HTTP 200",
+    "qaApiDbMediaAndAppDataCleanup": "verified"
+  },
+  "result": "PARTIAL; current-source API bootstrap and Android Release build/runtime fetch are verified, but device-side cached-radius enforcement and outside-radius reason flow were not demonstrated end-to-end."
+}

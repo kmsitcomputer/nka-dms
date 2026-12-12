@@ -1,0 +1,35 @@
+{
+  "devApiImage": "sha256:bb4a257909ba50c92ca6f0e4adf8e6fad1df992b553dddda606084d5b6981e28",
+  "webImage": "sha256:915e8aedf00e2cbc7ddc6d0d309ae45a12dc16fddbbf19274b48d4dfe3a2af80",
+  "ultrajayaSkuCount": 26,
+  "activeWithVerifiedPhotos": 4,
+  "inactiveAwaitingExactPackshot": 22,
+  "ultrajayaSalesCatalogCount": 4,
+  "pricesConversionsBarcodeVerified": true,
+  "photoDownloadsVerified": [
+    {
+      "sku": "UJ-UM-1000-FULL-CREAM",
+      "fileId": "6c63c723-79c9-4e62-806f-d0b7d87f3680",
+      "sha256": "42656b8051f9a570daf32acfb9e230285f55c9de0ebb9c017ee42b1d88876d3c",
+      "downloadHttp": 200
+    },
+    {
+      "sku": "UJ-UM-250-FULL-CREAM",
+      "fileId": "4536daba-a35a-42c9-bd7a-f062471b3a34",
+      "sha256": "4ac3c70116c5ccd6adc67a0c127b7f659b21237fd68f165f22307b0c5a1cacfe",
+      "downloadHttp": 200
+    },
+    {
+      "sku": "UJ-UM-125-FULL-CREAM",
+      "fileId": "20591000-38a6-451b-8d24-f27b59188b5f",
+      "sha256": "4b9b27e08d37287151143638dbbd92ac5a858dc2262b79c0d229ba232e4d6636",
+      "downloadHttp": 200
+    },
+    {
+      "sku": "UJ-SKH-250",
+      "fileId": "9d52fff0-38a4-4a18-8efe-48dfbac787bb",
+      "sha256": "7b1675b56986fb575f092e462c0f18c2754192a81e77c023ca42599c8102bed3",
+      "downloadHttp": 200
+    }
+  ]
+}

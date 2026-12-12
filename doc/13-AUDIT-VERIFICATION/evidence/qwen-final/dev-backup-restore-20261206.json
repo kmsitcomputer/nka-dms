@@ -1,0 +1,43 @@
+{
+  "checkpoint_ids": [
+    "CP-154",
+    "CP-155",
+    "CP-156"
+  ],
+  "verification_gate_ids": [
+    "VG-037"
+  ],
+  "timestamp_local": "2026-12-06 Asia/Jakarta",
+  "environment": "NKA-DMS DEV only; no production volumes or services touched",
+  "database": {
+    "format": "PostgreSQL custom archive",
+    "archive_sha256": "be15b8ca09a3baab294ba893e7f1a89fab818fb316a21db552c6ddbb0c4eadd1",
+    "archive_bytes": 333218,
+    "pg_restore_list_entries_including_header": 491,
+    "isolated_restore_database": "nka_qwen_restore_20261206",
+    "restore_exit_code": 0,
+    "restored_assertions": {
+      "public_tables": 81,
+      "products": 26,
+      "files": 27,
+      "product_photo_links": 26,
+      "broken_product_photo_links": 0
+    },
+    "isolated_database_dropped_after_verification": true,
+    "isolated_transaction_probe": {
+      "read": "PASS: restored products table returned 26 rows",
+      "write_read_rollback": "PASS: temporary table insert/read succeeded and transaction rolled back without changing restored permanent rows",
+      "scope": "PostgreSQL-only probe; not an application API test"
+    }
+  },
+  "media": {
+    "source_volume": "docker_nka_media",
+    "archive_sha256": "8c53dbcd08f277640cd791bfee1926288259f42c32b06079addbe7429836e779",
+    "source_files": 29,
+    "restored_files": 29,
+    "per_file_sha256_comparison": "PASS; source and isolated extraction manifests identical",
+    "restore_target": "isolated host directory under /tmp/nka-qwen-restore-20261206/media-restored"
+  },
+  "scope_limit": "DEV backup and isolated restore verified. No production disaster-recovery drill or application runtime pointed at the restored DB was performed.",
+  "application_api_restore_probe": "See dev-restored-db-api-probe-20261206.json: latest rebuilt API ready on isolated restore, Central login 200, product list 26 items/200, logout 204, revoked token 401; temporary test identity existed only in isolated database."
+}

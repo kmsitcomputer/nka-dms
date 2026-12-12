@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-05T06:50:19.123Z",
+  "checks": [
+    {
+      "name": "readyz",
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ready"
+        }
+      }
+    },
+    {
+      "name": "dev-login",
+      "status": 200,
+      "hasAccessToken": true
+    },
+    {
+      "name": "auth-me",
+      "status": 200,
+      "hasData": true
+    },
+    {
+      "name": "central-dashboard",
+      "status": 200,
+      "hasData": true
+    }
+  ],
+  "sourceTreeSha256": "dca6a71287068df75c8083141dcafb560da32a9611545a305a84b3f780f43412"
+}

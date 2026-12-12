@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-11T19:49:19.215Z",
+  "environment": "DEV localhost API, authenticated read-only GET calls",
+  "identity": "admin@niagakitaabadi.com",
+  "roleCode": "CENTRAL",
+  "operationFilter": "/dashboard/central",
+  "credentialValuesStored": false,
+  "productionTouched": false,
+  "successfulPayloadChecks": 1,
+  "passed": 1,
+  "failed": 0,
+  "notChecked": 0,
+  "results": [
+    {
+      "method": "GET",
+      "path": "/dashboard/central",
+      "status": 200,
+      "checked": true,
+      "valid": true,
+      "errors": []
+    }
+  ],
+  "sessionLoggedOut": true
+}

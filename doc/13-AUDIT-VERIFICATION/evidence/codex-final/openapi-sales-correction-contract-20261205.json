@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05",
+  "scope": "Typed OpenAPI contract for canonical sales transaction create/list/detail/revision/final-correction APIs",
+  "source_spec": "contracts/openapi/nka-api-v1.yaml",
+  "source_sha256": "70964ac17dfbe9a917acee9cc965f502054866c38b2b23b172b5201922e003dd",
+  "handler_sources": [
+    "apps/api/internal/server/handlers_sales.go",
+    "apps/api/internal/server/handlers_sale_core.go",
+    "apps/api/internal/server/handlers_extended.go",
+    "apps/api/internal/httpx/response.go"
+  ],
+  "contract_additions": [
+    "SalesTransactionCreate request schema documents required customer/type/items/payments, PCS/carton quantity fields, payment method/amount/photo reference",
+    "Typed envelopes and data models for create/idempotency replay, list summary and detail with item/payment snapshots",
+    "Revision response status and finalized correction response with total, original business date, Sales/Branch fee adjustments and nullable employee/policy references"
+  ],
+  "validation": {
+    "yaml_parse": "PASS via Ruby Psych; 146 paths, 33 component schemas",
+    "redocly_lint": "PASS; one existing info.license advisory",
+    "source_route_coverage": "Source route-method pairs: 175\nOpenAPI route-method pairs: 180\nMissing route-method pairs: 0",
+    "openapi_success_responses_without_content_or_schema_for_scoped_operations": 0
+  },
+  "runtime_basis": "Response fields were checked against the canonical Go handlers and httpx.Envelope; final-correction DEV runtime/UI regression evidence already exists at evidence/codex-final/final-correction-web-20261204.log.",
+  "limitations": [
+    "This contract-only change does not replace live JSON Schema validation against all transaction responses.",
+    "Database constraint/concurrency and broader API response contract coverage remain incomplete.",
+    "CP-149 and FAV-T10 remain PARTIAL."
+  ]
+}

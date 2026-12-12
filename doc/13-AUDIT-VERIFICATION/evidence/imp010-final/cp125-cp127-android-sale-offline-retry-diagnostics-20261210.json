@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-10",
+  "checkpoints": ["CP-125", "CP-127"],
+  "environment": {
+    "device": "isolated emulator-5558, Android API 37",
+    "application": "com.niaga.kitaabadi.dms",
+    "apkSha256": "a58470c75e256fa570dce7ce60529835d11e0c4923e0399c8cea8d42f2cf6feb",
+    "api": "nka-imp010-clone-api-current at 10.0.2.2:19081",
+    "database": "nka_imp010_continue_20261208",
+    "primaryDevOrProduction": false
+  },
+  "diagnostics": {
+    "change": "Added non-sensitive per-stage sync breadcrumbs for device registration, bootstrap, local outbox counts, entity type, push result, and changes cursor. No tokens, payloads, customer names, or file paths are logged.",
+    "typecheck": "apps/mobile TypeScript --noEmit passed",
+    "releaseBuild": "Android Release BUILD SUCCESSFUL",
+    "installedBinary": "Installed APK SHA-256 matches build: a58470c75e256fa570dce7ce60529835d11e0c4923e0399c8cea8d42f2cf6feb"
+  },
+  "scenario": [
+    "Using the isolated Sales QA session, two identical one-PCS UJ-SAJ-250 carts were accidentally enqueued by two separate taps while connectivity was unavailable. The UI queue indicated two waiting records. No server transaction existed before reconnect.",
+    "A scheduled task ran while the emulator had no active default network. The JS log reached task-start, session-read-complete, sync-start, device-register-complete, bootstrap-start, then later bootstrap-complete and outbox-read count=11. Two local sale entries failed with TypeError while the network was unavailable; no push request or canonical server transaction was recorded in this phase. The worker finished with its local failure state. This is not evidence of a headless reconnect success.",
+    "After connectivity returned, an explicit JobScheduler force attempt did not produce JS push-stage diagnostics or canonical writes; one bootstrap request alone was observed. It is not counted as a successful background retry.",
+    "When the app was subsequently opened in the foreground, the current-source sync completed both sale entries: two item-complete type=sale server=applied markers, sent=2/failed=0, API push returned HTTP 202 twice, and changes returned HTTP 200.",
+    "The cloned database showed exactly two new pending_verification sales, two matching sale outbox records, two sales.offline_applied audits and two stock movements. These were isolated QA records, not business transactions."
+  ],
+  "temporaryRecords": {
+    "transactions": [
+      {"id": "71c5beed-2dcc-4071-8a93-c077a93565c6", "transactionNumber": "TX-1796838813571638985", "idempotencyKey": "sale-1796837829396"},
+      {"id": "dfc88586-63ee-4100-916b-024b48f6b2b7", "transactionNumber": "TX-1796838812932951136", "idempotencyKey": "sale-1796837780146"}
+    ],
+    "cleanup": "Both exact QA transactions, their item/payment rows (cascade), outbox rows, sales.offline_applied audits, and stock movements were deleted from the isolated clone. Inventory for UJ-SAJ-250 was restored from 236 PCS to its pre-test 238 PCS. Post-cleanup clone baseline is 3 sales, 15 outbox rows, 29 stock movements, and 840 audit rows."
+  },
+  "finalEnvironmentCheck": {
+    "date": "2026-12-10",
+    "qaAvd": "emulator-5558",
+    "qaPackageDataCleared": true,
+    "qaDefaultNetwork": "connected (Wi-Fi validated)",
+    "primaryUserEmulator": "emulator-5554 not modified",
+    "cloneApiHealth": "GET /healthz returned {\"data\":{\"status\":\"ok\"}}",
+    "cloneDatabaseBaseline": {
+      "sales": 3,
+      "syncOutbox": 15,
+      "stockMovements": 29,
+      "audits": 840,
+      "UJ-SAJ-250BalancePcs": 238
+    },
+    "freeDisk": "6.0 GiB"
+  },
+  "result": {
+    "CP-127": "Android foreground recovery for sale after an offline queue and a failed offline attempt is evidenced for these two QA records. This does not close cross-entity/device/platform acceptance.",
+    "CP-125": "No OS-triggered Android reconnect-and-apply was proven. Existing single headless BIOP success evidence remains valid; do not repeat it. iOS scheduler remains unavailable in Simulator. Keep CP-125 PARTIAL."
+  }
+}

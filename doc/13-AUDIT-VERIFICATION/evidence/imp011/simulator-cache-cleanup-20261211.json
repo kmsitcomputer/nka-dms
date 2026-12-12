@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "scope": "Local Mac simulator cache maintenance only",
+  "disk_before": "11 GiB available",
+  "disk_after": "12 GiB available",
+  "removed": [
+    {
+      "device": "iPhone 17 Pro Max",
+      "udid": "3080FDF3-7A9B-4BBD-AE4D-DB4E1744ECDF",
+      "state_at_cleanup": "Shutdown",
+      "project_app_installed": false,
+      "removed_path": "~/Library/Developer/CoreSimulator/Devices/3080FDF3-7A9B-4BBD-AE4D-DB4E1744ECDF/data/Library/Caches",
+      "estimated_bytes_released": 601882624
+    },
+    {
+      "device": "iPad Pro 13-inch (M5)",
+      "udid": "F639D5AA-B224-477C-815A-B56884CB971B",
+      "state_at_cleanup": "Shutdown",
+      "project_app_installed": false,
+      "removed_path": "~/Library/Developer/CoreSimulator/Devices/F639D5AA-B224-477C-815A-B56884CB971B/data/Library/Caches",
+      "estimated_bytes_released": 598736896
+    }
+  ],
+  "total_estimated_bytes_released": 1200619520,
+  "safety_scope": "Only Library/Caches directories were removed. Simulator records, data containers, installed apps, and the active iPhone 17 Pro simulator were preserved.",
+  "physical_ios_device": "No physical iPhone was connected at inspection time."
+}

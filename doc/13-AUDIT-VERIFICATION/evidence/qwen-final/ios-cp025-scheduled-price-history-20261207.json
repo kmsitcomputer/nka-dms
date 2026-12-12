@@ -1,0 +1,60 @@
+{
+  "recordedAt": "2026-12-07 Asia/Jakarta",
+  "checkpointIds": [
+    "CP-025",
+    "CP-026",
+    "CP-027"
+  ],
+  "environment": {
+    "kind": "NKA-DMS DEV",
+    "api": "http://127.0.0.1:19080",
+    "simulator": "iPhone 17 Pro iOS 26.5 x86_64",
+    "udid": "FA929BE3-3453-492E-8634-B5C2FF6A7288",
+    "productionTouched": false
+  },
+  "build": {
+    "source": "current workspace mobile app, Release iphonesimulator",
+    "binarySha256": "cdd74987c92cdc2a828aefa2010c5b6a9c3a7ad0a4b16e30201c631bdbb3b134",
+    "embeddedBundleSha256": "7cf526890faf449f11bb71d66390f1b9561f62b8c35ed755e710f5a0cbb01e7f"
+  },
+  "fixture": {
+    "sku": "QACP025IOS20261207RUN2",
+    "productId": "e0ced92e-3446-46cf-ac19-76d3b36c4c37",
+    "active": false,
+    "initialPrice": {
+      "pcs": 1000,
+      "carton": 24000,
+      "pcsPerCarton": 24
+    },
+    "scheduledPrice": {
+      "pcs": 1083,
+      "carton": 26000,
+      "pcsPerCarton": 24,
+      "effectiveAtLocal": "2026-12-08T09:00:00+07:00",
+      "effectiveAtUtc": "2026-12-08T02:00:00Z",
+      "versionCode": "MOBILE-1796650028460"
+    }
+  },
+  "uiFlow": {
+    "login": "Persisted Central Superadmin Uji session on isolated simulator",
+    "route": "Products tab > edit exact QA SKU",
+    "input": "Used WebDriver clear before sending 26000 and 2026-12-08 09:00; verified exact field values and computed preview Rp1,083/PCS and Rp26,000/carton",
+    "submit": "Tapped Simpan master; API log showed PATCH product HTTP 200, POST /api/v1/pricing/versions HTTP 201, then GET /products HTTP 200",
+    "history": "Tapped Riwayat harga. Screenshot displays MOBILE-1796650028460 with Terjadwal, Rp1,083/PCS, Rp26,000/karton, 8/12/2026 09:00; INIT row remains Harga berlaku at Rp1,000/PCS and Rp24,000/karton."
+  },
+  "screenshot": "ios-cp025-scheduled-price-history-20261207.png",
+  "cleanup": {
+    "preflight": "Dynamic FK scan of every product reference; all operational references were zero. Sales transactions had no references to either fixture price version.",
+    "deleted": [
+      "both product_prices rows",
+      "exact inactive QA product",
+      "INIT and MOBILE scheduled price_versions rows"
+    ],
+    "postconditions": {
+      "productsBySku": 0,
+      "productPricesByProduct": 0,
+      "priceVersionsByCode": 0
+    }
+  },
+  "limits": "This closes the Central pricing edit, scheduled-version persistence, and price-history UI slices for CP-025/026/027 when combined with existing Web and Android scheduled-price UI evidence and six-role API read/write permission evidence. It does not close CP-022/028 broader product CRUD/catalog parity."
+}

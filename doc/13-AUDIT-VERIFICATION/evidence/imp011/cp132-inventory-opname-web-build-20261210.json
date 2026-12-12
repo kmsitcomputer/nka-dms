@@ -1,0 +1,50 @@
+{
+  "checkpoint": "CP-132",
+  "scope": "Web stock opname actions for branch stock management",
+  "source": "apps/web/src/pages/InventoryPage.tsx",
+  "canonical_api": [
+    "GET /api/v1/stock-opnames",
+    "POST /api/v1/stock-opnames",
+    "POST /api/v1/stock-opnames/{id}/submit",
+    "POST /api/v1/stock-opnames/{id}/confirm"
+  ],
+  "actions": [
+    "record multiple product physical PCS counts and Sales manifest carry PCS",
+    "create and submit opname",
+    "resubmit existing draft",
+    "confirm submitted opname",
+    "refresh balances and movements after confirmation"
+  ],
+  "role_gate": [
+    "BRANCH_OWNER",
+    "BRANCH_ADMIN",
+    "WAREHOUSE"
+  ],
+  "business_mutation_during_build": false,
+  "checks": {
+    "vite_build_in_docker": "PASS",
+    "dev_web_container_matches_image": true,
+    "dev_web_image": "sha256:eb9073e1cc420ff0b34ba1cb18eac36d847bc550e691c48ef1958e35bd5fabb4",
+    "vhost_http": 200,
+    "served_bundle": "/assets/index-DdFA0gZS.js",
+    "served_bundle_contains_opname_actions": true,
+    "browser_interaction": "NOT VERIFIED",
+    "opname_api_runtime": "NOT RUN; no DEV stock mutation",
+    "dev_api_readonly": {
+      "account_role": "BRANCH_ADMIN/TST1",
+      "GET /api/v1/auth/me": 200,
+      "GET /api/v1/products": {
+        "status": 200,
+        "active_count": 26
+      },
+      "GET /api/v1/stock-opnames": {
+        "status": 200,
+        "count": 0
+      },
+      "PARTNER GET /api/v1/stock-opnames": 403,
+      "PARTNER POST /api/v1/stock-opnames (empty payload, guard only)": 403,
+      "business_mutation": false
+    }
+  },
+  "acceptance": "CP-132 remains PARTIAL; distribution, receipt, broader six-role/platform runtime and mockup acceptance remain open."
+}

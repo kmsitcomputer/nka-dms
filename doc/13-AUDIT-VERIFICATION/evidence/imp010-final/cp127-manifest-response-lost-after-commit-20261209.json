@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-09T17:00:00+07:00",
+  "checkpoint": "CP-127",
+  "environment": "Disposable cloned DEV database nka_imp010_continue_20261208; current API at 127.0.0.1:19081; temporary localhost response-dropping proxy at 127.0.0.1:19082; primary DEV and production untouched.",
+  "apiBinarySHA256": "029c7ca5912558a29598eb0873ab32e4fa53dfb725437fa38a0beaf3152c8d04",
+  "entityType": "manifest",
+  "request": {
+    "deviceId": "70226a11-d8e0-4733-a8e0-f09a4579d583",
+    "idempotencyKey": "cp127-manifest-response-lost-87829d7cce4d45ec89f2a4d42c42821c",
+    "payload": {
+      "items": [
+        {
+          "productId": "8ee26b77-1023-438c-99f6-a717e8239cec",
+          "carryQtyPcs": 0
+        }
+      ]
+    }
+  },
+  "firstAttempt": {
+    "proxyDropsOnlyAfterSuccessful2xx": true,
+    "clientObservation": "RemoteDisconnected",
+    "upstreamStatusFromHandler": 202
+  },
+  "sameKeyReplay": {
+    "httpStatus": 202,
+    "status": "already_queued"
+  },
+  "canonicalCloneDbBeforeCleanup": {
+    "syncOutboxId": "8791f3f9-7c6b-44be-8894-cdb2e2d41e2c",
+    "outboxEntityType": "manifest",
+    "outboxStatus": "applied",
+    "manifestId": "30b04494-952a-42ec-907a-f8087e42f300",
+    "manifestNumber": "MF-1796810341931804382",
+    "manifestStatus": "open",
+    "manifestItemCount": 1,
+    "carryQtyPcs": 0,
+    "matchingAuditId": "ee7d32c9-f601-43a7-97c2-f704b88683b4",
+    "matchingAuditAction": "sales_manifest.offline_applied",
+    "auditEntityIdMatchesManifest": true
+  },
+  "cleanup": {
+    "exactManifestAndItemDeleted": true,
+    "matchingOutboxDeleted": true,
+    "matchingAuditDeleted": true,
+    "dedicatedSyncDeviceDeleted": true,
+    "loginSessionRevokedAndDeleted": true,
+    "postCleanupCounts": {
+      "manifest": 0,
+      "outbox": 0,
+      "device": 0,
+      "session": 0
+    }
+  },
+  "result": "PASS for manifest offline application followed by lost client response and same-key replay: one canonical manifest, one applied outbox row and matching sales_manifest.offline_applied audit were confirmed before exact cleanup. The test used a zero-quantity manifest fixture and made no inventory movement. It does not close remaining CP-127 entity, retry policy, dependency-order or OS-background coverage."
+}

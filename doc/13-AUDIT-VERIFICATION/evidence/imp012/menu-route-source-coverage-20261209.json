@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-09",
+  "scope": "Source-level Web/Mobile menu route resolution for CP-161; this is not role runtime or action acceptance.",
+  "web": {
+    "roleCount": 6,
+    "uniqueMenuPaths": 23,
+    "resolvedPaths": 23,
+    "missingPaths": [],
+    "appRouteCount": 25
+  },
+  "mobile": {
+    "roleCount": 6,
+    "uniqueMoreMenuPaths": 25,
+    "resolvedToExpoRouterFiles": 25,
+    "missingPaths": []
+  },
+  "source_sha256": {
+    "apps/web/src/config/roleMenusStructured.ts": "59417756dd8e2d2b5e71776a4a7f64368a6402f3db6750cfdb7467b813dc5a3a",
+    "apps/web/src/App.tsx": "48870c3cdf8d9d1315ebfa780089d789811ba4961fb23c1f544eb306a45cb1c7",
+    "apps/mobile/app/(tabs)/more.tsx": "43a0678e5e9e9d612cce0041d2b0ba4199db7c7f680e288c11a3d206f2d02c61"
+  },
+  "limit": "Resolved paths do not prove correct permission guards, screen behavior, API integration, button actions, mockup parity, or cross-role acceptance; CP-161 remains PARTIAL."
+}

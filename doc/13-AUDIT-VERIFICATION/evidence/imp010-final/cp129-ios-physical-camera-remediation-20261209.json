@@ -1,0 +1,33 @@
+{
+  "checkpoint": "CP-129",
+  "status": "PARTIAL",
+  "scope": "iOS field photo capture remediation",
+  "date": "2026-12-09",
+  "changes": [
+    "iOS field photo action now launches the native iOS camera picker through expo-image-picker instead of relying on the embedded CameraView session.",
+    "Captured images use the existing persistPhotoUri and offline photo outbox path.",
+    "iOS camera and photo library usage descriptions now use explicit NKA-DMS Indonesian copy in app config and the current native Info.plist.",
+    "When iOS camera access has been denied and iOS will not prompt again, the field camera action now offers a direct Settings link instead of returning only a generic permission error."
+  ],
+  "verification": {
+    "typescript": "PASS: node_modules/.bin/tsc --noEmit -p apps/mobile/tsconfig.json",
+    "ios_release_simulator_build": "PASS: xcodebuild Release iphonesimulator; BUILD SUCCEEDED",
+    "isolated_simulator_install_and_launch": "PASS: iPhone 17 Pro Simulator EFC290EC-1B47-4F46-8F71-2106F7A048AE launched com.niaga.kitaabadi.dms",
+    "ios_physical_target_build": "PASS: xcodebuild Release iphoneos generic/platform=iOS; BUILD SUCCEEDED with CODE_SIGNING_ALLOWED=NO",
+    "ios_physical_target_artifact": "Release-iphoneos/NKADMS.app; executable SHA-256 b569653c220f069c08737a63004846bf4bdc1b735d4dbf3a9a69a298b4c64006; main.jsbundle SHA-256 f21f1f1f0896ea88e3b88ee6a632b393146f079e6fa027fc39edd5d207a801b0",
+    "built_camera_permission": "NKA-DMS memerlukan kamera untuk mengambil foto bukti kunjungan dan transaksi.",
+    "built_photo_library_permission": "NKA-DMS memerlukan akses foto untuk memilih bukti kunjungan dan transaksi."
+  },
+  "sha256": {
+    "simulator_binary": "e1dca252f5e0d6c293bfd9e157a9f05d850af1a2450129af91089b0b307006ce",
+    "built_info_plist": "1f377eae793414490aab63e59d8ffadbdab3036d97c005f4b65751cf54f8dd3b",
+    "field_source": "1bd27d2f7ad68c58b615235a273286a1c59941a6c3b11cc4c243338a5bd223a7"
+  },
+  "limitations": [
+    "xcrun devicectl list devices returned No devices found.",
+    "The iPhone-target build is unsigned and cannot be installed without a signing identity/provisioning profile.",
+    "Simulator does not expose physical iPhone camera hardware; capture on a physical iPhone remains unverified.",
+    "Installed simulator verifies launch and packaged permission strings only, not camera capture."
+  ],
+  "production_or_primary_dev_mutation": false
+}

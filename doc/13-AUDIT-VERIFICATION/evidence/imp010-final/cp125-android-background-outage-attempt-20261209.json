@@ -1,0 +1,32 @@
+{
+  "checkpoint": "CP-125",
+  "date": "2026-12-09",
+  "scope": "Android OS-triggered outage recovery attempt for a second BIOP record on an isolated cloned DEV AVD.",
+  "device": "NKA-CP125-Background-QA, emulator-5558, Android API 37",
+  "api": {
+    "container": "nka-imp010-clone-api-current",
+    "database": "nka_imp010_continue_20261208",
+    "binarySha256": "cea1aa955a11ce5dbe60c3e46ceb75f8decef01c296b8b2b67e75c6a320a5472"
+  },
+  "scenario": [
+    "With the cloned API container stopped, the app saved a BIOP expense Rp44,321 with marker CP125_OS_BG_RETRY_20261209 on-device.",
+    "Backgrounded the app and triggered Android JobScheduler job 15. Native logs show BackgroundTaskWork started, one expo-background-task consumer was found and invoked. No [NKA-BG-SYNC] task-start / JS completion log and no API request were observed during this attempt; no OS-triggered application is claimed.",
+    "Restored the isolated API container and verified /healthz HTTP 200. When the app was later foregrounded and the sync route loaded, API logs show bootstrap 200, push 202 and changes 200. Clone DB then contained one pending-review BIOP expense, one applied outbox and one matching biop.offline_applied audit.",
+    "The successful foreground-triggered application is not attributed to the earlier JobScheduler attempt. No visit or photo flow was used."
+  ],
+  "canonicalCloneRecord": {
+    "expenseId": "48eee46d-1fe2-4b7a-a05a-e19fbad30c3d",
+    "description": "CP125_OS_BG_RETRY_20261209",
+    "amountIdr": 44321,
+    "status": "pending",
+    "outboxId": "eb2dab55-5372-403a-a3ce-53d4fe58cd89",
+    "outboxStatus": "applied",
+    "audit": "biop.offline_applied references the expense"
+  },
+  "screenshot": "cp125-os-biop-offline-android-20261209.png",
+  "result": "Inconclusive for OS-triggered retry after outage. Foreground recovery applied once. CP-125 remains PARTIAL; retain the separate headless BIOP success proof, and do not count this attempt as background acceptance.",
+  "scopeLimits": [
+    "The native worker started but callback completion was not observed while the app was backgrounded.",
+    "All mutations are confined to the disposable cloned DEV database; primary DEV and production were not changed."
+  ]
+}

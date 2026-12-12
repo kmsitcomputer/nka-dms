@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-08T15:17:19+07:00",
+  "checkpoint": "CP-129",
+  "environment": "iOS 26.5 iPhone 17 Pro Simulator; cloned DEV DB and isolated media volume; primary DEV media and production untouched",
+  "nativeGallery": {
+    "outbox": {
+      "rowId": 4,
+      "entityType": "photo",
+      "statusBeforeReconnect": "pending",
+      "attempts": 0,
+      "idempotencyKey": "photo-1796713084359"
+    },
+    "localFile": {
+      "persistedAcrossRelaunch": true,
+      "bytes": 1811343,
+      "sha256": "7730cffc0ce2c357c083903f3c22605d467880aa10d0601b40aca8af1b93320c"
+    },
+    "serverAfterReconnect": {
+      "status": "applied",
+      "fileId": "d3da4cd9-7cdf-4f01-bcc6-ba2c4d7be920",
+      "bytes": 1811343,
+      "sha256": "7730cffc0ce2c357c083903f3c22605d467880aa10d0601b40aca8af1b93320c"
+    }
+  },
+  "serverAuditFollowup": {
+    "authenticatedSourceCurrentAPI": true,
+    "uploadHttp": 201,
+    "pushHttp": 202,
+    "pushStatus": "applied",
+    "fileId": "bb27af0a-dd52-4954-a38c-4ecb68397b27",
+    "auditAction": "photo.offline_applied",
+    "auditEntityType": "file",
+    "auditEntityId": "bb27af0a-dd52-4954-a38c-4ecb68397b27",
+    "idempotencyKey": "cp129-photo-audit-fix-20261208",
+    "bytes": 1400064,
+    "isolatedMediaSha256": "5c45c16c9c64d6aa8de86a61a1fa6091eda35475db6f5a158fd2ae2c0cda9698"
+  },
+  "sourceFix": "handlers_platform.go resolves audit entity ID from id or fileId; focused Go test covers both values and nil.",
+  "reused": [
+    "Android gallery offline reconnect PASS: evidence/qwen-final/cp129-photo-sync-runtime-20261207.json and android-cp129-runtime-20261207/photo-synced.png"
+  ],
+  "limitations": [
+    "iOS simulator has no physical camera; no physical iPhone is attached.",
+    "Android camera capture/camera-origin offline recovery is not proven.",
+    "iOS gallery native run preceded the audit-only ID fallback; corrected API path was independently runtime tested."
+  ],
+  "result": "PARTIAL; iOS gallery file persistence/reconnect/hash and source-current server audit path verified; camera coverage remains incomplete."
+}

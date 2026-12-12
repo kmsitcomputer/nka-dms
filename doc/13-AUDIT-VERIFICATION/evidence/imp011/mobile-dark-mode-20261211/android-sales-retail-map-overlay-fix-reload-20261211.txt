@@ -1,0 +1,4 @@
+12-11 13:53:13.043   540   540 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:am broadcast -a com.anonymous.nkadms.RELOAD_APP_ACTION'
+12-11 13:53:13.074   697  1823 I ActivityManager: Broadcasting: Intent { act=com.anonymous.nkadms.RELOAD_APP_ACTION flg=0x400000 }
+12-11 13:53:13.076   697  1823 I ActivityManager: Enqueued broadcast Intent { act=com.anonymous.nkadms.RELOAD_APP_ACTION flg=0x400000 }: 0
+12-11 13:53:17.635 24876 32123 I ReactNativeJS: Running "main" with {"rootTag":71}

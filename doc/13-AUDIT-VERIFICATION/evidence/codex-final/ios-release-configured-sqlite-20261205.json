@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Jakarta",
+  "checkpoint": "CP-144",
+  "imp": "IMP-011",
+  "status": "PARTIAL",
+  "change": "Podfile post_install scopes SWIFT_ENABLE_EXPLICIT_MODULES=NO to ExpoSQLite Debug and Release targets for Xcode 26 explicit module import failure.",
+  "pod_install": {
+    "exit_code": 0,
+    "pods": 88
+  },
+  "generated_target_settings": {
+    "ExpoSQLite.Debug.SWIFT_ENABLE_EXPLICIT_MODULES": "NO",
+    "ExpoSQLite.Release.SWIFT_ENABLE_EXPLICIT_MODULES": "NO"
+  },
+  "build": {
+    "command": "xcodebuild -workspace ios/NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphonesimulator -destination id=FA929BE3-3453-492E-8634-B5C2FF6A7288 -derivedDataPath /Users/kmsitcomputer/Library/Developer/Xcode/DerivedData/NKADMS-fiaacpuiqlfbyhgtedzbdodragyb ARCHS=x86_64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build -quiet",
+    "exit_code": 0
+  },
+  "runtime": {
+    "simulator": "iPhone 17 Pro / iOS 26.5",
+    "bundle_id": "com.niaga.kitaabadi.dms",
+    "install": true,
+    "launch": true,
+    "screen": "universal login only",
+    "screenshot": "ios-release-configured-sqlite-login-20261205.png"
+  },
+  "hashes": {
+    "executable_sha256": "b63dec8ab3c2b9d60b7aecfff46f934e37c8e3051479a24e477bed1491d012c2",
+    "embedded_js_bundle_sha256": "f048d5c0356b42ad5352da17e37b85dae5709c2563f52fc5a6d90c9d1211acd9"
+  },
+  "not_verified": [
+    "authentication",
+    "SecureStore persistence",
+    "role dashboards",
+    "API-backed business flows",
+    "six-role parity",
+    "functional acceptance"
+  ]
+}

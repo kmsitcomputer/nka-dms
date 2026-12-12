@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-10",
+  "checkpoint": "CP-133",
+  "imp": "IMP-011",
+  "scope": "Install current-source Android Release and verify product photos against canonical DEV.",
+  "build": {
+    "command": "NKA_ALLOW_DEV_HTTP=1 EXPO_PUBLIC_API_URL=http://10.0.2.2:19080 ./gradlew --no-daemon :app:assembleRelease",
+    "result": "BUILD SUCCESSFUL",
+    "duration": "1m 38s",
+    "apk": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "apk_sha256": "dce2500ee3a5dd5ab14f081a4c7b9d7a8925c87dc3fb0d279da218033c86c848",
+    "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "embedded_android_js_bundle_sha256": "2f2694d601185a568cbf5718f7c68cdfaa068b46b07cf6a030d4ea62c2515da3",
+    "embedded_bundle_contains_latest_photo_retry_labels": true
+  },
+  "installation": {
+    "device": "emulator-5554 · Android API 37 x86_64",
+    "install": "adb install -r; Success",
+    "installed_base_apk_sha256": "dce2500ee3a5dd5ab14f081a4c7b9d7a8925c87dc3fb0d279da218033c86c848",
+    "installed_matches_build": true,
+    "signature_matches_existing_install": true,
+    "session_preserved": "BRANCH_ADMIN · TST1"
+  },
+  "runtime": {
+    "api_base": "http://10.0.2.2:19080",
+    "catalog_http": 200,
+    "active_sku_count": 26,
+    "photo_ids": 26,
+    "media_download_http_200_count": 26,
+    "media_download_failures": 0,
+    "screenshot_visual": "Five correctly matched product package photos visible in current catalog; no network error banner."
+  },
+  "read_only_operations": {
+    "GET_catalog": 200,
+    "GET_product_media": 26,
+    "POST_daily_closings_preview": 200,
+    "preview_mutates_business_data": false
+  },
+  "business_data_changed": false,
+  "screenshot": {
+    "path": "cp133-android-latest-release-photos-20261210.png",
+    "sha256": "851681924ed82210b30a4d96010f1869489f8207b589b6dd6cc49a68f1ebfa95"
+  },
+  "result": "Latest-source Android photo rendering PASS. This does not close six-role or cross-platform UI/design acceptance."
+}

@@ -1,0 +1,58 @@
+{
+  "checkpoint": "CP-132",
+  "scope": "Supplier and goods receipt Web workflow, separate from inventory management",
+  "business_rules": [
+    "supplier contacts remain in their own screen, not the stock adjustment screen",
+    "goods receipts record quantity only; no purchase value, HPP, or supplier payable fields"
+  ],
+  "web_route": "/suppliers",
+  "role_gate": ["CENTRAL", "BRANCH_OWNER", "BRANCH_ADMIN", "WAREHOUSE"],
+  "api": [
+    "GET/POST /api/v1/suppliers",
+    "GET/POST /api/v1/goods-receipts",
+    "POST /api/v1/goods-receipts/{id}/confirm",
+    "GET /api/v1/products",
+    "Central branch selection: GET /api/v1/branches"
+  ],
+  "ui_actions": ["supplier list/create", "carton+PCS goods receipt draft", "review supplier/branch/SKU quantities", "confirm receipt and refresh stock"],
+  "builds": {
+    "web_typescript_project": "PASS; tsc -b apps/web/tsconfig.json exit 0",
+    "api_scoped_tests": "PASS; go test ./internal/server",
+    "vite_docker_build": "PASS; image/container sha256:4d648ce07ff641048b615f328922e648ec7548e9baeaac929b55c33cafc11ebe",
+    "api_docker_build": "PASS; image/container sha256:cf2467d3456eadb340124e2df02925cedc7fe506188bb920ba6317c4545fbb3e",
+    "openapi_yaml": "PASS",
+    "source_openapi_route_coverage": "195/195; zero missing",
+    "web_vhost": 200,
+    "api_health": 200,
+    "served_bundle": "/assets/index-DvQueLH_.js"
+  },
+  "headless_browser_readonly": {
+    "role": "BRANCH_ADMIN/TST1",
+    "distribution_page": "PASS; request form, request list and shipment list rendered",
+    "supplier_receiving_page": "PASS; supplier form, receipt form and history rendered",
+    "partner_route_guard": "PASS; /distribution redirects to dashboard and menu/action are absent",
+    "page_errors": 0,
+    "non_login_writes": 0,
+    "screenshots": [
+      "cp132-branch-admin-distribution-page-20261210.png",
+      "cp132-branch-admin-suppliers-receiving-page-20261210.png"
+    ]
+  },
+  "dev_readonly_api": {
+    "BRANCH_ADMIN suppliers": {"status": 200, "count": 0},
+    "BRANCH_ADMIN goods_receipts": {"status": 200, "count": 0},
+    "BRANCH_ADMIN branches": {"status": 200, "count": 1},
+    "BRANCH_ADMIN products": {"status": 200, "count": 26},
+    "PARTNER suppliers": 403,
+    "PARTNER goods_receipts": 403
+  },
+  "not_verified": [
+    "Central browser route because the provided central test account login returned HTTP 401 in the earlier probe",
+    "supplier create/edit/status and goods receipt draft/confirmation mutation",
+    "dispatch/receive against a non-empty DEV fixture",
+    "Warehouse and Branch Owner browser runtime",
+    "full Web/Android/iOS parity and acceptance"
+  ],
+  "business_mutation": false,
+  "checkpoint_status": "CP-132 remains PARTIAL."
+}

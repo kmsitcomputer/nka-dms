@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-10",
+  "scope": "Read-only DEV connectivity diagnosis and recovery for KMSITRouting",
+  "reported_error": "GET http://host.docker.internal:15002/api/v1/routes ... connect: connection refused",
+  "cause": "The SSH tunnel process was alive, but its local forwards listened only on 127.0.0.1/::1. The API container connected to host.docker.internal (Docker Desktop IPv4 192.168.65.254), so it could not reach those loopback-only listeners.",
+  "remote_read_only_observation": {
+    "gateway_container": "kmsit-routing-gateway-1: Up 4 weeks (healthy)",
+    "osrm_motorcycle_container": "kmsit-routing-osrm-motorcycle-1: Up 4 weeks (healthy)",
+    "osrm_car_container": "kmsit-routing-osrm-car-1: Up 4 weeks (healthy)",
+    "remote_mutation": false
+  },
+  "dev_recovery": {
+    "listener_bind": "0.0.0.0",
+    "gateway_forward": "local 15002 -> remote 127.0.0.1:8080",
+    "car_osrm_forward": "local 15000 -> remote 10.201.0.36:5000",
+    "motorcycle_osrm_forward": "local 15001 -> remote 10.201.0.34:5000",
+    "api_image_or_container_rebuilt": false,
+    "business_data_changed": false,
+    "production_changed": false
+  },
+  "verification": {
+    "api_container_to_gateway_root": "HTTP 404, confirms TCP/HTTP connectivity; root path is not a gateway route",
+    "api_container_authenticated_gateway_directions": "HTTP 200",
+    "gateway_profile": "motorcycle",
+    "gateway_geometry": "LineString",
+    "gateway_points": 2,
+    "gateway_distance_m": 0.8,
+    "gateway_duration_s": 0.1,
+    "authenticated_nka_capabilities": {
+      "provider": "KMSITRouting",
+      "status": "configured",
+      "gatewayConfigured": true,
+      "carOsrmConfigured": true,
+      "motorcycleOsrmConfigured": true,
+      "blocker": ""
+    },
+    "authenticated_nka_directions": {
+      "http": 200,
+      "geometry": "LineString",
+      "points": 2,
+      "distance_m": 0.8,
+      "duration_s": 0.1,
+      "profile": "motorcycle"
+    }
+  },
+  "authenticated_nka_optimize": {
+    "http": 200,
+    "provider": "KMSITRouting/OSRM",
+    "optimization": "OSRM trip heuristic; approximate TSP",
+    "geometry": "LineString",
+    "points": 2,
+    "distanceMeters": 0.8,
+    "durationSeconds": 0.1,
+    "profile": "motorcycle",
+    "osrm_waypoint_names_present": true
+  },
+  "secrets_recorded": false,
+  "access_tokens_recorded": false,
+  "limitations": [
+    "The SSH tunnel is a local foreground process; it will stop when its session ends or the Mac restarts.",
+    "Binding 0.0.0.0 makes the forward reachable on host interfaces; restrict with host firewall and stop when DEV testing is complete.",
+    "The report verifies a short sample route and connectivity, not full geographic coverage or the full routing acceptance scope."
+  ]
+}

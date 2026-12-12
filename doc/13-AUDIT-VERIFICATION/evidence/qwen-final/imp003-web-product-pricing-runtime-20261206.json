@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-06",
+  "environment": {
+    "web": "https://nkadms.kmsit.localhost",
+    "webDevImage": "sha256:9bbb25f69eb6868ca9fba99f01db7a1db7d15a536d84519e9a180d5a9df62471",
+    "apiDevImage": "sha256:46246c79892f53b1e2150ab27b4802bd5b442e4b7c0f452694c33072e28972e8",
+    "browser": "isolated headless Chromium / Playwright 1.60.0",
+    "role": "CENTRAL"
+  },
+  "catalogRead": {
+    "productRows": 26,
+    "photoElements": 26,
+    "photosLoadedAfterScrollingToLastRow": 26,
+    "failedPhotoRequests": 0,
+    "browserErrors": 0
+  },
+  "search": {
+    "query": "UJ-SAJ-250",
+    "matches": 1,
+    "matchSku": "UJ-SAJ-250"
+  },
+  "priceHistoryUI": {
+    "productSku": "UJ-SAJ-250",
+    "initialVersionVisible": true,
+    "storedCartonPriceVisible": "Rp 123.000",
+    "browserErrors": 0
+  },
+  "webScheduledPriceE2E": {
+    "fixture": {
+      "sku": "QA-WEB-SCHEDULE-20261206",
+      "productId": "815ec5b6-cf7a-4c94-abf3-bbcb15861241",
+      "active": false,
+      "pcsPerCarton": 24
+    },
+    "createThroughWeb": {
+      "POST /api/v1/products": 201,
+      "initialPricePcs": 500,
+      "initialPriceCarton": 12000
+    },
+    "scheduleThroughWeb": {
+      "PATCH /api/v1/products/{id}": 200,
+      "POST /api/v1/pricing/versions": 201,
+      "versionCode": "UI-1796559020107",
+      "effectiveAtLocal": "2026-12-06T19:15",
+      "effectiveAtUtc": "2026-12-06T12:15:00Z",
+      "pricePcs": 1000,
+      "priceCarton": 24000
+    },
+    "historyUI": {
+      "versionVisible": true,
+      "status": "Terjadwal",
+      "cartonPriceVisible": "Rp 24.000",
+      "pcsPriceVisible": "Rp 1.000"
+    },
+    "databaseBeforeCleanup": {
+      "inactive": true,
+      "futureEffective": true,
+      "transactions": 0,
+      "stockMovements": 0
+    },
+    "cleanup": {
+      "productRowsAfter": 0,
+      "productPriceRowsAfter": 0,
+      "priceVersionRowsAfter": 0,
+      "foreignKeyPreflight": "No product operational references; no sales transaction referenced either fixture version."
+    }
+  },
+  "limits": [
+    "Web DEV create, edit, scheduled price submission and history display were exercised.",
+    "No scheduled price was submitted through Android or iOS UI.",
+    "No transition wait was needed for this Web test; future effective-price transition is covered by cp027-effective-price-transition-dev-20261206.json.",
+    "QA product was inactive throughout; no production systems, transactions, or stock were changed."
+  ]
+}

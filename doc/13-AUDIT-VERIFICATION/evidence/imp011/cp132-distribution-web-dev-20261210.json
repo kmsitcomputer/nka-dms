@@ -1,0 +1,55 @@
+{
+  "checkpoint": "CP-132",
+  "scope": "Distribution Web actions and API response projection",
+  "date": "2026-12-10",
+  "routes": {
+    "web": "/distribution",
+    "menu_roles": [
+      "CENTRAL",
+      "BRANCH_OWNER",
+      "BRANCH_ADMIN",
+      "WAREHOUSE"
+    ],
+    "branch_actions": [
+      "create request with multiple product PCS lines",
+      "receive scoped dispatched shipment"
+    ],
+    "central_actions": [
+      "dispatch requested SKU and exact quantities"
+    ],
+    "data_scope": "API lists requests and shipments by branch for non-Central actors"
+  },
+  "api_changes": [
+    "GET /distribution/requests now returns request items with productId, qtyPcs, sku and name",
+    "GET /distribution/shipments added with shipment items and branch scope"
+  ],
+  "checks": {
+    "go_test_internal_server": "PASS",
+    "openapi_yaml_parse": "PASS via js-yaml in Node 22 container",
+    "openapi_source_route_coverage": "195/195; zero missing",
+    "docker_api_build": "PASS",
+    "docker_web_vite_build": "PASS",
+    "dev_api_image_container": "sha256:ab0f85d50f54ddf043f0d209e8b08e1541f1fbbf72a5e2672abeb4d5651f1772",
+    "dev_web_image_container": "sha256:9f014642b334b76bcd063df62803fbf1d98987dbbe2f0c41ca04114674fc60ab",
+    "api_health": 200,
+    "web_vhost": 200,
+    "served_web_bundle": "/assets/index-DrY67h_z.js",
+    "branch_admin_auth_me": 200,
+    "branch_admin_distribution_requests_list": {
+      "status": 200,
+      "count": 0
+    },
+    "branch_admin_distribution_shipments_list": {
+      "status": 200,
+      "count": 0
+    },
+    "partner_distribution_requests_list": 403,
+    "partner_distribution_shipments_list": 403,
+    "partner_distribution_write_guard": 403,
+    "central_runtime": "NOT VERIFIED; provided Central test login returned 401 in this probe",
+    "dispatch_receive_mutation": "NOT RUN; current request/shipment lists are empty",
+    "business_data_mutation": false,
+    "typescript_project_build": "PASS via Node 22 isolated Docker container (tsc -b apps/web/tsconfig.json; exit 0)"
+  },
+  "acceptance": "CP-132 remains PARTIAL pending browser action workflow and Central/branch dispatch-receive lifecycle with safe fixtures, plus broader role/platform and mockup acceptance."
+}

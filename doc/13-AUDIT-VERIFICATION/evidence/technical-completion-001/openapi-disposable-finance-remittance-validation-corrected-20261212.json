@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-12",
+  "checkpoint": "CP-149 / FAV-T10",
+  "environment": "local DEV database clone with isolated API container on loopback port 19186",
+  "canonicalDevMutated": false,
+  "productionTouched": false,
+  "apiImage": "nka-cp149-api-source:20261212",
+  "apiImageId": "sha256:13eac008b6cb783157213a1fae36ba154105ed154aa388fb408b83fb506d5afe",
+  "apiBinarySha256": "4208dd12ea76ac4d6240a57f3367c93ea6cff6e55f07f97935802f60b5f96cdc",
+  "apiBuiltFromWorkspace": true,
+  "checks": [
+    {
+      "check": "Central login in finance clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Central creates central cash account",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Central records opening balance once",
+      "status": 201,
+      "result": "PASS",
+      "hasMovement": true
+    },
+    {
+      "check": "Opening balance retry rejected without duplicate",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Central account and ledger balance read back",
+      "status": 200,
+      "result": "PASS",
+      "balanceIdr": 137500
+    },
+    {
+      "check": "Sales login in finance clone",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales has branch context for remittance",
+      "status": 200,
+      "result": "PASS",
+      "hasBranch": true
+    },
+    {
+      "check": "Branch Admin login before scoped Sales remittance",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Branch Admin creates account for Sales remittance",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Sales creates cash remittance",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Central verifies Sales remittance into same-branch account",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate Sales remittance verification rejected",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Verified Sales remittance produces one ledger movement",
+      "status": 200,
+      "result": "PASS",
+      "matchingMovementCount": 1
+    },
+    {
+      "check": "Branch account read remains branch scoped",
+      "status": 200,
+      "result": "PASS",
+      "accountVisible": true,
+      "branchScoped": true
+    },
+    {
+      "check": "Branch account remains scoped after Sales settlement",
+      "status": 200,
+      "result": "PASS",
+      "accountVisible": true,
+      "branchScoped": true
+    },
+    {
+      "check": "Branch Admin creates remittance",
+      "status": 201,
+      "result": "PASS",
+      "hasId": true
+    },
+    {
+      "check": "Central verifies Branch remittance to central account",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "Duplicate Branch remittance verification rejected",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "check": "Sales cannot create financial account",
+      "status": 403,
+      "result": "PASS"
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "result": "PASS"
+}

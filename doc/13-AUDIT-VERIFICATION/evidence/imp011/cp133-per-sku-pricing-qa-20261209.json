@@ -1,0 +1,50 @@
+{
+  "checkpoint": "CP-133",
+  "date": "2026-12-09",
+  "scope": "Targeted backend price resolution and Mitra order snapshot on an isolated DEV database clone",
+  "source_changes": [
+    "Sale creation resolves the latest effective price independently for each SKU.",
+    "Draft sale revision resolves SKU price at the transaction timestamp.",
+    "Mitra order creation resolves latest effective PCS and carton prices per SKU.",
+    "Product list, pricing catalog, and offline sync bootstrap return one deterministically selected latest effective price per active SKU."
+  ],
+  "build": {
+    "command": "docker build -f deploy/docker/Dockerfile.api -t nka-price-history-fix:qa .",
+    "result": "success",
+    "image_digest": "sha256:6d5481e87bfeae3d6e0eb033a6570e263cfcce636c4143b486a51eab8092d678",
+    "runtime_container": "nka-imp011-mobilecorr-api",
+    "health": "GET /healthz returned 200"
+  },
+  "checks": [
+    {
+      "command": "go test ./internal/server -run 'TestProductUnitPriceRoundsToNearestRupiahHalfUp|TestManifestUnitTotal|TestOfflineClosingDate' -count=1",
+      "result": "passed"
+    },
+    {
+      "operation": "POST /api/v1/auth/login then GET /api/v1/sync/bootstrap",
+      "result": "HTTP 200",
+      "database": "nka_imp011_mobilecorr_qa (isolated cloned DEV database)",
+      "products": 26,
+      "unique_products": 26,
+      "duplicates": 0,
+      "compared_with_database_latest_effective_price": "26/26 matched PCS and carton prices"
+    },
+    {
+      "operation": "POST /api/v1/partner-orders",
+      "result": "HTTP 201",
+      "qa_order_id": "3cc2eb0a-2354-4d3c-b70a-056f1a2dfbca",
+      "sku": "UJ-UM-200-COKLAT",
+      "quantity": "1 PCS",
+      "snapshotted_price_pcs": 4688,
+      "snapshotted_price_carton": 112500,
+      "line_total": 4688,
+      "verification": "Database order item snapshot matched the SKU's latest effective price; QA-only row"
+    }
+  ],
+  "limits": [
+    "This targeted API check does not verify Android UI, finalized-sale correction workflow, all roles, or cross-platform parity.",
+    "Android login automation did not reach a verified authenticated state; no mobile mutation or correction is claimed.",
+    "No primary DEV or production data was modified."
+  ],
+  "checkpoint_result": "PARTIAL"
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-09",
+  "checkpoint": "CP-148",
+  "scope": "Disposable PostgreSQL constraint and duplicate-sale race integration",
+  "test": "apps/api/internal/db/schema_integration_test.go::TestSchemaConstraintsAndIdempotencyRace",
+  "database": "nka_cp148_test_20261209",
+  "database_pattern_check": "test harness required database name to contain _test_; passed",
+  "migrations": {
+    "latest_version": 21,
+    "special_fixture": "6 synthetic UJ-TK-200-QA* product rows inserted only to satisfy migration 20 exact-count precondition; migration renamed them inside disposable database"
+  },
+  "test_result": "pass: go test ./internal/db -run ^TestSchemaConstraintsAndIdempotencyRace$ -count=1",
+  "verified_slices": [
+    "positive carton conversion",
+    "unique product and price version key",
+    "nonnegative product stock",
+    "positive transaction item and payment",
+    "foreign key and daily closing uniqueness",
+    "positive return quantity",
+    "transaction correction append-only update/delete guards",
+    "concurrent duplicate sale idempotency creates exactly one row"
+  ],
+  "cleanup": "dropped exact disposable database nka_cp148_test_20261209 after test; follow-up catalog query returned 0 matching databases",
+  "limitations": "Constraint coverage now includes the migration 21 amount/range checks and earlier schema/idempotency cases. API atomicity and concurrency remain incomplete for inventory movement, distribution, manifest, fee payout, BIOP, remittance, sync conflicts, return idempotency, and price-version workflows; CP-148 remains PARTIAL.",
+  "rerun": {
+    "date": "2026-12-09",
+    "database": "nka_cp148_test_20261209",
+    "database_name_guard": "_test_ present",
+    "migration": "Goose 1-21 PASS on disposable DB after six synthetic UJ-TK fixture rows were inserted solely to satisfy guarded migration 20; fixture was renamed by migration as designed",
+    "command": "NKA_TEST_DATABASE_URL=<disposable nka_cp148_test_20261209 DSN> go test ./internal/db -run ^TestSchemaConstraintsAndIdempotencyRace$ -count=1 -v",
+    "result": "PASS: all eight subtests including concurrent duplicate-sale idempotency",
+    "cleanup": "test helper removed scoped records; disposable test database was dropped; follow-up pg_database count=0",
+    "scope_limit": "Other financial/distribution/manifest/sync-conflict concurrency slices remain open"
+  },
+  "rerun_amount_constraints": {
+    "date": "2026-12-09",
+    "database": "nka_cp148_test_20261209b",
+    "migration": "Goose schema version 21; migrations 20-21 applied after six synthetic Teh Kotak guard fixtures existed only in this disposable DB",
+    "command": "NKA_TEST_DATABASE_URL=<disposable nka_cp148_test_20261209b DSN> go test ./internal/db -run ^TestSchemaConstraintsAndIdempotencyRace$ -count=1 -v",
+    "result": "PASS: all nine subtests",
+    "newly_exercised_migration_21_constraints": [
+      "fee_tiers_min_nonnegative",
+      "fee_tiers_max_above_min",
+      "fee_tiers_rate_nonnegative",
+      "daily_fee_results_amount_nonnegative",
+      "fee_payouts_amount_positive",
+      "biop_expenses_amount_positive",
+      "biop_reimbursements_amount_positive",
+      "financial_movements_amount_nonnegative",
+      "sales_remittances_amount_positive",
+      "branch_remittances_amount_positive"
+    ],
+    "isolation": "Invalid inserts ran under savepoints inside a parent transaction which was rolled back; integration fixture cleanup ran; disposable database was dropped and follow-up catalog query returned 0 matching databases. Primary DEV/production were not used."
+  }
+}

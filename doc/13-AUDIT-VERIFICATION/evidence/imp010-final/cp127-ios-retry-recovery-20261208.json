@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-08T13:35:42+07:00",
+  "platform": "iOS 26.5 iPhone 17 Pro Simulator; source-current Release build; cloned DEV API/DB only",
+  "apiOutageIsolation": "Stopped only local nka-imp010-test-api container on port 19081; primary DEV API, Redis, production and other apps were not interrupted",
+  "scenario": [
+    "Created visit outbox row 3 while API endpoint was unavailable; SQLite showed pending, attempts=0.",
+    "Sync action displayed Network request failed and retained the local row.",
+    "Terminated and relaunched the iOS app; SQLite still contained the same pending outbox ID and idempotency key.",
+    "Restarted cloned DEV API; app resumed sync on foreground and applied the row.",
+    "SQLite changed to synced/server=applied/attempts=1; canonical server outbox is applied and exactly one matching visit row exists."
+  ],
+  "localOutbox": { "rowId": 3, "entityType": "visit", "idempotencyKey": "visit-1796711025946", "statusAfterRestart": "synced", "attempts": 1, "lastError": null, "serverStatus": "applied" },
+  "server": { "visitId": "aaf29ac0-529d-4cd1-a38f-40c86357aa5b", "customerId": "5fda9a03-bd34-49a1-afdb-1806bf3065ca", "salesEmployeeId": "a86e697a-bd6a-404d-8f06-60deda064310", "branchId": "10b14382-e3b8-4c2a-8bb9-c032af1a33de", "transactionAt": "2026-12-08T06:23:45.474Z", "idempotencyKeyCount": 1 },
+  "result": "PASS for iOS visit retry after request failure, persisted outbox across process termination, foreground recovery and exactly-once server application.",
+  "screenshot": "cp127-ios-retry-recovery-20261208.png"
+}

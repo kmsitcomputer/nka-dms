@@ -1,0 +1,51 @@
+import {
+  LayoutDashboard,
+  Building2,
+  Package,
+  Users,
+  Map,
+  Boxes,
+  ShoppingCart,
+  BadgeCheck,
+  Coins,
+  Wallet,
+  Receipt,
+  RotateCcw,
+  BarChart3,
+  Bell,
+  ClipboardList,
+  Settings2,
+  UserCog,
+  Truck,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
+
+const byPath: Record<string, LucideIcon> = {
+  "/": LayoutDashboard,
+  "/branches": Building2,
+  "/company": Building2,
+  "/products": Package,
+  "/customers": Users,
+  "/customers/transfer": Users,
+  "/customers/map": Map,
+  "/inventory": Boxes,
+  "/distribution": Truck,
+  "/suppliers": Truck,
+  "/audit-backup": ShieldCheck,
+  "/sales": ShoppingCart,
+  "/verifications": BadgeCheck,
+  "/fees": Coins,
+  "/financial": Wallet,
+  "/biop": Receipt,
+  "/returns": RotateCcw,
+  "/reports": BarChart3,
+  "/notifications": Bell,
+  "/orders": ClipboardList,
+  "/partner-accounts": UserCog,
+  "/system-settings": Settings2,
+};
+
+export function menuIcon(path: string): LucideIcon {
+  return byPath[path] ?? LayoutDashboard;
+}

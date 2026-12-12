@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-06",
+  "environment": "DEV only; isolated Android AVD NKA-CP022-Isolated-20261206 (emulator-5558); Android QA package com.niaga.kitaabadi.dms.qacp119; API through temporary localhost proxy to docker-api-1:19080",
+  "apk_sha256": "dab5dcea48575996be9c3678b69dbb3c1eda7b61beaa2b7900a72273ae16b30f",
+  "api_container_image_id": "sha256:46246c79892f53b1e2150ab27b4802bd5b442e4b7c0f452694c33072e28972e8",
+  "scope": "Central native product photo picker/crop, upload, catalog refresh and DEV media persistence",
+  "fixture": {
+    "sku": "QACP022UPLOAD20261206",
+    "product_id": "543e3ed9-3616-477a-a071-4cd5deb51ea7",
+    "state": "inactive temporary QA fixture; never an Ultra Jaya catalog photo",
+    "image": "synthetic green/gold test PNG, not a product representation",
+    "conversion": "24 PCS/carton",
+    "price": "Rp12,000/carton and Rp500/PCS"
+  },
+  "result": [
+    "Android system Photo Picker opened from the product management screen; the synthetic QA image was selected and cropped.",
+    "DEV API POST /api/v1/products/{id}/photos returned HTTP 201; media download returned HTTP 200, 457 bytes.",
+    "The product manager refreshed and rendered the uploaded image on the inactive QA product row; screenshot android-cp022-product-photo-upload-20261206.png.",
+    "DEV database linked one product_photos row to the QA product and one files row; files.sha256 e29abeb00fef0d4f826fc6d1352f2c882a66246f96051de000fc3f8f3459a2b9 matched sha256sum of the stored media blob.",
+    "Before cleanup, FK preflight found zero sales, inventory, stock movement, manifest, receipt, order, distribution, adjustment, opname or return references."
+  ],
+  "cleanup": {
+    "method": "DEV-only transaction removed exact QA product photo relation, price row, inactive product row, and now-unreferenced file row; exact media blob removed from the DEV API media volume.",
+    "verification": "Post-cleanup counts were zero for the QA SKU, QA file id, product photo relation, and product price row."
+  },
+  "limitations": [
+    "This establishes Android Central photo-picker/upload and DEV persistence for a synthetic QA image; it is not an official SKU asset or a catalog acceptance test.",
+    "This evidence alone does not close CP-022; cross-role and cross-client product-management parity remains open."
+  ],
+  "api_log_excerpt": [
+    "2026-12-06T14:02:42.770192325Z POST /api/v1/products/543e3ed9-3616-477a-a071-4cd5deb51ea7/photos HTTP 201",
+    "2026-12-06T14:02:44.433800784Z GET /api/v1/files/6a03a5f3-efe1-4d74-8bce-305897042b47/download HTTP 200, 457 bytes"
+  ]
+}

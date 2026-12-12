@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-06T17:03:00+07:00",
+  "scope": "Current-source iOS simulator Central dashboard and MapLibre map runtime",
+  "environment": {
+    "device": "A0AD961B-ACD9-4488-9291-55CDCCC3F026",
+    "runtime": "iOS 26.5",
+    "architecture": "x86_64",
+    "mapLibreNative": "6.31.0",
+    "mapLibreReactNative": "10.4.2",
+    "reactNative": "0.76.9"
+  },
+  "build": {
+    "scheme": "nkadms",
+    "configuration": "Release",
+    "result": "BUILD SUCCEEDED",
+    "log": "/tmp/nka-ios-maplibre-none-level-final-build-20261206.log",
+    "binarySha256": "ee099c6b2025f0ec1c460fefcca51ff399bbe5971dccf1ef5af3d8b2e33adb8b",
+    "installedBinarySha256": "ee099c6b2025f0ec1c460fefcca51ff399bbe5971dccf1ef5af3d8b2e33adb8b"
+  },
+  "runtime": {
+    "pid": 87742,
+    "aliveForAtLeastSeconds": 318,
+    "dashboard": "Central dashboard loaded with DEV user and API-backed counts",
+    "map": "VersaTiles colorful vector basemap rendered on device; land/sea, regional/city labels, MapLibre attribution, two stored branch locations; screenshot visually captured",
+    "screenshot": "ios-maplibre-none-level-render-20261206.png",
+    "screenshotSha256": "6b54b25eb8f8618c051301298f0276853bbaef478a9a4c10e0bfbb04da23e418",
+    "crashReportsDuringNoneLevelRun": "none through capture time"
+  },
+  "comparison": {
+    "warningLevel": "SIGSEGV(11), EXC_BAD_ACCESS at 0xffffffffffffffff, OnlineFileSource, CFString formatting; latest report ~/Library/Logs/DiagnosticReports/NKADMS-2026-12-06-165124.ips",
+    "errorLevel": "same SIGSEGV; report ~/Library/Logs/DiagnosticReports/NKADMS-2026-12-06-165449.ips",
+    "noneLevel": "process survives >5 minutes and map renders"
+  },
+  "sourceChange": "scripts/patch-maplibre-ios-nil-log.py applies nil-safe MapLibre React Native log event payload and sets Native logging to None because Warning and Error levels reproducibly crash this iOS 26.5 x86_64 simulator while None renders the vector map.",
+  "limitations": "Native MapLibre diagnostics are suppressed. This is one Central role on one x86_64 simulator, not iOS six-role acceptance; branch pins/interactions, detailed road rendering, production devices and full CP-134 scope remain unverified. Keep CP-134 PARTIAL.",
+  "result": "Targeted simulator map render PASS for this scoped runtime only; CP-134 remains PARTIAL."
+}

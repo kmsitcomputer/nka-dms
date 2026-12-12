@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "checkpoint": "CP-148",
+  "scope": "Concurrent Central resolution of the same accepted offline-sale conflict",
+  "test": "TestConcurrentAcceptedSaleConflictAppliesOnce",
+  "database": {
+    "name": "nka_test_cp148_accept_sale_race_20261211",
+    "source": "isolated disposable clone of DEV",
+    "schema_version": 23,
+    "production_used": false,
+    "disposed": true,
+    "database_absence_verified_after_drop": true,
+    "tagged_top_level_fixture_rows_after_test": 0
+  },
+  "result": {
+    "test_status": "PASS",
+    "concurrent_resolution_http_statuses": [200, 409],
+    "conflict_status": "resolved_accept_client",
+    "outbox_status": "applied",
+    "sales_transactions_for_idempotency_key": 1,
+    "sale_stock_movements": 1,
+    "branch_stock_before_pcs": 10,
+    "branch_stock_after_pcs": 9
+  },
+  "source_change": "Added a focused integration test only; no runtime handler changes.",
+  "limitation": "This race test covers accepted offline-sale conflict resolution only. CP-148 remains PARTIAL for other price/effective-date races and remaining transactional edge cases."
+}

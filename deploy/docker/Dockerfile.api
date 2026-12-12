@@ -1,0 +1,17 @@
+FROM golang:1.24-alpine AS build
+ENV GOTOOLCHAIN=auto
+WORKDIR /src
+RUN apk add --no-cache git ca-certificates
+COPY apps/api/go.mod apps/api/go.sum ./apps/api/
+COPY apps/api/ ./apps/api/
+WORKDIR /src/apps/api
+RUN go mod download
+RUN CGO_ENABLED=0 go build -o /out/nka-api ./cmd/api
+
+FROM alpine:3.20
+RUN apk add --no-cache ca-certificates tzdata
+WORKDIR /app
+COPY --from=build /out/nka-api /app/nka-api
+RUN mkdir -p /data/media
+EXPOSE 8080
+CMD ["/app/nka-api"]

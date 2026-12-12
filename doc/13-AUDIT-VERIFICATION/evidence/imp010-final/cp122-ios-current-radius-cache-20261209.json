@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-09T00:27:00+07:00",
+  "checkpoint": "CP-122",
+  "platform": "iOS 26.5 iPhone 17 Pro Simulator",
+  "build": {
+    "configuration": "Release simulator build from current apps/mobile source",
+    "bundleIdentifier": "com.niaga.kitaabadi.dms",
+    "mainJsBundleSha256": "965de8f38cb6b4e17ee2743367b863759aad2003e7df4d272dd8f0c79c8a9dd2",
+    "apiBase": "http://localhost:19081"
+  },
+  "environment": "Isolated cloned DEV API/database and local simulator SQLite; primary DEV business rows and production were not used.",
+  "cache": {
+    "database": "Documents/SQLite/nka_offline.db",
+    "table": "sync_meta",
+    "radiusKey": "gps_validation_radius_meters",
+    "radiusMeters": "100",
+    "serverTimestampKey": "gps_validation_radius_server_time",
+    "serverTimestamp": "2026-12-08T17:26:26.198214586Z",
+    "customerCacheRows": 1,
+    "productCacheRows": 26
+  },
+  "runtime": {
+    "currentSourceAppInstalledAndLaunched": true,
+    "salesFieldMapRendered": true,
+    "radiusCacheObservedAfterBootstrap": true,
+    "offlineOutsideRadiusReasonFlow": "not verified in this run; simulator did not provide the intended mock GPS coordinate to the app, so no acceptance claim is made",
+    "serverBusinessWrite": false
+  },
+  "screenshot": "cp122-ios-current-radius-cache-field-20261209.png",
+  "result": "Partial evidence only: source-current iOS app bootstrapped and cached the existing DEV 100 m radius with its server timestamp. Android offline outside-radius rejection and reason-bearing queue are covered separately by cp122-android-offline-radius-ui-20261208.json. iOS native outside-radius reason flow remains open. No freshness threshold was added."
+}

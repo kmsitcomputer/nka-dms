@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-11T02:03:26+07:00",
+  "scope": "NKA-DMS local DEV routing only; no production or remote service changes",
+  "reported_request": {
+    "method": "GET",
+    "gateway_port": 15002,
+    "profile": "motorcycle",
+    "coordinates": "107.6737671,-6.9467449;107.6737595,-6.9467478",
+    "failure": "connect: connection refused to host.docker.internal:15002"
+  },
+  "before_recovery": {
+    "api_container_urls": {
+      "gateway": "http://host.docker.internal:15002",
+      "osrm_car": "http://host.docker.internal:15000",
+      "osrm_motorcycle": "http://host.docker.internal:15001"
+    },
+    "host_listeners_15000_15002": "none",
+    "ssh_process_observation": "A process named ssh kmsit existed, but no local forwarding sockets existed; it was an ordinary SSH session, not the tunnel process.",
+    "remote_read_only_health": {
+      "kmsit-routing-gateway-1": "healthy",
+      "kmsit-routing-osrm-car-1": "healthy",
+      "kmsit-routing-osrm-motorcycle-1": "healthy"
+    },
+    "remote_container_ips_at_recovery": {
+      "gateway_loopback_target": "127.0.0.1:8080",
+      "osrm_car": "10.201.0.36:5000",
+      "osrm_motorcycle": "10.201.0.34:5000"
+    }
+  },
+  "recovery": {
+    "method": "SSH local forwards with keepalive",
+    "bind": "0.0.0.0",
+    "local_ports": [15000, 15001, 15002],
+    "keepalive_interval_seconds": 30,
+    "keepalive_missed_count": 3,
+    "listener_pid_at_capture": 89212,
+    "listeners_verified": true
+  },
+  "probes": {
+    "gateway_from_api_container": {
+      "http_status": 200,
+      "profile": "motorcycle",
+      "geometry_type": "LineString",
+      "geometry_points": 2,
+      "distance_m": 0.8,
+      "duration_s": 0.1,
+      "api_key_recorded": false
+    },
+    "osrm_motorcycle_from_api_container": {
+      "result_code": "Ok",
+      "geometry_type": "LineString",
+      "distance_m": 0.8
+    }
+  },
+  "root_cause": "The DEV API configuration still pointed to the KMSITRouting tunnel ports, but the local SSH forwards had exited. The visible ssh kmsit session was not forwarding. Docker could not establish TCP, so the failure happened before gateway authentication or route processing.",
+  "limitations": [
+    "The background tunnel is active for this Mac session and is not configured to survive logout or restart.",
+    "OSRM container addresses can change if remote routing containers are recreated; inspect them again before rebuilding the forwards."
+  ],
+  "sensitive_values": "No API key or credential included."
+}

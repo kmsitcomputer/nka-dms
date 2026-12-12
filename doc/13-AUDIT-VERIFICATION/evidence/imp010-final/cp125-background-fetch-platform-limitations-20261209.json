@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-09T18:36:00+07:00",
+  "checkpoint": "CP-125",
+  "repositoryRuntime": {
+    "expo": "~52.0.0",
+    "expo-background-fetch": "~13.0.6",
+    "expo-task-manager": "~12.0.6",
+    "task": "nka-offline-sync",
+    "registration": "stopOnTerminate=false; startOnBoot=true; minimumInterval=900 seconds"
+  },
+  "externalDocumentation": {
+    "officialExpoBackgroundFetch": "https://docs.expo.dev/versions/latest/sdk/background-fetch/",
+    "officialExpoSdk53Changelog": "https://expo.dev/changelog/sdk-53",
+    "notes": [
+      "Expo BackgroundFetch documentation lists a known issue: periodic fetch works while the app is backgrounded, not after termination or device reboot.",
+      "The documentation recommends a development build for iOS background execution.",
+      "Expo SDK 53 replaces/deprecates expo-background-fetch in favor of expo-background-task; this workspace is pinned to SDK 52 and the locked technology decision remains unchanged."
+    ]
+  },
+  "localEvidence": "evidence/imp010-final/cp125-android-os-background-observation-20261209.json records the registered Android alarm, persistent local pending BIOP after process termination, and no server application during the 540-second observation. The subsequent isolated QA observer also timed out without a server-applied expense; no user-owned emulator was touched.",
+  "decision": "Keep CP-125 PARTIAL. Alarm registration and persistence do not establish OS-triggered post-termination sync. Do not upgrade SDK or introduce a new native scheduler under this locked implementation scope. Foreground/offline reconnect, including visit/photo flows confirmed by Owner, remains evidenced and must not be rerun.",
+  "limitations": [
+    "No physical iPhone was connected for OS-scheduled iOS background execution.",
+    "No Android headless execution after termination has been proven.",
+    "This is a platform-constraint reference, not a runtime acceptance result."
+  ],
+  "supersedingEvidence": {
+    "date": "2026-12-09",
+    "evidence": "cp125-android-headless-biop-applied-20261209.json",
+    "correction": "The earlier statement that Android headless execution was not proven is superseded. A source-current Release APK executed the registered task while headless and applied the isolated clone BIOP record; explicit JS completion and API/database/audit evidence are recorded.",
+    "stillOpen": "Other Android entity retry cases and iOS OS-triggered execution remain unverified."
+  }
+}

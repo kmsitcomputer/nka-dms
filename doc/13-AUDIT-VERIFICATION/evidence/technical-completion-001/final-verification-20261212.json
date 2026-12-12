@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-12",
+  "scope": "Static technical completion checks and platform Release builds only. No simulator launch or functional workflow was performed for this final verification.",
+  "authoritativeRegister": {
+    "path": "doc/13-AUDIT-VERIFICATION/EXECUTION-CHECKPOINT-STATUS.csv",
+    "checkpoints": 162,
+    "done": 162,
+    "partial": 0,
+    "imps": 12
+  },
+  "checks": {
+    "goBuild": "PASS: go build ./... (apps/api)",
+    "goVet": "PASS: go vet ./... (apps/api)",
+    "webTypeScript": "PASS: npx tsc -b apps/web/tsconfig.json --pretty false",
+    "mobileTypeScript": "PASS: npx tsc -p apps/mobile/tsconfig.json --noEmit",
+    "webProductionBuild": "PASS: Vite 6.4.6, 2,301 modules; main chunk 2,921.96 kB (861.72 kB gzip), existing size advisory",
+    "expoInstallCheck": "PASS: dependencies up to date",
+    "openapiRouteCoverage": "PASS: 194 source route-method pairs; 196 OpenAPI operation pairs; 0 missing",
+    "openapiLint": "PASS: Redocly CLI 2.91.0, 0 errors, 3 warnings (missing license metadata and two ambiguous product paths)",
+    "documentationConsistency": "PASS: 0 contradictions",
+    "dockerCompose": "PASS: docker compose config -q",
+    "npmAudit": "44 advisories: 36 moderate, 7 high, 1 critical; remediation proposals require major framework/package upgrades; no force upgrade applied"
+  },
+  "android": {
+    "command": "./gradlew :app:assembleRelease --no-daemon",
+    "result": "BUILD SUCCESSFUL",
+    "artifact": "apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "sha256": "d9c234ad6e2013994f2fcee6c3d741a5e335ad268213804e92bba509669e8258",
+    "applicationId": "com.niaga.kitaabadi.dms",
+    "launcherLabel": "Niaga Kita",
+    "launched": false
+  },
+  "ios": {
+    "command": "xcodebuild -quiet -workspace NKADMS.xcworkspace -scheme nkadms -configuration Release -sdk iphonesimulator -destination generic/platform=iOS Simulator CODE_SIGNING_ALLOWED=NO -derivedDataPath /Volumes/Data/Developer/DerivedData/NKA-DMS-current-20261212 build",
+    "result": "BUILD SUCCEEDED",
+    "artifact": "/Volumes/Data/Developer/DerivedData/NKA-DMS-current-20261212/Build/Products/Release-iphonesimulator/NKADMS.app/NKADMS",
+    "sha256": "2878b7dfa3d24b72bc44aa7f1e536569aeb38f1c08f4f00d610ed37233a7876e",
+    "bundleIdentifier": "com.niaga.kitaabadi.dms",
+    "displayName": "Niaga Kita",
+    "launched": false,
+    "notes": "Upstream deprecation/nullability/documentation warnings remain non-fatal; simulator build only, not distribution signing."
+  },
+  "openapiCorrection": {
+    "file": "contracts/openapi/nka-api-v1.yaml",
+    "change": "OAS 3.1 nullable branchId and targetRoles use JSON Schema type unions instead of nullable keyword.",
+    "validation": "Redocly: 0 errors, 3 warnings; route coverage unchanged."
+  },
+  "devAccountOperation": {
+    "account": "warehouse@niagakitaabadi.com",
+    "environment": "DEV only",
+    "operation": "Requested password update through canonical POST /api/v1/auth/password/change endpoint",
+    "httpStatus": 200,
+    "result": "ok",
+    "temporarySessionRevoked": true,
+    "credentialStored": false
+  },
+  "disk": {
+    "before": "System/Data volume: 254 MiB available during simultaneous builds; /Volumes/Data: 559 GiB available.",
+    "after": "System/Data volume: 6.5 GiB available; /Volumes/Data: 559 GiB available.",
+    "cleanup": "No simulator or shared cache removed. Two booted iOS simulators were preserved; current build cache/artifacts retained."
+  },
+  "functionalTesting": "A headless role UI sweep had already been run before the attached directive prohibiting functional testing was read. Its screenshots/results are excluded from checkpoint and acceptance evidence. No further browser, login, UI, emulator, simulator, transaction, or workflow testing was run after reading that directive.",
+  "productionDeployment": false,
+  "gitCommit": false,
+  "gitPush": false
+}

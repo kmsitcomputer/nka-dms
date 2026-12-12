@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "scope": "Static source findings and compile/build remediation; no functional/UI/API workflow tests.",
+  "findings": [
+    {
+      "id": "CP161-SYNC-ENTITY-SCOPE",
+      "file": "apps/api/internal/server/handlers_platform.go",
+      "problem": "The broad sync push mount allowed queuing entity types without an entity-specific role/permission boundary.",
+      "change": "Added existing permission and role checks before any enqueue, including late-after-closing entries. SALES, SALES_RETAIL, PARTNER, WAREHOUSE, BRANCH_OWNER and BRANCH_ADMIN remain restricted to existing offline entity scopes; no grant/schema/policy added."
+    },
+    {
+      "id": "CP161-PARTNER-BOOTSTRAP-CUSTOMER-SCOPE",
+      "file": "apps/api/internal/server/handlers_extended.go",
+      "problem": "Partner bootstrap exposed active customer rows for its entire branch.",
+      "change": "Partner receives only its active partner_accounts-linked customer row, needed for its existing return workflow."
+    },
+    {
+      "id": "FS-UI-001-MOBILE-FORGOT-PASSWORD-ROUTE",
+      "files": [
+        "apps/mobile/app/login.tsx",
+        "apps/mobile/app/forgot-password.tsx",
+        "apps/mobile/app/_layout.tsx"
+      ],
+      "problem": "The mobile login screen linked to a forgot-password route that did not exist.",
+      "change": "Added cross-platform-themed informational screen matching Web policy: password reset is requested from Branch Admin/Central; no public reset endpoint or new password policy."
+    },
+    {
+      "id": "FS-UI-007-MOBILE-ACCOUNT-PROFILE",
+      "file": "apps/mobile/app/(tabs)/sync.tsx",
+      "problem": "The account tab loaded authenticated user profile but did not display it.",
+      "change": "Added read-only authenticated full name, username, role and branch summary from the existing auth/me context."
+    }
+  ],
+  "source_sha256": {
+    "apps/api/internal/server/handlers_platform.go": "771972a48cb2a1eba2df0f49e5866f5d04dd07e7280c08e30414984d8c2f1e88",
+    "apps/api/internal/server/handlers_extended.go": "c8ee3df66e2c3c427923fdb328c3e793149463e5d22c27530ea7f72920f165b0",
+    "apps/mobile/app/forgot-password.tsx": "6ec967472f71398cf5b5d10e846e49403b213b07d0fd6e5cae3db7327879e8f3",
+    "apps/mobile/app/_layout.tsx": "857aa9b5f77e98042d2a0279824b53e5665696558cae44c37481f9328ca95e34",
+    "apps/mobile/app/(tabs)/sync.tsx": "48ecd0a7915ab308e6d10739d6771ccb8f6ab5c5b1e2f83d8e031f5bc76d19bf"
+  },
+  "validation": "Go build and go vet pass; Web TypeScript build and Mobile TypeScript no-emit pass; Expo dependency check passes. Android and iOS Simulator Release builds both pass from current source; artifact hashes are in current-source-native-builds-biop-authorization-20261212.json. No simulator was launched.",
+  "production_changes": false
+}
