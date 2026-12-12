@@ -215,7 +215,7 @@ func (s *Server) returnRoutes() http.Handler {
 
 func (s *Server) listFeePolicies(w http.ResponseWriter, r *http.Request) {
 	uc := s.user(r)
-	query := `SELECT id, scope, name, is_active, branch_id FROM fee_policies`
+	query := `SELECT id, scope, name, is_active, branch_id, employee_id FROM fee_policies`
 	args := []any{}
 	if uc.RoleCode != "CENTRAL" {
 		if uc.BranchID == nil {
@@ -238,11 +238,12 @@ func (s *Server) listFeePolicies(w http.ResponseWriter, r *http.Request) {
 		var scope, name string
 		var active bool
 		var branchID *uuid.UUID
-		if err := rows.Scan(&id, &scope, &name, &active, &branchID); err != nil {
+		var employeeID *uuid.UUID
+		if err := rows.Scan(&id, &scope, &name, &active, &branchID, &employeeID); err != nil {
 			httpx.Fail(w, 500, "SERVER_ERROR", err.Error(), nil)
 			return
 		}
-		list = append(list, map[string]any{"id": id, "scope": scope, "name": name, "isActive": active, "branchId": branchID})
+		list = append(list, map[string]any{"id": id, "scope": scope, "name": name, "isActive": active, "branchId": branchID, "employeeId": employeeID})
 	}
 	httpx.JSON(w, http.StatusOK, list, nil)
 }
@@ -257,6 +258,7 @@ func (s *Server) createFeePolicy(w http.ResponseWriter, r *http.Request) {
 		Scope       string         `json:"scope"`
 		Name        string         `json:"name"`
 		BranchID    *uuid.UUID     `json:"branchId"`
+		EmployeeID  *uuid.UUID     `json:"employeeId"`
 		EffectiveAt string         `json:"effectiveAt"`
 		Tiers       []feeTierInput `json:"tiers"`
 	}
@@ -282,6 +284,26 @@ func (s *Server) createFeePolicy(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		body.BranchID = uc.BranchID
+		if body.EmployeeID != nil {
+			httpx.Fail(w, 403, "FORBIDDEN", "hanya Pusat dapat menetapkan fee individual Sales", nil)
+			return
+		}
+	}
+	if body.EmployeeID != nil {
+		if uc.RoleCode != "CENTRAL" || body.Scope != "SALES" {
+			httpx.Fail(w, 403, "FORBIDDEN", "fee Sales individual hanya dapat ditetapkan Pusat", nil)
+			return
+		}
+		var employeeBranch uuid.UUID
+		if err := s.pool.QueryRow(r.Context(), `SELECT e.branch_id FROM employees e WHERE e.id=$1 AND e.is_active AND EXISTS (SELECT 1 FROM user_roles ur JOIN roles ro ON ro.id=ur.role_id WHERE ur.user_id=e.user_id AND ro.code='SALES')`, *body.EmployeeID).Scan(&employeeBranch); err != nil {
+			httpx.Fail(w, 400, "INVALID_EMPLOYEE", "Sales aktif tidak ditemukan", nil)
+			return
+		}
+		if body.BranchID != nil && *body.BranchID != employeeBranch {
+			httpx.Fail(w, 400, "BRANCH_MISMATCH", "Sales harus menggunakan cabang aktifnya", nil)
+			return
+		}
+		body.BranchID = &employeeBranch
 	}
 	tx, err := s.pool.Begin(r.Context())
 	if err != nil {
@@ -290,7 +312,7 @@ func (s *Server) createFeePolicy(w http.ResponseWriter, r *http.Request) {
 	}
 	defer func() { _ = tx.Rollback(r.Context()) }()
 	var pid, vid uuid.UUID
-	if err = tx.QueryRow(r.Context(), `INSERT INTO fee_policies(scope,name,branch_id) VALUES($1,$2,$3) RETURNING id`, body.Scope, strings.TrimSpace(body.Name), body.BranchID).Scan(&pid); err != nil {
+	if err = tx.QueryRow(r.Context(), `INSERT INTO fee_policies(scope,name,branch_id,employee_id) VALUES($1,$2,$3,$4) RETURNING id`, body.Scope, strings.TrimSpace(body.Name), body.BranchID, body.EmployeeID).Scan(&pid); err != nil {
 		httpx.Fail(w, 409, "POLICY_CREATE_FAILED", err.Error(), nil)
 		return
 	}
@@ -348,9 +370,13 @@ func (s *Server) createFeePolicyVersion(w http.ResponseWriter, r *http.Request) 
 		httpx.Fail(w, 400, "BAD_REQUEST", "policy id invalid", nil)
 		return
 	}
-	var branchID *uuid.UUID
-	if err = tx.QueryRow(r.Context(), `SELECT branch_id FROM fee_policies WHERE id=$1 AND is_active FOR UPDATE`, policyID).Scan(&branchID); err != nil {
+	var branchID, employeeID *uuid.UUID
+	if err = tx.QueryRow(r.Context(), `SELECT branch_id,employee_id FROM fee_policies WHERE id=$1 AND is_active FOR UPDATE`, policyID).Scan(&branchID, &employeeID); err != nil {
 		httpx.Fail(w, 404, "NOT_FOUND", "fee policy not found", nil)
+		return
+	}
+	if employeeID != nil && uc.RoleCode != "CENTRAL" {
+		httpx.Fail(w, 403, "FORBIDDEN", "kebijakan Sales individual hanya dapat dikelola Pusat", nil)
 		return
 	}
 	if uc.RoleCode != "CENTRAL" && (uc.BranchID == nil || branchID == nil || *branchID != *uc.BranchID) {

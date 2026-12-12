@@ -48,7 +48,7 @@ This registry records the permissions seeded in `database/migrations/00002_permi
 | Partner order actions | `mitra.order` | Claim/realization ownership and state checks are in handler. |
 | Pending verification actions | `verify.transactions` | Admin lifecycle checks are in handler. |
 | Daily closing preview/finalize | `closing.finalize` | Branch required; closing date/state is checked. |
-| Fee policy reads/version writes | `fee.configure` | Central can bind global or branch policy; Branch Owner is forced to its active branch; one active policy per scope/branch; versions use Jakarta calendar-day effectiveness and contiguous progressive tiers. |
+| Fee policy reads/version writes | `fee.configure` | Central can bind a branch policy and a branch or individual-Sales policy; individual Sales policies are Central-only and tied to the employee's active branch. Branch Owner is forced to its active branch. One active policy per scope/branch/employee binding; versions use Jakarta calendar-day effectiveness and contiguous progressive tiers. |
 | Fee summary | `sales.own` or `fee.configure` | Sales summary filters to own employee; branch contexts filter to branch. |
 | Fee calculation | `fee.configure` | Central/Branch Owner/Branch Admin scope; calculates Sales and Branch independently using effective historical tiers; finalized or paid result cannot be silently overwritten. |
 | Fee finalization | `fee.configure` | Requires the corresponding daily closing to be finalized before daily fee results become payable. |

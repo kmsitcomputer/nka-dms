@@ -96,6 +96,7 @@ Register GAP existing di `02-GAP-REVIEW/GAP-REGISTER.csv` dan `NKA-GAP-001-064.m
 ### Fee
 
 - Fee Sales dan Fee Cabang dihitung terpisah; tarif berupa nominal Rupiah, bukan persentase.
+- Pusat menetapkan nominal Fee Cabang per cabang dan nominal Fee Sales melalui kebijakan cabang dengan override individual per Sales; override individual hanya berlaku untuk Sales aktif pada cabang yang sama.
 - Perhitungan menggunakan volume penjualan aktual harian dengan tarif progresif bertingkat.
 - PCS diperhitungkan proporsional menggunakan konversi masing-masing SKU. Pecahan ekuivalen Karton hanya untuk hitung fee, bukan laporan volume fisik.
 - Tarif setiap tingkat hanya berlaku pada volume dalam tingkat itu.

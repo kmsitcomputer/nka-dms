@@ -172,6 +172,7 @@ erDiagram
   fee_policies {
     uuid id PK
     uuid branch_id FK
+    uuid employee_id FK "optional; individual Sales override"
   }
   fee_policy_versions {
     uuid id PK

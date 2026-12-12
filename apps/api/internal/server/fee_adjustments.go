@@ -34,8 +34,9 @@ func calculateHistoricalDailyFee(ctx context.Context, tx pgx.Tx, branchID uuid.U
 			ORDER BY effective_at DESC, created_at DESC, id DESC LIMIT 1
 		) fv ON true
 		WHERE fp.scope=$1 AND fp.is_active AND (fp.branch_id=$2 OR fp.branch_id IS NULL)
-		ORDER BY COALESCE(fp.branch_id=$2,false) DESC, fv.effective_at DESC, fp.id
-		LIMIT 1`, scope.name, branchID, feeDate).Scan(&policyID)
+		  AND (fp.employee_id IS NULL OR fp.employee_id=$4)
+		ORDER BY CASE WHEN $4::uuid IS NOT NULL AND fp.employee_id=$4 THEN 1 ELSE 0 END DESC, COALESCE(fp.branch_id=$2,false) DESC, fv.effective_at DESC, fp.id
+		LIMIT 1`, scope.name, branchID, feeDate, scope.employeeID).Scan(&policyID)
 	if err != nil && err != pgx.ErrNoRows {
 		return result, err
 	}

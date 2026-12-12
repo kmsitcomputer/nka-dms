@@ -9,7 +9,7 @@
   },
   {
     "path": "01-BUSINESS/NKA-LOCKED-DECISION-REGISTER.md",
-    "sha256": "46ee09d2575a4902612dca3774e4425e2d2714acf55e4785e58e85cb19559168"
+    "sha256": "1e2e8e48fda01e58ea3ea36ab36bcb08915447491e6bf2bc8a3121d3340c05dd"
   },
   {
     "path": "02-GAP-REVIEW/GAP-REGISTER.csv",
@@ -29,7 +29,7 @@
   },
   {
     "path": "04-DATABASE/NKA-PHYSICAL-ERD-001.md",
-    "sha256": "7ad06fa783fc527bd73dd87b8e3f39a61e7d8be670da072ccd351a512ca53b55"
+    "sha256": "5b0ed03b33b49b74d80b73986de9275f5980da8b76c700875689b630da1ba54d"
   },
   {
     "path": "04-DATABASE/generated/NKA-DEV-COLUMNS-20261211.csv",
@@ -205,7 +205,7 @@
   },
   {
     "path": "13-AUDIT-VERIFICATION/ACTION-LEVEL-PERMISSION-REGISTRY.md",
-    "sha256": "54d198ffb5286236fe972a942c2925cea14f57409f8b7a0778685ba2b6cf3d7a"
+    "sha256": "a632a71095ca27af6faf7fca78b7765762d540863835f62da648d2ae4d0e56ee"
   },
   {
     "path": "13-AUDIT-VERIFICATION/API-ROUTE-HANDLER-MAP.json",

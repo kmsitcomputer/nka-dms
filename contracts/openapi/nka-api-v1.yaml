@@ -1089,7 +1089,7 @@ paths:
               schema: { $ref: "#/components/schemas/FeePolicyListEnvelope" }
     post:
       operationId: api_post_fee_policies
-      summary: Create a branch-scoped progressive fee policy effective from a Jakarta calendar day
+      summary: Create a progressive fee policy for a branch or an individual Sales employee, effective from a Jakarta calendar day
       security: [{ bearerAuth: [] }]
       requestBody:
         required: true
@@ -1102,6 +1102,7 @@ paths:
                 scope: { type: string, enum: [BRANCH, SALES] }
                 name: { type: string, minLength: 1 }
                 branchId: { type: [string, "null"], format: uuid }
+                employeeId: { type: [string, "null"], format: uuid, description: Central-only individual Sales policy; branch is derived from the active employee assignment }
                 effectiveAt: { type: string, format: date }
                 tiers: { type: array, minItems: 1, items: { type: object, required: [minCarton, maxCarton, rateIdr], properties: { minCarton: { type: number, minimum: 0 }, maxCarton: { type: number, minimum: 0 }, rateIdr: { type: integer, minimum: 0 } } } }
       responses:
@@ -1110,7 +1111,7 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/FeePolicyCreatedEnvelope" }
-        "409": { description: "Active policy already exists for scope and branch"}
+        "409": { description: "Active policy already exists for this scope, branch and employee binding"}
   /fee-policies/{id}/versions:
     post:
       operationId: api_post_fee_policies_id_versions
@@ -6047,13 +6048,14 @@ components:
         error: { $ref: '#/components/schemas/APIError' }
     FeePolicy:
       type: object
-      required: [id, scope, name, isActive, branchId]
+      required: [id, scope, name, isActive, branchId, employeeId]
       properties:
         id: { type: string, format: uuid }
         scope: { type: string, enum: [BRANCH, SALES] }
         name: { type: string }
         isActive: { type: boolean }
         branchId: { type: [string, "null"], format: uuid }
+        employeeId: { type: [string, "null"], format: uuid }
     FeePolicyListEnvelope:
       type: object
       required: [data]
