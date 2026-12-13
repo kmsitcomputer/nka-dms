@@ -1,0 +1,5 @@
+GET status and MIME from the deployed local DEV vhost for verified fallback assets:
+UJ-SKH-250.png 200 image/png
+UJ-UM-125-FULL-CREAM.jpg 200 image/jpeg
+UJ-UM-1000-FULL-CREAM.jpg 200 image/jpeg
+UJ-UM-250-FULL-CREAM.jpg 200 image/jpeg

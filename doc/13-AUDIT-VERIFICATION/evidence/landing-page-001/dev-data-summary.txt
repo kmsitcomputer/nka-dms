@@ -1,0 +1,11 @@
+Read-only SQL aggregate against the existing local DEV database (docker-postgres-1):
+SELECT count(active products), count(active products with current positive carton price), count(active branches), count(active branches with stored coordinates), count(company rows);
+Result: 26 | 26 | 2 | 2 | 1
+
+Read-only company profile field presence:
+Trade name: NIAGA KITA ABADI
+Address stored: no
+Phone stored: no
+Motto: Dari Kita, Oleh Kita dan Untuk Kita
+
+Landing fallback for absent company address/phone uses Owner-provided values only. No branch or HQ data was written.

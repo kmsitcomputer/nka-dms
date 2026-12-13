@@ -48,6 +48,7 @@ func (s *Server) Router() http.Handler {
 
 	r.Route("/api/v1", func(api chi.Router) {
 		api.Mount("/auth", s.authRoutes())
+		api.Mount("/public", s.publicRoutes())
 		api.Group(func(priv chi.Router) {
 			priv.Use(s.authenticate)
 			priv.Mount("/company", permissionMethods(s.companyRoutes(), []string{"company.read"}, []string{"company.write"}))

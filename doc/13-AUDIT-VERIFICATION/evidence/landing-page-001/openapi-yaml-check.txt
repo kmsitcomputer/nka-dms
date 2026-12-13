@@ -1,0 +1,1 @@
+OpenAPI YAML syntax OK

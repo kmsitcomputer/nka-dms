@@ -7,6 +7,105 @@ servers:
   - url: /api/v1
 security: [{ bearerAuth: [] }]
 paths:
+  /public/profile:
+    get:
+      operationId: api_get_public_company_profile
+      summary: Public company details used by the company landing page
+      security: []
+      responses:
+        "200":
+          description: Public company name, motto, address and phone only
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      legalName: { type: string }
+                      tradeName: { type: string }
+                      tagline: { type: string }
+                      motto: { type: string }
+                      address: { type: [string, "null"] }
+                      phone: { type: [string, "null"] }
+        "404": { description: Company profile is not configured }
+        "429": { description: Public read rate limit exceeded }
+  /public/branches:
+    get:
+      operationId: api_get_public_active_branches
+      summary: Public contact details and verified coordinates for active branches
+      security: []
+      responses:
+        "200":
+          description: Active branch details only
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        displayName: { type: string }
+                        address: { type: [string, "null"] }
+                        phone: { type: [string, "null"] }
+                        latitude: { type: [number, "null"] }
+                        longitude: { type: [number, "null"] }
+        "429": { description: Public read rate limit exceeded }
+  /public/catalog:
+    get:
+      operationId: api_get_public_product_catalog
+      summary: Public active catalog with canonical carton price and pack size
+      security: []
+      responses:
+        "200":
+          description: Active products with currently effective carton prices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string, format: uuid }
+                        sku: { type: string }
+                        name: { type: string }
+                        pcsPerCarton: { type: integer, minimum: 1 }
+                        brand: { type: string }
+                        category: { type: string }
+                        priceCarton: { type: integer, minimum: 1 }
+                        photoUrl: { type: string }
+        "429": { description: Public read rate limit exceeded }
+  /public/catalog/{productID}/photo:
+    get:
+      operationId: api_get_public_active_product_photo
+      summary: Public photo associated with an active catalog product
+      security: []
+      parameters:
+        - in: path
+          name: productID
+          required: true
+          schema: { type: string, format: uuid }
+        - in: query
+          name: v
+          required: true
+          description: File UUID returned in the catalog photo URL, for immutable cache versioning.
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Product image bytes
+          content:
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+        "404": { description: No public image for active product }
+        "429": { description: Public read rate limit exceeded }
   /auth/login:
     post:
       security: []

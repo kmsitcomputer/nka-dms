@@ -1,0 +1,2 @@
+docker-web-1 docker-web Up 23 seconds
+docker-api-1 docker-api Up 24 seconds

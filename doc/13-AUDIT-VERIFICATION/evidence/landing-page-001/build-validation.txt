@@ -1,0 +1,18 @@
+NKA-LANDING-PAGE-001 build and static validation evidence
+
+- Docker Node 22 web image build: PASS (`npm run build:web`, Vite production build)
+- Web TypeScript project check: PASS (`npm run lint -w @nka/web`, tsc -b --pretty false; exit 0)
+- Go API package compile check: PASS (`go test ./internal/server -run '^$'`; no functional tests selected)
+- API container image build: PASS (`CGO_ENABLED=0 go build -o /out/nka-api ./cmd/api`)
+- OpenAPI YAML parse: PASS (Ruby YAML parser)
+- Prototype artwork preservation: PASS (`diff -qr landing/assets apps/web/public/landing-products`, no differences)
+- Local vhost response: HTTP 200 from `https://nkadms.kmsit.localhost/` (HEAD)
+- API health endpoint: HTTP 200 from local DEV API `/healthz`
+
+No browser functional, mobile, or acceptance test was run. The web build logged pre-existing application bundle-size and shared MapLibre chunk warnings; these do not fail the build. npm ci also reports dependency audit advisories from the locked project dependency tree; no dependency update was attempted.
+
+Follow-up photo correction:
+- Web and API Docker images rebuilt and deployed to local DEV only.
+- TypeScript check after photo fallback change: PASS (`tsc -b --pretty false`, exit 0).
+- Four public-vhost photo responses were SHA-256 compared to the official master photo assets; all four matched exactly. See `corrected-photo-runtime-check.txt`.
+- Versioned photo URL uses the associated immutable file UUID to avoid stale per-product browser cache.
