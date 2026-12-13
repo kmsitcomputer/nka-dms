@@ -8,6 +8,9 @@ type Branch = { name: string; displayName: string; address?: string | null; phon
 type Company = { legalName: string; tradeName: string; tagline: string; motto: string; address?: string | null; phone?: string | null };
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
 const ROOT = "/landing-products/";
+// Production still has prototype artwork attached to these four canonical SKU
+// records. Prefer the manifest-verified master images for the public landing
+// until the production media records are reconciled through product management.
 const verifiedPhotoFallback: Record<string, string> = {
   "UJ-SKH-250": "official-master/UJ-SKH-250.png",
   "UJ-UM-125-FULL-CREAM": "official-master/UJ-UM-125-FULL-CREAM.jpg",
@@ -63,7 +66,7 @@ function ProductCard({ product }: { product: Product }) {
   const [imageFailed, setImageFailed] = useState(false);
   const illustration = fallbackArt[product.sku];
   const verifiedFallback = verifiedPhotoFallback[product.sku];
-  const image = !imageFailed && product.photoUrl ? `${API_BASE}${product.photoUrl}` : verifiedFallback ? `${ROOT}${verifiedFallback}` : illustration ? `${ROOT}${illustration}` : "/brand/NKA-Logo-Resmi.png";
+  const image = verifiedFallback ? `${ROOT}${verifiedFallback}` : !imageFailed && product.photoUrl ? `${API_BASE}${product.photoUrl}` : illustration ? `${ROOT}${illustration}` : "/brand/NKA-Logo-Resmi.png";
   const isIllustration = image.startsWith(ROOT);
   const isVerifiedPhoto = image.includes("/official-master/");
   return <article className="lp-product-card">
