@@ -61,7 +61,7 @@ Map menggunakan MapLibre serta style OpenFreeMap; peta hanya dimuat jika tersedi
 
 Build Web dan API, TypeScript, parser OpenAPI, HTTP HEAD vhost lokal, health endpoint API lokal, dan pencocokan SHA-256 empat foto runtime berhasil. Detail perintah/hasil tersimpan di `evidence/landing-page-001/`.
 
-Pemeriksaan ini tidak menjalankan tes browser fungsional, mobile, atau acceptance Owner. Tidak ada migrasi database. Tidak ada perubahan production, VPS, DNS/TLS, commit, atau push.
+Pemeriksaan ini tidak menjalankan tes browser fungsional, mobile, atau acceptance Owner. Tidak ada migrasi database. Pada penyelesaian awal local DEV belum ada perubahan production. Owner kemudian secara eksplisit memerintahkan commit, push dan deployment production; rincian akhir ada di `NKA-PRODUCTION-DEPLOYMENT-LANDING-001-REPORT.md`.
 
 Build memperingatkan bundle JavaScript besar pada aplikasi yang sudah memuat MapLibre di beberapa halaman; build tetap berhasil. Docker `npm ci` juga melaporkan advisories dari dependency tree terkunci; dependency tidak diubah pada pekerjaan ini.
 

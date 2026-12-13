@@ -297,11 +297,15 @@
   },
   {
     "path": "13-AUDIT-VERIFICATION/NKA-LANDING-PAGE-001-REPORT.md",
-    "sha256": "35f6727ffe550d955ca57a190983a77e42647fdedf6a1f8f3616cb27ad5b297c"
+    "sha256": "54ee8f6f4f11379d61001b0f78435ded178a6ba995d35698606c579a837ac76a"
   },
   {
     "path": "13-AUDIT-VERIFICATION/NKA-PRODUCTION-DEPLOYMENT-001-REPORT.md",
     "sha256": "c1907d763c0540e04c7a67a355dd215ecf1cd065499fd7824f15b28a89bd81f5"
+  },
+  {
+    "path": "13-AUDIT-VERIFICATION/NKA-PRODUCTION-DEPLOYMENT-LANDING-001-REPORT.md",
+    "sha256": "99de8f5c039fbd258bb3b1b48ccead4e332b0fcc0b3f5de35153079c55b19aaf"
   },
   {
     "path": "13-AUDIT-VERIFICATION/NKA-TECHNICAL-COMPLETION-001-REPORT.md",
@@ -3446,6 +3450,18 @@
   {
     "path": "13-AUDIT-VERIFICATION/evidence/production-deployment-001/release-manifest.json",
     "sha256": "38b87cfdcd9e753f23d9c869533f898e52f2d42686d86c58771a2adc2ee42e89"
+  },
+  {
+    "path": "13-AUDIT-VERIFICATION/evidence/production-deployment-landing-001/backup-checksums.txt",
+    "sha256": "83656fff70178dd982fc4bd2c804dfc56a467b6d16890e093500febdb7cdf7f4"
+  },
+  {
+    "path": "13-AUDIT-VERIFICATION/evidence/production-deployment-landing-001/photo-source-reconciliation.txt",
+    "sha256": "c7402e98408f26bdd4d1c7ce53b54c9ec25910208117ebb37962fad7d2222ce1"
+  },
+  {
+    "path": "13-AUDIT-VERIFICATION/evidence/production-deployment-landing-001/release-checks.txt",
+    "sha256": "f3ef98768cc4817416f0f6b7cf8c84c109cc9c0d5db402c4b17a1bde4b255127"
   },
   {
     "path": "13-AUDIT-VERIFICATION/evidence/qwen-final/android-central-product-actions-wrap-20261206.json",

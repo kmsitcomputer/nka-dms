@@ -1,0 +1,9 @@
+Production public API photo responses (before landing override) did not match the owner-approved official master source bytes for these four SKU. The landing now directly prefers the checked-in official-master asset for each SKU; production catalog data (name, SKU, pack size, carton price) remains API-backed.
+
+SKU production API photo SHA-256 | Official master SHA-256
+UJ-SKH-250 dd319c61e176c4984b7e92e1144438c4046fb6e132adeb680497d2208326402a | 7b1675b56986fb575f092e462c0f18c2754192a81e77c023ca42599c8102bed3
+UJ-UM-125-FULL-CREAM ca78aff9239c7222b54ff6e86d4bfa5055907dcdb64c853bc3334950aea806d8 | 4b9b27e08d37287151143638dbbd92ac5a858dc2262b79c0d229ba232e4d6636
+UJ-UM-1000-FULL-CREAM d36aa09de33ec59fcc128331b4bf1a47d3575f531cb8ac590ed0feadc254a47f | 42656b8051f9a570daf32acfb9e230285f55c9de0ebb9c017ee42b1d88876d3c
+UJ-UM-250-FULL-CREAM 153fbced2ddc048fbf4acfbf780e4b75fa4d2118431ae67cdef15977e9f951ce | 4ac3c70116c5ccd6adc67a0c127b7f659b21237fd68f165f22307b0c5a1cacfe
+
+The four production Web static fallback image responses returned HTTP 200 with their expected MIME types. SHA-256 matched each official master source exactly. No database/media mutation was used to correct presentation.

@@ -1,0 +1,5 @@
+Backup timestamp: 20261213T061400Z
+nka-dms-20261213T061400Z.dump 9b983443eb08638c0d3719bf714b08006b21fe5641d7755e124fe4951c9fdf62
+nka-dms-media-20261213T061400Z.tar.gz 6a25d7b5b81a5cf8fc365e1332471d4a3a77b67cb9701c21a020b741d444ee57
+Database custom-format TOC entries: 484
+File modes: 0600
